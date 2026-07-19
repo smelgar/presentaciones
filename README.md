@@ -1,4 +1,4 @@
 # presentaciones
-[Linux](https://smelgar.github.io/presentaciones/linux_bioinformatica.html)
+[Presentación de comandos de Linux](https://smelgar.github.io/presentaciones/linux_bioinformatica.html)
 
 
