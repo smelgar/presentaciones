@@ -1,0 +1,918 @@
+---
+title: "Entorno Linux para Bioinformática"
+subtitle: "Línea de comandos, archivos, procesos y scripting en bash"
+author: "Sergio Melgar"
+date: today
+date-format: "YYYY"
+lang: es
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    scrollable: true
+    transition: slide
+    incremental: false
+    code-line-numbers: true
+    toc: false
+    chalkboard: true
+    footer: "Entorno Linux para Bioinformática"
+---
+
+# Bienvenida {background-color="#2c3e50"}
+
+## ¿Por qué Linux en bioinformática? {.smaller}
+
+-   La gran mayoría de **herramientas bioinformáticas** (BLAST, samtools, GATK, bowtie, etc.) se distribuyen para Linux.
+-   Los **clústeres y servidores HPC** de investigación usan Linux casi de forma universal.
+-   Linux permite **automatizar** tareas repetitivas con scripts.
+-   Es **gratuito, estable y personalizable**.
+
+::: fragment
+> "Si vas a trabajar con datos biológicos a gran escala, tarde o temprano necesitarás la terminal."
+:::
+
+## Objetivos del curso
+
+1.  Comprender el entorno Linux y su filosofía.
+2.  Dominar comandos básicos de línea de comandos.
+3.  Manejar archivos, directorios y procesos.
+4.  Escribir scripts sencillos en bash.
+5.  Aplicar todo lo anterior a ejemplos bioinformáticos.
+
+## Agenda (2 horas)
+
+| Bloque | Tema                     | Duración |
+|--------|--------------------------|----------|
+| 1      | Entorno Linux            | 20 min   |
+| 2      | Línea de comandos básica | 30 min   |
+| 3      | Manejo de archivos       | 30 min   |
+| 4      | Procesos y permisos      | 20 min   |
+| 5      | Scripting en bash        | 30 min   |
+| 6      | Ejercicio integrador     | 10 min   |
+
+------------------------------------------------------------------------
+
+# Bloque 1: Entorno Linux para Bioinformática {background-color="#2c3e50"}
+
+## ¿Qué es Linux?
+
+-   Linux es un **núcleo (kernel)** de sistema operativo tipo Unix.
+-   Es **libre y de código abierto**.
+-   Existen muchas **distribuciones** (distros) construidas sobre este núcleo.
+
+::: fragment
+**Distro = Kernel Linux + herramientas + gestor de paquetes + entorno**
+:::
+
+## Distribuciones comunes en bioinformática
+
+-   **Ubuntu / Debian**: las más usadas en investigación, gran soporte de paquetes.
+-   **CentOS / Rocky Linux**: comunes en servidores y clústeres HPC.
+-   **Bioconda**: no es una distro, pero es el gestor de paquetes científico más usado sobre Linux.
+
+::: fragment
+En este curso usaremos comandos válidos para **Ubuntu/Debian**, compatibles con la mayoría de servidores.
+:::
+
+## La terminal (shell)
+
+-   La **terminal** es una ventana de texto para escribir comandos.
+-   El **shell** es el programa que interpreta esos comandos (ej. `bash`, `zsh`).
+-   `bash` (*Bourne Again SHell*) es el shell por defecto en la mayoría de distros.
+
+``` bash
+$ echo $SHELL
+```
+
+**Resultado:**
+
+```         
+/bin/bash
+```
+
+## Anatomía de la terminal
+
+```{mermaid}
+%%| fig-width: 6
+flowchart LR
+    A["Usuario escribe comando"] --> B["Shell (bash) interpreta"]
+    B --> C["Kernel ejecuta la acción"]
+    C --> D["Resultado en pantalla (stdout)"]
+```
+
+## El prompt
+
+```         
+usuario@servidor:~/proyectos$
+```
+
+-   `usuario`: quién eres.
+-   `servidor`: en qué máquina estás.
+-   `~/proyectos`: directorio actual.
+-   `$`: usuario normal (`#` indica superusuario/root).
+
+------------------------------------------------------------------------
+
+# Bloque 2: Línea de comandos básica {background-color="#2c3e50"}
+
+## Estructura general de un comando
+
+```         
+comando [opciones] [argumentos]
+```
+
+-   **comando**: el programa a ejecutar.
+-   **opciones** (flags): modifican el comportamiento, suelen empezar con `-` o `--`.
+-   **argumentos**: sobre qué actúa el comando (archivos, texto, etc.).
+
+::: fragment
+``` bash
+$ ls -l secuencias/
+```
+
+Aquí `ls` es el comando, `-l` la opción, `secuencias/` el argumento.
+:::
+
+## ¿Dónde estoy? — `pwd`
+
+`pwd` = *print working directory*
+
+``` bash
+$ pwd
+```
+
+**Resultado:**
+
+```         
+/home/usuario/proyectos/bioinfo
+```
+
+## ¿Quién soy? y ¿qué hora es?
+
+``` bash
+$ whoami
+```
+
+**Resultado:**
+
+```         
+usuario
+```
+
+``` bash
+$ date
+```
+
+**Resultado:**
+
+```         
+sáb 18 jul 2026 10:32:10 CST
+```
+
+## Listar contenido — `ls`
+
+``` bash
+$ ls
+```
+
+**Resultado:**
+
+```         
+genoma.fasta  lecturas.fastq  scripts  resultados
+```
+
+::: fragment
+``` bash
+$ ls -l
+```
+
+**Resultado:**
+
+```         
+-rw-r--r-- 1 usuario grupo  15234 jul 17 09:10 genoma.fasta
+-rw-r--r-- 1 usuario grupo 890210 jul 17 09:12 lecturas.fastq
+drwxr-xr-x 2 usuario grupo   4096 jul 16 18:00 scripts
+drwxr-xr-x 2 usuario grupo   4096 jul 17 20:45 resultados
+```
+:::
+
+## Opciones útiles de `ls`
+
+-   `ls -l` → formato largo (permisos, tamaño, fecha).
+-   `ls -a` → muestra archivos ocultos (empiezan con `.`).
+-   `ls -h` → tamaños legibles (KB, MB, GB).
+-   `ls -lh` → combina formato largo y legible.
+
+``` bash
+$ ls -lh
+```
+
+**Resultado:**
+
+```         
+-rw-r--r-- 1 usuario grupo  15K jul 17 09:10 genoma.fasta
+-rw-r--r-- 1 usuario grupo 870K jul 17 09:12 lecturas.fastq
+```
+
+## Moverse entre directorios — `cd`
+
+``` bash
+$ cd resultados
+$ pwd
+```
+
+**Resultado:**
+
+```         
+/home/usuario/proyectos/bioinfo/resultados
+```
+
+::: fragment
+Rutas especiales:
+
+-   `cd ..` → sube un nivel.
+-   `cd ~` → va al directorio *home*.
+-   `cd -` → vuelve al directorio anterior.
+-   `cd /` → va a la raíz del sistema.
+:::
+
+## Rutas absolutas vs. relativas
+
+-   **Absoluta**: comienza desde la raíz `/`.
+
+    ```         
+    /home/usuario/proyectos/bioinfo/genoma.fasta
+    ```
+
+-   **Relativa**: parte del directorio actual.
+
+    ```         
+    proyectos/bioinfo/genoma.fasta
+    ```
+
+::: fragment
+**Ejemplo:** si estoy en `/home/usuario`, ambas rutas anteriores apuntan al mismo archivo.
+:::
+
+## Pedir ayuda
+
+``` bash
+$ man ls
+```
+
+Abre el manual completo de `ls` (se cierra con `q`).
+
+``` bash
+$ ls --help
+```
+
+Muestra un resumen rápido de opciones.
+
+::: fragment
+**Consejo:** cuando no recuerdes una opción, `comando --help` suele ser más rápido que `man`.
+:::
+
+------------------------------------------------------------------------
+
+# Bloque 3: Manejo de archivos y directorios {background-color="#2c3e50"}
+
+## Crear directorios y archivos
+
+``` bash
+$ mkdir alineamientos
+$ touch notas.txt
+$ ls
+```
+
+**Resultado:**
+
+```         
+alineamientos  genoma.fasta  lecturas.fastq  notas.txt  resultados  scripts
+```
+
+::: fragment
+-   `mkdir` crea directorios (`-p` crea rutas anidadas de una vez).
+-   `touch` crea un archivo vacío o actualiza su fecha de modificación.
+:::
+
+## Copiar, mover y renombrar
+
+``` bash
+$ cp genoma.fasta genoma_backup.fasta
+$ mv notas.txt notas_proyecto.txt
+$ ls
+```
+
+**Resultado:**
+
+```         
+genoma.fasta  genoma_backup.fasta  notas_proyecto.txt  ...
+```
+
+::: fragment
+-   `cp origen destino` → copia (no borra el original).
+-   `mv origen destino` → mueve **o** renombra (borra el origen).
+-   `cp -r` y `mv -r` para directorios completos.
+:::
+
+## Eliminar archivos ⚠️
+
+``` bash
+$ rm genoma_backup.fasta
+$ rm -r alineamientos
+```
+
+::: callout-warning
+`rm` **no manda nada a la papelera**. Es una eliminación permanente. Usa `rm -i` para que pida confirmación antes de borrar.
+:::
+
+## Ver contenido de archivos — `cat`
+
+``` bash
+$ cat notas_proyecto.txt
+```
+
+**Resultado:**
+
+```         
+Proyecto: ensamblaje de genoma bacteriano
+Fecha inicio: 2026-07-01
+```
+
+`cat` muestra todo el archivo de una vez; ideal para archivos cortos.
+
+## Ver archivos grandes — `less`, `head`, `tail`
+
+``` bash
+$ head -n 4 lecturas.fastq
+```
+
+**Resultado:**
+
+```         
+@SRR000001.1 read1
+GGCATTGCTAGCTTGACCTGAAGTC
++
+IIIIIIIIIIIIIIIIIIIIIIIII
+```
+
+::: fragment
+``` bash
+$ tail -n 4 lecturas.fastq
+```
+
+Muestra las **últimas** líneas del archivo.
+
+`less archivo` permite navegar un archivo grande página por página (`q` para salir).
+:::
+
+## Contar líneas, palabras y caracteres — `wc`
+
+``` bash
+$ wc -l lecturas.fastq
+```
+
+**Resultado:**
+
+```         
+40000 lecturas.fastq
+```
+
+::: fragment
+Como cada lectura en FASTQ ocupa **4 líneas**, este archivo tiene:
+
+```         
+40000 / 4 = 10000 lecturas
+```
+:::
+
+## Buscar texto — `grep`
+
+`grep` busca patrones dentro de archivos.
+
+``` bash
+$ grep -c "^@SRR" lecturas.fastq
+```
+
+**Resultado:**
+
+```         
+10000
+```
+
+::: fragment
+-   `-c` cuenta coincidencias.
+-   `-i` ignora mayúsculas/minúsculas.
+-   `-v` invierte la búsqueda (líneas que **no** coinciden).
+-   `^` indica inicio de línea, `$` indica final de línea.
+:::
+
+## Ejemplo `grep` en bioinformática
+
+Contar cuántas secuencias hay en un archivo FASTA:
+
+``` bash
+$ grep -c "^>" genoma.fasta
+```
+
+**Resultado:**
+
+```         
+5
+```
+
+Cada secuencia en FASTA inicia con `>`, así que este archivo contiene **5 secuencias**.
+
+## Buscar archivos — `find`
+
+``` bash
+$ find . -name "*.fastq"
+```
+
+**Resultado:**
+
+```         
+./lecturas.fastq
+./resultados/lecturas_filtradas.fastq
+```
+
+::: fragment
+`find` recorre directorios recursivamente. Se puede filtrar por tipo, tamaño o fecha:
+
+``` bash
+$ find . -type f -size +1M
+```
+:::
+
+## Redirección de salida: `>` y `>>`
+
+``` bash
+$ grep "^>" genoma.fasta > encabezados.txt
+$ cat encabezados.txt
+```
+
+**Resultado:**
+
+```         
+>chr1 longitud=5000000
+>chr2 longitud=3200000
+>plasmido1 longitud=8500
+```
+
+::: fragment
+-   `>` sobrescribe el archivo destino.
+-   `>>` agrega (append) al final sin borrar lo existente.
+-   `<` redirige un archivo como entrada de un comando.
+:::
+
+## Tuberías — el operador `|`
+
+Una **tubería (pipe)** conecta la salida de un comando con la entrada de otro.
+
+```{mermaid}
+%%| fig-width: 7
+flowchart LR
+    A["cat genoma.fasta"] -->|salida| B["grep '^>' "]
+    B -->|salida| C["wc -l"]
+    C --> D["Resultado final"]
+```
+
+## Ejemplo de tubería completa
+
+``` bash
+$ cat genoma.fasta | grep "^>" | wc -l
+```
+
+**Resultado:**
+
+```         
+5
+```
+
+Este comando: **lee** el archivo, **filtra** las líneas de encabezado y **cuenta** cuántas hay — todo en una sola línea.
+
+## Ordenar y filtrar duplicados
+
+``` bash
+$ sort resultados/especies.txt | uniq -c
+```
+
+**Resultado:**
+
+```         
+   3 Anopheles gambiae
+   1 Culex quinquefasciatus
+   2 Aedes aegypti
+```
+
+-   `sort` ordena líneas alfabéticamente (o numéricamente con `-n`).
+-   `uniq -c` elimina duplicados consecutivos y cuenta ocurrencias.
+
+------------------------------------------------------------------------
+
+# Bloque 4: Procesos y permisos {background-color="#2c3e50"}
+
+## ¿Qué es un proceso?
+
+-   Un **proceso** es un programa en ejecución.
+-   Cada proceso tiene un identificador único: **PID** (*Process ID*).
+-   Puede ejecutarse en **primer plano** (bloquea la terminal) o en **segundo plano**.
+
+## Ver procesos activos — `ps` y `top`
+
+``` bash
+$ ps -u usuario
+```
+
+**Resultado:**
+
+```         
+  PID TTY          TIME CMD
+ 1023 pts/0    00:00:00 bash
+ 2044 pts/0    00:01:12 blastn
+```
+
+::: fragment
+`top` (o `htop`) muestra los procesos en **tiempo real**, ordenados por uso de CPU o memoria. Se cierra con `q`.
+:::
+
+## Procesos en segundo plano
+
+``` bash
+$ blastn -query genoma.fasta -db nr &
+```
+
+El `&` al final envía el proceso a segundo plano y libera la terminal.
+
+::: fragment
+``` bash
+$ jobs
+```
+
+**Resultado:**
+
+```         
+[1]+  Running    blastn -query genoma.fasta -db nr &
+```
+
+-   `fg %1` → trae el trabajo 1 a primer plano.
+-   `bg %1` → lo reanuda en segundo plano si estaba pausado.
+:::
+
+## Terminar procesos — `kill`
+
+``` bash
+$ kill 2044
+```
+
+Envía la señal de terminación (`SIGTERM`) al proceso con PID 2044.
+
+::: fragment
+Si el proceso no responde:
+
+``` bash
+$ kill -9 2044
+```
+
+`-9` es `SIGKILL`: fuerza la terminación inmediata (usar como último recurso).
+:::
+
+## Permisos de archivos
+
+``` bash
+$ ls -l script_alineamiento.sh
+```
+
+**Resultado:**
+
+```         
+-rwxr-xr-- 1 usuario grupo 512 jul 17 09:10 script_alineamiento.sh
+```
+
+```{mermaid}
+%%| fig-width: 7
+flowchart LR
+    A[-rwx r-x r--] --> B["tipo de archivo"]
+    A --> C["permisos del dueño (rwx)"]
+    A --> D["permisos del grupo (r-x)"]
+    A --> E["permisos de otros (r--)"]
+```
+
+## Interpretando `rwx`
+
+-   **r** (read): leer el contenido.
+-   **w** (write): modificar el contenido.
+-   **x** (execute): ejecutar (si es un script o programa).
+
+::: fragment
+Cada archivo tiene 3 grupos de permisos: **dueño, grupo, otros**.
+:::
+
+## Cambiar permisos — `chmod`
+
+``` bash
+$ chmod +x script_alineamiento.sh
+$ ls -l script_alineamiento.sh
+```
+
+**Resultado:**
+
+```         
+-rwxr-xr-x 1 usuario grupo 512 jul 17 09:10 script_alineamiento.sh
+```
+
+::: fragment
+También se usa notación numérica:
+
+``` bash
+$ chmod 755 script_alineamiento.sh
+```
+
+`7` = rwx (dueño), `5` = r-x (grupo), `5` = r-x (otros).
+:::
+
+## Cambiar dueño — `chown`
+
+``` bash
+$ chown usuario:grupo_bioinfo genoma.fasta
+```
+
+Cambia el dueño y grupo del archivo. Normalmente requiere privilegios (`sudo`).
+
+------------------------------------------------------------------------
+
+# Bloque 5: Scripting introductorio en bash {background-color="#2c3e50"}
+
+## ¿Qué es un script de bash?
+
+-   Un archivo de texto con una **secuencia de comandos**.
+-   Permite **automatizar** tareas repetitivas.
+-   Se ejecuta con el shell `bash`.
+
+## El shebang o hashbang ("#!/bin/bash") y primeros pasos
+
+``` bash
+#!/bin/bash
+# Este script cuenta secuencias en un archivo FASTA
+
+echo "Contando secuencias..."
+grep -c "^>" genoma.fasta
+```
+
+::: fragment
+-   La primera línea `#!/bin/bash` indica **qué intérprete** usar.
+-   Las líneas que inician con `#` son **comentarios**.
+:::
+
+## Ejecutar un script
+
+``` bash
+$ chmod +x contar_secuencias.sh
+$ ./contar_secuencias.sh
+```
+
+**Resultado:**
+
+```         
+Contando secuencias...
+5
+```
+
+`./` indica "ejecutar el archivo en el directorio actual".
+
+## Variables en bash
+
+``` bash
+#!/bin/bash
+archivo="genoma.fasta"
+total=$(grep -c "^>" "$archivo")
+echo "El archivo $archivo tiene $total secuencias"
+```
+
+**Resultado:**
+
+```         
+El archivo genoma.fasta tiene 5 secuencias
+```
+
+::: fragment
+-   No hay espacios alrededor del `=` al asignar.
+-   `$variable` o `${variable}` para leer su valor.
+-   `$(comando)` ejecuta un comando y captura su salida.
+:::
+
+## Entrada del usuario — `read`
+
+``` bash
+#!/bin/bash
+echo "¿Cuál archivo FASTA deseas analizar?"
+read archivo
+echo "Analizando $archivo..."
+```
+
+**Ejecución interactiva:**
+
+```         
+¿Cuál archivo FASTA deseas analizar?
+> genoma.fasta
+Analizando genoma.fasta...
+```
+
+## Argumentos de un script
+
+``` bash
+#!/bin/bash
+echo "Nombre del script: $0"
+echo "Primer argumento: $1"
+echo "Total de argumentos: $#"
+# Este script cuenta secuencias en un archivo FASTA
+echo "Contando secuencias..."
+grep -c "^>" ../genoma.fasta
+```
+
+``` bash
+$ ./analizar.sh genoma.fasta
+```
+
+**Resultado:**
+
+```         
+Nombre del script: ./analizar.sh
+Primer argumento: genoma.fasta
+Total de argumentos: 1
+Contando secuencias...
+5
+```
+
+## Condicionales — `if`
+
+``` bash
+#!/bin/bash
+archivo="genoma.fasta"
+
+if [ -f "$archivo" ]; then
+    echo "El archivo existe."
+else
+    echo "El archivo no existe."
+fi
+```
+
+**Resultado:**
+
+```         
+El archivo existe.
+```
+
+::: fragment
+Operadores útiles: `-f` (es archivo), `-d` (es directorio), `-eq`, `-gt`, `-lt` (comparación numérica), `==` (comparación de texto).
+:::
+
+## Bucle `for`
+
+``` bash
+#!/bin/bash
+for archivo in *.fastq; do
+    echo "Procesando $archivo"
+    wc -l "$archivo"
+done
+```
+
+**Resultado:**
+
+```         
+Procesando lecturas.fastq
+40000 lecturas.fastq
+Procesando lecturas2.fastq
+36000 lecturas2.fastq
+```
+
+## Bucle `while`
+
+``` bash
+#!/bin/bash
+contador=1
+while [ $contador -le 3 ]; do
+    echo "Intento número $contador"
+    contador=$((contador + 1))
+done
+```
+
+**Resultado:**
+
+```         
+Intento número 1
+Intento número 2
+Intento número 3
+```
+
+## Funciones en bash
+
+``` bash
+#!/bin/bash
+contar_secuencias() {
+    local archivo=$1
+    grep -c "^>" "$archivo"
+}
+
+total=$(contar_secuencias "genoma.fasta")
+echo "Total de secuencias: $total"
+```
+
+**Resultado:**
+
+```         
+Total de secuencias: 5
+```
+
+## Buenas prácticas al escribir scripts
+
+-   Siempre incluir el **shebang** (`#!/bin/bash`).
+-   Comentar el propósito del script y de bloques complejos.
+-   Usar **comillas** alrededor de variables: `"$archivo"`.
+-   Dar **nombres descriptivos** a variables y funciones.
+-   Probar con datos pequeños antes de correr en archivos grandes.
+
+------------------------------------------------------------------------
+
+# Bloque 6: Ejercicio integrador {background-color="#2c3e50"}
+
+## Script integrador: reporte de un FASTQ
+
+``` bash
+#!/bin/bash
+# reporte_fastq.sh
+# Genera un reporte básico de un archivo FASTQ
+
+archivo=$1
+
+if [ ! -f "$archivo" ]; then
+    echo "Error: el archivo no existe."
+    exit 1
+fi
+
+lineas=$(wc -l < "$archivo")
+lecturas=$((lineas / 4))
+
+echo "Reporte de $archivo"
+echo "Líneas totales: $lineas"
+echo "Número de lecturas: $lecturas"
+```
+
+## Ejecución del script integrador
+
+``` bash
+$ chmod +x reporte_fastq.sh
+$ ./reporte_fastq.sh lecturas.fastq
+```
+
+**Resultado:**
+
+```         
+Reporte de lecturas.fastq
+Líneas totales: 40000
+Número de lecturas: 10000
+```
+
+::: fragment
+Este script combina: **argumentos**, **condicionales**, **redirección**, **operaciones aritméticas** y **variables** — todo lo visto hoy.
+:::
+
+## Flujo completo del ejercicio
+
+```{mermaid}
+%%| fig-width: 8
+flowchart TD
+    A["Archivo FASTQ"] --> B["Verificar existencia (if)"]
+    B --> C["Contar líneas (wc -l)"]
+    C --> D["Calcular lecturas (aritmética)"]
+    D --> E["Imprimir reporte (echo)"]
+```
+
+## Resumen del curso
+
+-   Linux es la base del trabajo bioinformático diario.
+-   Los comandos básicos (`ls`, `cd`, `cp`, `mv`, `rm`, `grep`, `find`) resuelven la mayoría de tareas.
+-   Redirección (`>`, `>>`) y tuberías (`|`) permiten combinar comandos.
+-   Los procesos se gestionan con `ps`, `top`, `kill`, y el operador `&`.
+-   Los permisos (`chmod`, `chown`) controlan quién puede leer, escribir o ejecutar.
+-   Bash permite **automatizar** con variables, condicionales, bucles y funciones.
+
+## Ejercicios propuestos
+
+1.  Escribe un script que cuente cuántas secuencias en un FASTA tienen más de 1000 pb.
+2.  Crea un script que reciba una carpeta y liste todos los archivos `.fasta` que contiene.
+3.  Usa `grep` y `wc` para contar cuántas lecturas de un FASTQ tienen la letra `N` (base ambigua).
+4.  Modifica el script `reporte_fastq.sh` para que también reporte el tamaño del archivo en MB.
+
+## ¡Gracias! {background-color="#2c3e50"}
+
+**Preguntas y discusión**
+
+::: fragment
+Recursos recomendados:
+
+-   `man bash`
+-   Explainshell.com (explica comandos línea por línea)
+-   Documentación de Bioconda
+-   <https://blogs.upm.es/estudiaciencia/funciones-control-de-ayuda-y-argumentos/>
+:::
