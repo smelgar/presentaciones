@@ -1,0 +1,471 @@
+---
+title: "Entorno Linux para bioinformática II"
+subtitle: "Scripting introductorio en BASH"
+author: "Tu nombre"
+date: today
+lang: es
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: slide
+    code-copy: true
+    footer: "Entorno Linux para bioinformática II"
+engine: knitr
+execute:
+  eval: false
+  echo: true
+---
+
+## Objetivos de la sesión {.smaller}
+
+Al terminar esta presentación podrás:
+
+-   Escribir y ejecutar un **script BASH** sencillo
+-   Usar **variables** y **argumentos**
+-   Controlar el flujo con **condicionales** y **bucles**
+-   Construir **flujos de trabajo** (*pipelines*) automatizados
+-   Aplicar scripts a **tareas bioinformáticas** reales
+-   Resolver un **ejercicio práctico** final
+
+::: callout-note
+Requisito: haber visto la sesión I (navegación, archivos, pipes y procesos).
+:::
+
+# Scripting introductorio en BASH {background-color="#2c3e50"}
+
+## ¿Qué es un script?
+
+-   Un **archivo de texto** con una lista de comandos que BASH ejecuta en orden
+-   Ventajas en bioinformática:
+    -   **Reproducibilidad**: el análisis queda documentado
+    -   **Automatización**: procesar 100 muestras como si fuera 1
+    -   **Menos errores** que repetir comandos a mano
+
+## Tu primer script
+
+```{bash}
+nano hola.sh
+```
+
+```{bash}
+#!/bin/bash
+# Mi primer script
+echo "Hola, bioinformática!"
+date
+```
+
+```{bash}
+chmod +x hola.sh     # dar permiso de ejecución
+./hola.sh            # ejecutarlo
+bash hola.sh         # alternativa sin chmod
+```
+
+-   `#!/bin/bash` (*shebang*): indica qué intérprete usar
+-   `#` inicia un **comentario**
+
+# Variables {background-color="#2c3e50"}
+
+## Variables
+
+```{bash}
+#!/bin/bash
+nombre="Ana"            # SIN espacios alrededor del =
+muestras=12
+echo "Hola $nombre, hay $muestras muestras"
+echo "Ruta: ${nombre}_resultados"    # llaves para delimitar
+```
+
+::: callout-warning
+`var = 5` (con espacios) da **error**. Escribe `var=5`.
+:::
+
+-   Se leen con `$variable` o `${variable}`
+-   Por convención, las variables de entorno van en MAYÚSCULAS (`$HOME`, `$PATH`)
+
+## Sustitución de comandos
+
+Guarda la salida de un comando en una variable con `$( )`:
+
+```{bash}
+fecha=$(date +%Y-%m-%d)
+n_seqs=$(grep -c ">" secuencias.fasta)
+echo "Análisis del $fecha: $n_seqs secuencias"
+
+mkdir resultados_$fecha
+```
+
+## Argumentos del script
+
+```{bash}
+#!/bin/bash
+# uso: ./contar.sh archivo.fasta
+archivo=$1
+echo "Script: $0"
+echo "Archivo: $archivo"
+echo "Nº de argumentos: $#"
+grep -c ">" "$archivo"
+```
+
+| Variable      | Significado                         |
+|---------------|-------------------------------------|
+| `$0`          | nombre del script                   |
+| `$1`, `$2`... | primer, segundo argumento           |
+| `$#`          | cantidad de argumentos              |
+| `$@`          | todos los argumentos                |
+| `$?`          | código de salida del último comando |
+
+## Entrada del usuario
+
+```{bash}
+read -p "¿Nombre de la muestra? " muestra
+echo "Procesando $muestra..."
+```
+
+# Control de flujo {background-color="#2c3e50"}
+
+## Condicionales: if
+
+```{bash}
+#!/bin/bash
+archivo=$1
+
+if [ -f "$archivo" ]; then
+    echo "El archivo existe"
+elif [ -d "$archivo" ]; then
+    echo "Es un directorio"
+else
+    echo "No existe"
+fi
+```
+
+## Pruebas más comunes
+
+| Prueba      | Significa              |
+|-------------|------------------------|
+| `-f arch`   | existe y es archivo    |
+| `-d dir`    | existe y es directorio |
+| `-s arch`   | existe y no está vacío |
+| `$a -eq $b` | números iguales        |
+| `$a -gt $b` | \$a mayor que $b |     
+               | `"$a" == "\$b"\`      |
+
+::: callout-tip
+Deja **espacios** dentro de los corchetes: `[ -f "$x" ]`. Y entrecomilla las variables.
+:::
+
+## Bucle for: sobre una lista
+
+```{bash}
+for muestra in control tratamiento1 tratamiento2
+do
+    echo "Procesando $muestra"
+done
+```
+
+## Bucle for: sobre archivos
+
+```{bash}
+for f in *.fastq
+do
+    echo "$f tiene $(( $(wc -l < $f) / 4 )) lecturas"
+done
+```
+
+-   `*.fastq` se expande a todos los archivos que coincidan
+-   Cada línea de FASTQ no vacía: 4 líneas = 1 lectura
+
+## Bucle for: con números
+
+```{bash}
+for i in {1..5}
+do
+    echo "Réplica $i"
+done
+
+for ((i=1; i<=3; i++)); do
+    echo "Iteración $i"
+done
+```
+
+## Bucle while: leer un archivo línea por línea
+
+```{bash}
+while read linea
+do
+    echo "Muestra: $linea"
+done < lista_muestras.txt
+```
+
+```{bash}
+contador=1
+while [ $contador -le 3 ]
+do
+    echo "Vuelta $contador"
+    contador=$((contador + 1))
+done
+```
+
+## Funciones
+
+```{bash}
+#!/bin/bash
+contar_secuencias() {
+    grep -c ">" "$1"
+}
+
+for f in *.fasta
+do
+    echo "$f: $(contar_secuencias $f) secuencias"
+done
+```
+
+# Flujos de trabajo {background-color="#2c3e50"}
+
+## ¿Qué es un flujo de trabajo (pipeline)?
+
+Una secuencia de pasos donde la salida de uno es la entrada del siguiente:
+
+```         
+datos crudos → control de calidad → recorte → alineamiento → conteo
+```
+
+-   Se implementa con scripts, `|` y variables
+-   Para flujos grandes existen **Snakemake** y **Nextflow** (siguiente nivel)
+
+## Pipeline sencillo
+
+```{bash}
+#!/bin/bash
+set -e                     # detener si un comando falla
+
+entrada=$1
+salida=resultados
+mkdir -p $salida
+
+echo "[1/3] Contando secuencias..."
+grep -c ">" $entrada > $salida/conteo.txt
+
+echo "[2/3] Extrayendo IDs..."
+grep ">" $entrada | sed 's/>//' > $salida/ids.txt
+
+echo "[3/3] Ordenando IDs..."
+sort $salida/ids.txt > $salida/ids_ordenados.txt
+
+echo "Listo."
+```
+
+## Buenas prácticas {.smaller}
+
+-   Empieza siempre con `#!/bin/bash`
+-   Usa `set -euo pipefail` para detectar errores temprano
+-   **Entrecomilla** las variables: `"$archivo"`
+-   Comenta el *qué* y el *porqué*
+-   Valida los argumentos antes de procesar
+-   Nunca sobrescribas tus **datos crudos**
+-   Guarda un registro (*log*) de la ejecución
+
+```{bash}
+./pipeline.sh datos.fasta 2>&1 | tee registro.log
+```
+
+# Aplicaciones bioinformáticas {background-color="#2c3e50"}
+
+## Herramientas de texto útiles
+
+```{bash}
+cut -f1,3 tabla.tsv             # columnas 1 y 3
+sort -k2,2n datos.tsv           # ordenar por columna 2 (numérico)
+uniq -c                         # contar repetidos (tras sort)
+sed 's/chr//' archivo.bed       # reemplazar texto
+awk '{print $1, $3}' archivo    # procesar columnas
+tr 'ATGC' 'TACG' < sec.txt      # sustituir caracteres
+```
+
+## Aplicación 1: estadísticas de un FASTA
+
+```{bash}
+#!/bin/bash
+for f in *.fasta
+do
+    n=$(grep -c ">" "$f")
+    bases=$(grep -v ">" "$f" | tr -d '\n' | wc -c)
+    echo -e "$f\t$n\t$bases"
+done > resumen_fasta.tsv
+```
+
+Salida: archivo, nº de secuencias y total de bases.
+
+## Aplicación 2: contenido GC
+
+```{bash}
+#!/bin/bash
+secuencia=$(grep -v ">" $1 | tr -d '\n')
+total=${#secuencia}
+gc=$(echo "$secuencia" | tr -cd 'GCgc' | wc -c)
+echo "Longitud: $total"
+echo "GC: $gc"
+echo "% GC: $(echo "scale=2; $gc*100/$total" | bc)"
+```
+
+## Aplicación 3: procesar muchas muestras
+
+```{bash}
+#!/bin/bash
+# Control de calidad de todas las muestras
+mkdir -p qc
+
+for r1 in datos/*_R1.fastq.gz
+do
+    muestra=$(basename $r1 _R1.fastq.gz)
+    echo "Analizando $muestra"
+    fastqc $r1 datos/${muestra}_R2.fastq.gz -o qc/
+done
+```
+
+-   El mismo código sirve para 3 o 3000 muestras
+-   `basename` extrae el nombre sin ruta ni sufijo
+
+## Aplicación 4: filtrar variantes (VCF)
+
+```{bash}
+# Quitar encabezados y contar variantes por cromosoma
+grep -v "^#" variantes.vcf | cut -f1 | sort | uniq -c
+
+# Quedarse con variantes que pasan el filtro
+awk '$7=="PASS"' variantes.vcf > pasan.vcf
+```
+
+## Aplicación 5: ejecución en segundo plano
+
+```{bash}
+nohup ./pipeline.sh datos.fasta > log.txt 2>&1 &
+tail -f log.txt        # seguir el progreso
+```
+
+Útil para análisis largos en servidores o clústeres.
+
+# 🧪 Ejercicio práctico {background-color="#1b6b4a"}
+
+## Ejercicio: mini-pipeline de FASTA {.smaller}
+
+**Parte 1 – Preparar los datos**
+
+```{bash}
+mkdir -p ~/practica_scripts/datos && cd ~/practica_scripts
+
+cat > datos/muestra1.fasta << 'EOF'
+>gen1
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+>gen2
+ATGCGTACGTTAGCTAGCTAGCTAGGATCC
+EOF
+
+cat > datos/muestra2.fasta << 'EOF'
+>gen3
+ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA
+>gen4
+GGGCCCGGGCCCATGATGCCC
+>gen5
+ATATATATATATATGC
+EOF
+```
+
+## Ejercicio: retos {.smaller}
+
+**Parte 2 – Escribe los scripts**
+
+1.  **`hola.sh`**: que imprima tu nombre y la fecha usando una variable y `$(date)`.
+2.  **`contar.sh`**: que reciba un archivo como argumento (`$1`), compruebe con `if` que existe y muestre cuántas secuencias tiene.
+3.  **`resumen.sh`**: un bucle `for` que recorra `datos/*.fasta` e imprima, para cada archivo, su nombre y nº de secuencias. Guarda el resultado en `resultados/resumen.tsv`.
+4.  **`gc.sh`**: calcula el **% GC** de un archivo FASTA recibido como argumento.
+
+## Ejercicio: desafío {.smaller}
+
+**Parte 3 – Pipeline final (`pipeline.sh`)**
+
+Crea un script que:
+
+5.  Use `set -e` y verifique que recibió **un argumento** (si no, muestre el uso y termine con `exit 1`).
+6.  Cree la carpeta `resultados/` si no existe.
+7.  Para **cada** archivo `.fasta` en la carpeta indicada, calcule nº de secuencias, nº de bases y % GC.
+8.  Escriba una tabla `resultados/resumen_final.tsv` con las columnas: `archivo`, `secuencias`, `bases`, `GC`.
+9.  Imprima mensajes de progreso `[1/3]`, `[2/3]`...
+
+**Bonus:** ejecútalo con `nohup` en segundo plano y revisa el log con `tail`.
+
+## Soluciones (1/2) {.smaller}
+
+```{bash}
+# hola.sh
+#!/bin/bash
+nombre="Ana"
+echo "Hola, soy $nombre. Hoy es $(date)"
+
+# contar.sh
+#!/bin/bash
+if [ ! -f "$1" ]; then
+    echo "Archivo no encontrado"; exit 1
+fi
+echo "Secuencias: $(grep -c '>' "$1")"
+
+# resumen.sh
+#!/bin/bash
+mkdir -p resultados
+for f in datos/*.fasta
+do
+    echo -e "$f\t$(grep -c '>' $f)"
+done > resultados/resumen.tsv
+```
+
+## Soluciones (2/2) {.smaller}
+
+```{bash}
+#!/bin/bash
+# pipeline.sh
+set -e
+if [ $# -ne 1 ]; then
+    echo "Uso: $0 carpeta_con_fasta"; exit 1
+fi
+
+carpeta=$1
+mkdir -p resultados
+echo -e "archivo\tsecuencias\tbases\tGC" > resultados/resumen_final.tsv
+
+echo "[1/3] Analizando archivos..."
+for f in $carpeta/*.fasta
+do
+    n=$(grep -c ">" $f)
+    sec=$(grep -v ">" $f | tr -d '\n')
+    bases=${#sec}
+    gc=$(echo $sec | tr -cd 'GCgc' | wc -c)
+    pct=$(echo "scale=2; $gc*100/$bases" | bc)
+    echo -e "$f\t$n\t$bases\t$pct" >> resultados/resumen_final.tsv
+done
+
+echo "[2/3] Mostrando resultados..."
+cat resultados/resumen_final.tsv
+echo "[3/3] Listo."
+```
+
+Ejecuta: `chmod +x pipeline.sh && ./pipeline.sh datos`
+
+::: callout-tip
+Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh`.
+:::
+
+## Resumen
+
+-   Un script es una lista de comandos **reutilizable y reproducible**
+-   **Variables** (`var=valor`, `$var`) y **argumentos** (`$1`, `$#`)
+-   **Condicionales** (`if`) y **bucles** (`for`, `while`)
+-   Los **pipelines** encadenan pasos de análisis
+-   Los scripts automatizan QC, estadísticas, filtrado de variantes y más
+
+## ¡Gracias! {.center}
+
+**Para seguir aprendiendo:**
+
+-   `man bash`, [explainshell.com](https://explainshell.com)
+-   *Bioinformatics Data Skills* (V. Buffalo)
+-   Siguiente nivel: **Snakemake** y **Nextflow**
