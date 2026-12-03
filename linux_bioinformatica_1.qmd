@@ -304,9 +304,7 @@ nproc             # número de núcleos de CPU
 
 ## Ejercicio: Explorando un archivo FASTA {.smaller}
 
-Al final, por favor emplear los siguientes comandos desde Cloud Shell:
-
-comando "history \>\> historial.txt", lo descargan con "cloudshell download historial.txt" y ese archivo lo suben a la plataforma como evidencia de su trabajo.
+Al final, por favor emplear los siguientes comandos desde Cloud Shell para descargar la evidencia de su trabajo:
 
 ``` bash
 history >> historial.txt # grabar los comandos empleados

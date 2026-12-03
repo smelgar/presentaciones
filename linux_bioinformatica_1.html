@@ -228,6 +228,7 @@ Sergio Melgar
 </div>
 <div class="callout-content">
 <p>Todos los ejemplos se pueden ejecutar en una terminal Linux, macOS o <a href="https://www.youtube.com/watch?v=PnY25Aj8Wxw">WSL (Windows)</a>.</p>
+<p>Utilizaremos <a href="https://shell.cloud.google.com/?pli=1&amp;show=ide%2Cterminal" title="Cloud Shell">Cloud Shell</a> de Google. Al final se pedirá que descarguen los comandos empleados y los suban a la plataforma.</p>
 </div>
 </div>
 </div>
@@ -629,6 +630,9 @@ Sergio Melgar
 </section>
 <section id="ejercicio-explorando-un-archivo-fasta" class="slide level2 smaller scrollable">
 <h2>Ejercicio: Explorando un archivo FASTA</h2>
+<p>Al final, por favor emplear los siguientes comandos desde Cloud Shell para descargar la evidencia de su trabajo:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">history</span> <span class="op">&gt;&gt;</span> historial.txt <span class="co"># grabar los comandos empleados</span></span>
+<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudshell</span> download historial.txt <span class="co">#descargar el archivo creado.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Abre una terminal en <a href="https://shell.cloud.google.com/?pli=1&amp;show=ide%2Cterminal">Cloud Shell</a> o en Github Codespaces y sigue los pasos. Intenta <strong>primero por tu cuenta</strong> antes de ver las soluciones.</p>
 <p><strong>Parte 1 – Preparar el espacio de trabajo</strong></p>
 <ol type="1">
@@ -642,14 +646,14 @@ Sergio Melgar
 <p><strong>Parte 2 – Crear el archivo</strong></p>
 <p>Dentro de <code>datos/</code> ejecuta este bloque para crear un FASTA de ejemplo:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> secuencias.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen1_humano</span></span>
-<span id="cb18-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
-<span id="cb18-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen2_raton</span></span>
-<span id="cb18-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCCATGCATGCA</span></span>
-<span id="cb18-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen3_levadura</span></span>
-<span id="cb18-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
-<span id="cb18-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> secuencias.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen1_humano</span></span>
+<span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
+<span id="cb19-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen2_raton</span></span>
+<span id="cb19-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCCATGCATGCA</span></span>
+<span id="cb19-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">&gt;gen3_levadura</span></span>
+<span id="cb19-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
+<span id="cb19-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="ejercicio-retos" class="slide level2 smaller scrollable">
@@ -678,36 +682,39 @@ Sergio Melgar
 <li>Con un <em>pipe</em>, cuenta cuántas líneas de <strong>secuencia</strong> (sin los encabezados) hay: <code>grep -v "&gt;" ... | wc -l</code></li>
 <li>Vuelve a tu carpeta personal y elimina todo <code>practica_bioinfo</code> (¡con cuidado!).</li>
 </ol>
+<p>Al final ejecutar lo siguiente:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">history</span> <span class="op">&gt;&gt;</span> historial.txt <span class="co"># grabar los comandos empleados</span></span>
+<span id="cb20-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">cloudshell</span> download historial.txt <span class="co">#descargar el archivo creado.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="soluciones-12" class="slide level2 smaller">
 <h2>Soluciones (1/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~ <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span></span>
-<span id="cb19-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> practica_bioinfo/<span class="dt">{datos</span><span class="op">,</span><span class="dt">resultados</span><span class="op">,</span><span class="dt">scripts}</span></span>
-<span id="cb19-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> practica_bioinfo/datos <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span></span>
-<span id="cb19-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> secuencias.fasta                       <span class="co"># 4</span></span>
-<span id="cb19-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> secuencias.fasta                     <span class="co"># 5  → 6</span></span>
-<span id="cb19-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> secuencias.fasta               <span class="co"># 6  → 3</span></span>
-<span id="cb19-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">"&gt;"</span> secuencias.fasta <span class="op">&gt;</span> ../resultados/ids.txt   <span class="co"># 7</span></span>
-<span id="cb19-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 2 secuencias.fasta                 <span class="co"># 8</span></span>
-<span id="cb19-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"ATG"</span> secuencias.fasta             <span class="co"># 9</span></span>
-<span id="cb19-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> secuencias.fasta secuencias_backup.fasta   <span class="co"># 10</span></span>
-<span id="cb19-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> secuencias_backup.fasta backup.fasta</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~ <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span></span>
+<span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> practica_bioinfo/<span class="dt">{datos</span><span class="op">,</span><span class="dt">resultados</span><span class="op">,</span><span class="dt">scripts}</span></span>
+<span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> practica_bioinfo/datos <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span></span>
+<span id="cb21-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> secuencias.fasta                       <span class="co"># 4</span></span>
+<span id="cb21-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> secuencias.fasta                     <span class="co"># 5  → 6</span></span>
+<span id="cb21-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> secuencias.fasta               <span class="co"># 6  → 3</span></span>
+<span id="cb21-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">"&gt;"</span> secuencias.fasta <span class="op">&gt;</span> ../resultados/ids.txt   <span class="co"># 7</span></span>
+<span id="cb21-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 2 secuencias.fasta                 <span class="co"># 8</span></span>
+<span id="cb21-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"ATG"</span> secuencias.fasta             <span class="co"># 9</span></span>
+<span id="cb21-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> secuencias.fasta secuencias_backup.fasta   <span class="co"># 10</span></span>
+<span id="cb21-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> secuencias_backup.fasta backup.fasta</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="soluciones-22" class="slide level2 smaller">
 <h2>Soluciones (2/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 120 <span class="kw">&amp;</span>                      <span class="co"># 11 (muestra [1] PID)</span></span>
-<span id="cb20-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">jobs</span>                             <span class="co"># 12</span></span>
-<span id="cb20-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">ps</span></span>
-<span id="cb20-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">kill</span> %1                          <span class="co"># 13 (o kill PID)</span></span>
-<span id="cb20-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> secuencias.fasta <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 14 → 3</span></span>
-<span id="cb20-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
-<span id="cb20-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> practica_bioinfo           <span class="co"># 15</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 120 <span class="kw">&amp;</span>                      <span class="co"># 11 (muestra [1] PID)</span></span>
+<span id="cb22-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">jobs</span>                             <span class="co"># 12</span></span>
+<span id="cb22-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">ps</span></span>
+<span id="cb22-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">kill</span> %1                          <span class="co"># 13 (o kill PID)</span></span>
+<span id="cb22-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> secuencias.fasta <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 14 → 3</span></span>
+<span id="cb22-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb22-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-r</span> practica_bioinfo           <span class="co"># 15</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
