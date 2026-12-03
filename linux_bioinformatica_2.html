@@ -9,8 +9,7 @@
 <link href="linux_bioinformatica_2_files/libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <meta name="author" content="Tu nombre">
-  <meta name="dcterms.date" content="2026-12-02">
+  <meta name="author" content="Sergio Melgar">
   <title>Entorno Linux para bioinformática II</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -112,6 +111,7 @@
     }
     .reveal .slide:not(.center) {
       height: 100%;
+      overflow-y: auto;
     }
     .reveal .slide.scrollable {
       overflow-y: auto;
@@ -200,12 +200,11 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Tu nombre 
+Sergio Melgar 
 </div>
 </div>
 </div>
 
-  <p class="date">2026-12-02</p>
 </section>
 <section id="objetivos-de-la-sesión" class="slide level2 smaller">
 <h2>Objetivos de la sesión</h2>
@@ -216,7 +215,7 @@ Tu nombre
 <li>Controlar el flujo con <strong>condicionales</strong> y <strong>bucles</strong></li>
 <li>Construir <strong>flujos de trabajo</strong> (<em>pipelines</em>) automatizados</li>
 <li>Aplicar scripts a <strong>tareas bioinformáticas</strong> reales</li>
-<li>Resolver un <strong>ejercicio práctico</strong> final</li>
+<li>Resolver un <strong>ejercicio práctico</strong></li>
 </ul>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -237,8 +236,8 @@ Tu nombre
 <h1>Scripting introductorio en BASH</h1>
 
 </section>
-<section id="qué-es-un-script" class="slide level2">
-<h2>¿Qué es un script?</h2>
+<section id="qué-es-un-script-o-archivo-de-comandos" class="slide level2">
+<h2>¿Qué es un script o archivo de comandos?</h2>
 <ul>
 <li>Un <strong>archivo de texto</strong> con una lista de comandos que BASH ejecuta en orden</li>
 <li>Ventajas en bioinformática:
@@ -474,8 +473,17 @@ Tu nombre
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href=""></a><span class="cf">while</span> <span class="bu">read</span> <span class="va">linea</span></span>
 <span id="cb12-2"><a href=""></a><span class="cf">do</span></span>
 <span id="cb12-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Muestra: </span><span class="va">$linea</span><span class="st">"</span></span>
-<span id="cb12-4"><a href=""></a><span class="cf">done</span> <span class="op">&lt;</span> lista_muestras.txt</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-4"><a href=""></a><span class="cf">done</span> <span class="op">&lt;</span> secuencias.fasta</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<ul>
+<li><p><strong><code>while read linea</code></strong>: lee una línea del archivo y la guarda en la variable <code>linea</code>. El bucle se repite hasta llegar al final del archivo.</p></li>
+<li><p><strong><code>do ... done</code></strong>: delimita el bloque de comandos que se ejecutan en cada iteración.</p></li>
+<li><p><strong><code>echo "Muestra: $linea"</code></strong>: imprime <code>Muestra:</code> seguido del contenido de la línea actual.</p></li>
+<li><p><strong><code>&lt; lista_muestras.txt</code></strong>: redirige el contenido del archivo hacia la entrada estándar (<code>stdin</code>) del bucle <code>while</code>.</p></li>
+</ul>
+</section>
+<section id="bucle-while-leer-un-archivo-línea-por-línea-1" class="slide level2">
+<h2>Bucle while: leer un archivo línea por línea</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="va">contador</span><span class="op">=</span>1</span>
 <span id="cb13-2"><a href=""></a><span class="cf">while</span> <span class="bu">[</span> <span class="va">$contador</span> <span class="ot">-le</span> 3 <span class="bu">]</span></span>
@@ -484,6 +492,14 @@ Tu nombre
 <span id="cb13-5"><a href=""></a>    <span class="va">contador</span><span class="op">=</span><span class="va">$((contador</span> <span class="op">+</span> <span class="dv">1</span><span class="va">))</span></span>
 <span id="cb13-6"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<ul>
+<li><p><strong><code>contador=1</code></strong>: Crea una variable llamada <code>contador</code> y le asigna el valor inicial de <code>1</code>.</p></li>
+<li><p><strong><code>while [ $contador -le 3 ]</code></strong>: Inicia un ciclo que se repetirá <strong>mientras</strong> (<code>while</code>) el valor de <code>contador</code> sea menor o igual (<code>-le</code> significa <em>less than or equal</em>) a <code>3</code>.</p></li>
+<li><p><strong><code>do</code></strong>: Marca el inicio de las instrucciones que se van a repetir en cada vuelta.</p></li>
+<li><p><strong><code>echo "Vuelta $contador"</code></strong>: Imprime en la pantalla la palabra “Vuelta” seguida del número actual que tiene la variable.</p></li>
+<li><p><strong><code>contador=$((contador + 1))</code></strong>: Toma el valor actual de <code>contador</code>, le suma <code>1</code> y guarda el nuevo resultado. Esto es clave para evitar que el ciclo sea infinito.</p></li>
+<li><p><strong><code>done</code></strong>: Marca el final del bloque de instrucciones del bucle.</p></li>
+</ul>
 </section>
 <section id="funciones" class="slide level2">
 <h2>Funciones</h2>
@@ -510,7 +526,7 @@ Tu nombre
 <pre><code>datos crudos → control de calidad → recorte → alineamiento → conteo</code></pre>
 <ul>
 <li>Se implementa con scripts, <code>|</code> y variables</li>
-<li>Para flujos grandes existen <strong>Snakemake</strong> y <strong>Nextflow</strong> (siguiente nivel)</li>
+<li>Para flujos grandes existen <strong>Snakemake</strong> y <strong>Nextflow</strong> (siguiente nivel), no los veremos acá.</li>
 </ul>
 </section>
 <section id="pipeline-sencillo" class="slide level2">
@@ -656,7 +672,7 @@ Tu nombre
 <span id="cb24-17"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="ejercicio-retos" class="slide level2 smaller">
+<section id="ejercicio-retos" class="slide level2 smaller scrollable">
 <h2>Ejercicio: retos</h2>
 <p><strong>Parte 2 – Escribe los scripts</strong></p>
 <ol type="1">
@@ -666,7 +682,7 @@ Tu nombre
 <li><strong><code>gc.sh</code></strong>: calcula el <strong>% GC</strong> de un archivo FASTA recibido como argumento.</li>
 </ol>
 </section>
-<section id="ejercicio-desafío" class="slide level2 smaller">
+<section id="ejercicio-desafío" class="slide level2 smaller scrollable">
 <h2>Ejercicio: desafío</h2>
 <p><strong>Parte 3 – Pipeline final (<code>pipeline.sh</code>)</strong></p>
 <p>Crea un script que:</p>

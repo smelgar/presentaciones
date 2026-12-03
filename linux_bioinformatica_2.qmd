@@ -1,16 +1,18 @@
 ---
 title: "Entorno Linux para bioinformática II"
 subtitle: "Scripting introductorio en BASH"
-author: "Tu nombre"
-date: today
+author: "Sergio Melgar"
+#date: today
 lang: es
 format:
   revealjs:
     theme: simple
-    slide-number: true
+#    slide-number: true
     transition: slide
     code-copy: true
     footer: "Entorno Linux para bioinformática II"
+    scrollable: true
+    slide-number: c/t
 engine: knitr
 execute:
   eval: false
@@ -26,7 +28,7 @@ Al terminar esta presentación podrás:
 -   Controlar el flujo con **condicionales** y **bucles**
 -   Construir **flujos de trabajo** (*pipelines*) automatizados
 -   Aplicar scripts a **tareas bioinformáticas** reales
--   Resolver un **ejercicio práctico** final
+-   Resolver un **ejercicio práctico**
 
 ::: callout-note
 Requisito: haber visto la sesión I (navegación, archivos, pipes y procesos).
@@ -34,7 +36,7 @@ Requisito: haber visto la sesión I (navegación, archivos, pipes y procesos).
 
 # Scripting introductorio en BASH {background-color="#2c3e50"}
 
-## ¿Qué es un script?
+## ¿Qué es un script o archivo de comandos?
 
 -   Un **archivo de texto** con una lista de comandos que BASH ejecuta en orden
 -   Ventajas en bioinformática:
@@ -194,8 +196,18 @@ done
 while read linea
 do
     echo "Muestra: $linea"
-done < lista_muestras.txt
+done < secuencias.fasta
 ```
+
+-   **`while read linea`**: lee una línea del archivo y la guarda en la variable `linea`. El bucle se repite hasta llegar al final del archivo.
+
+-   **`do ... done`**: delimita el bloque de comandos que se ejecutan en cada iteración.
+
+-   **`echo "Muestra: $linea"`**: imprime `Muestra:` seguido del contenido de la línea actual.
+
+-   **`< lista_muestras.txt`**: redirige el contenido del archivo hacia la entrada estándar (`stdin`) del bucle `while`.
+
+## Bucle while: leer un archivo línea por línea
 
 ```{bash}
 contador=1
@@ -205,6 +217,18 @@ do
     contador=$((contador + 1))
 done
 ```
+
+-   **`contador=1`**: Crea una variable llamada `contador` y le asigna el valor inicial de `1`.
+
+-   **`while [ $contador -le 3 ]`**: Inicia un ciclo que se repetirá **mientras** (`while`) el valor de `contador` sea menor o igual (`-le` significa *less than or equal*) a `3`.
+
+-   **`do`**: Marca el inicio de las instrucciones que se van a repetir en cada vuelta.
+
+-   **`echo "Vuelta $contador"`**: Imprime en la pantalla la palabra "Vuelta" seguida del número actual que tiene la variable.
+
+-   **`contador=$((contador + 1))`**: Toma el valor actual de `contador`, le suma `1` y guarda el nuevo resultado. Esto es clave para evitar que el ciclo sea infinito.
+
+-   **`done`**: Marca el final del bloque de instrucciones del bucle.
 
 ## Funciones
 
@@ -231,7 +255,7 @@ datos crudos → control de calidad → recorte → alineamiento → conteo
 ```
 
 -   Se implementa con scripts, `|` y variables
--   Para flujos grandes existen **Snakemake** y **Nextflow** (siguiente nivel)
+-   Para flujos grandes existen **Snakemake** y **Nextflow** (siguiente nivel), no los veremos acá.
 
 ## Pipeline sencillo
 
