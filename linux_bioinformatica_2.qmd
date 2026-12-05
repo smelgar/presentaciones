@@ -244,6 +244,12 @@ do
 done
 ```
 
+-   **`contar_secuencias() { grep -c > $1 }`**: Crea una función para contar líneas con `grep -c`, pero le falta el patrón de búsqueda y redirige la salida (`> $1`) hacia el nombre del archivo en vez de leerlo.
+
+-   **`for f in *.fasta`**: Recorre todos los archivos que terminan en `.fasta` en la carpeta actual.
+
+-   **`echo $f: $(contar_secuencias $f) secuencias`**: Imprime el nombre del archivo y el número devuelto por la función.
+
 # Flujos de trabajo {background-color="#2c3e50"}
 
 ## ¿Qué es un flujo de trabajo (pipeline)?
@@ -256,6 +262,7 @@ datos crudos → control de calidad → recorte → alineamiento → conteo
 
 -   Se implementa con scripts, `|` y variables
 -   Para flujos grandes existen **Snakemake** y **Nextflow** (siguiente nivel), no los veremos acá.
+-   **Snakemake y Nextflow son gestores de flujos de trabajo (*workflow managers***) diseñados para automatizar, escalar y hacer reproducibles análisis de datos complejos, especialmente en bioinformática.
 
 ## Pipeline sencillo
 
@@ -279,10 +286,34 @@ sort $salida/ids.txt > $salida/ids_ordenados.txt
 echo "Listo."
 ```
 
+-   **Configuración inicial:**
+
+    -   `#!/bin/bash`: Indica que el script debe ejecutarse usando el intérprete Bash.
+
+    -   `set -e`: Detiene el script inmediatamente si ocurre cualquier error, evitando que siga ejecutando pasos sobre datos corruptos o incompletos.
+
+    -   `entrada=$1`: Guarda el nombre del archivo que le pases al ejecutar el script (por ejemplo, `./script.sh mis_datos.fasta`).
+
+    -   `salida=resultados` y `mkdir -p $salida`: Define el nombre de la carpeta de destino y la crea si no existe (`-p` evita errores si la carpeta ya estaba creada).
+
+-   **Paso 1: Conteo de secuencias**
+
+    -   `grep -c ">" $entrada > $salida/conteo.txt`: Busca las líneas que contienen el símbolo `>` (que marcan el inicio de cada secuencia en formato FASTA), las cuenta (`-c`) y guarda el número en `resultados/conteo.txt`
+
+        .
+
+-   **Paso 2: Extracción de IDs**
+
+    -   `grep ">" $entrada | sed 's/>//' > $salida/ids.txt`: Extrae todas las líneas de cabecera (`grep ">"`), les borra el símbolo `>` (`sed 's/>//'`) y guarda los nombres limpios en `resultados/ids.txt`.
+
+-   **Paso 3: Ordenamiento**
+
+    -   `sort $salida/ids.txt > $salida/ids_ordenados.txt`: Toma la lista de IDs extraídos, los ordena alfabéticamente y guarda el resultado final en `resultados/ids_ordenados.txt`.
+
 ## Buenas prácticas {.smaller}
 
 -   Empieza siempre con `#!/bin/bash`
--   Usa `set -euo pipefail` para detectar errores temprano
+-   Usa `set -euo pipefail` para detectar errores temprano. Detiene si hay error.
 -   **Entrecomilla** las variables: `"$archivo"`
 -   Comenta el *qué* y el *porqué*
 -   Valida los argumentos antes de procesar
