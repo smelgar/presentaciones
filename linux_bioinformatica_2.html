@@ -514,6 +514,11 @@ Sergio Melgar
 <span id="cb14-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st">: </span><span class="va">$(</span><span class="ex">contar_secuencias</span> <span class="va">$f)</span><span class="st"> secuencias"</span></span>
 <span id="cb14-9"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<ul>
+<li><p><strong><code>contar_secuencias() { grep -c &gt; $1 }</code></strong>: Crea una función para contar líneas con <code>grep -c</code>, pero le falta el patrón de búsqueda y redirige la salida (<code>&gt; $1</code>) hacia el nombre del archivo en vez de leerlo.</p></li>
+<li><p><strong><code>for f in *.fasta</code></strong>: Recorre todos los archivos que terminan en <code>.fasta</code> en la carpeta actual.</p></li>
+<li><p><strong><code>echo $f: $(contar_secuencias $f) secuencias</code></strong>: Imprime el nombre del archivo y el número devuelto por la función.</p></li>
+</ul>
 </section></section>
 <section>
 <section id="flujos-de-trabajo" class="title-slide slide level1 center" data-background-color="#2c3e50">
@@ -527,6 +532,7 @@ Sergio Melgar
 <ul>
 <li>Se implementa con scripts, <code>|</code> y variables</li>
 <li>Para flujos grandes existen <strong>Snakemake</strong> y <strong>Nextflow</strong> (siguiente nivel), no los veremos acá.</li>
+<li><strong>Snakemake y Nextflow son gestores de flujos de trabajo (<em>workflow managers</em></strong>) diseñados para automatizar, escalar y hacer reproducibles análisis de datos complejos, especialmente en bioinformática.</li>
 </ul>
 </section>
 <section id="pipeline-sencillo" class="slide level2">
@@ -550,12 +556,34 @@ Sergio Melgar
 <span id="cb16-16"><a href=""></a></span>
 <span id="cb16-17"><a href=""></a><span class="bu">echo</span> <span class="st">"Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<ul>
+<li><p><strong>Configuración inicial:</strong></p>
+<ul>
+<li><p><code>#!/bin/bash</code>: Indica que el script debe ejecutarse usando el intérprete Bash.</p></li>
+<li><p><code>set -e</code>: Detiene el script inmediatamente si ocurre cualquier error, evitando que siga ejecutando pasos sobre datos corruptos o incompletos.</p></li>
+<li><p><code>entrada=$1</code>: Guarda el nombre del archivo que le pases al ejecutar el script (por ejemplo, <code>./script.sh mis_datos.fasta</code>).</p></li>
+<li><p><code>salida=resultados</code> y <code>mkdir -p $salida</code>: Define el nombre de la carpeta de destino y la crea si no existe (<code>-p</code> evita errores si la carpeta ya estaba creada).</p></li>
+</ul></li>
+<li><p><strong>Paso 1: Conteo de secuencias</strong></p>
+<ul>
+<li><p><code>grep -c "&gt;" $entrada &gt; $salida/conteo.txt</code>: Busca las líneas que contienen el símbolo <code>&gt;</code> (que marcan el inicio de cada secuencia en formato FASTA), las cuenta (<code>-c</code>) y guarda el número en <code>resultados/conteo.txt</code></p>
+<p>.</p></li>
+</ul></li>
+<li><p><strong>Paso 2: Extracción de IDs</strong></p>
+<ul>
+<li><code>grep "&gt;" $entrada | sed 's/&gt;//' &gt; $salida/ids.txt</code>: Extrae todas las líneas de cabecera (<code>grep "&gt;"</code>), les borra el símbolo <code>&gt;</code> (<code>sed 's/&gt;//'</code>) y guarda los nombres limpios en <code>resultados/ids.txt</code>.</li>
+</ul></li>
+<li><p><strong>Paso 3: Ordenamiento</strong></p>
+<ul>
+<li><code>sort $salida/ids.txt &gt; $salida/ids_ordenados.txt</code>: Toma la lista de IDs extraídos, los ordena alfabéticamente y guarda el resultado final en <code>resultados/ids_ordenados.txt</code>.</li>
+</ul></li>
+</ul>
 </section>
 <section id="buenas-prácticas" class="slide level2 smaller">
 <h2>Buenas prácticas</h2>
 <ul>
 <li>Empieza siempre con <code>#!/bin/bash</code></li>
-<li>Usa <code>set -euo pipefail</code> para detectar errores temprano</li>
+<li>Usa <code>set -euo pipefail</code> para detectar errores temprano. Detiene si hay error.</li>
 <li><strong>Entrecomilla</strong> las variables: <code>"$archivo"</code></li>
 <li>Comenta el <em>qué</em> y el <em>porqué</em></li>
 <li>Valida los argumentos antes de procesar</li>
