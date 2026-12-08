@@ -143,14 +143,14 @@ fi
 
 ## Pruebas más comunes
 
-| Prueba      | Significa              |
-|-------------|------------------------|
-| `-f arch`   | existe y es archivo    |
-| `-d dir`    | existe y es directorio |
-| `-s arch`   | existe y no está vacío |
-| `$a -eq $b` | números iguales        |
-| `$a -gt $b` | \$a mayor que $b |     
-               | `"$a" == "\$b"\`      |
+| Prueba          | Significa                                    |
+|-----------------|----------------------------------------------|
+| `-f arch`       | existe y es archivo                          |
+| `-d dir`        | existe y es directorio                       |
+| `-s arch`       | existe y no está vacío                       |
+| `$a -eq $b`     | números iguales                              |
+| `$a -gt $b`     | a mayor que b                                |   
+| `"$a" == "$b"`  | cadenas iguales                              |
 
 ::: callout-tip
 Deja **espacios** dentro de los corchetes: `[ -f "$x" ]`. Y entrecomilla las variables.
@@ -324,6 +324,14 @@ echo "Listo."
 ./pipeline.sh datos.fasta 2>&1 | tee registro.log
 ```
 
+Este comando ejecuta tu script pipeline.sh sobre el archivo datos.fasta y, al mismo tiempo, muestra todo lo que ocurre en tu pantalla y lo guarda en un archivo de registro (registro.log).
+
+-   **`2>&1`**: Redirige los errores hacia la salida normal. En Linux/Bash existen dos canales de texto: el canal `1` (*stdout*, mensajes normales) y el canal `2` (*stderr*, mensajes de error). Con `2>&1` unes ambos canales en un solo flujo para que `tee` capture tanto los mensajes de avance como cualquier fallo.
+
+-   **`|`** (***pipe*** o tubería): Toma todo ese flujo combinado de mensajes y errores y se lo envía directamente al siguiente comando (`tee`).
+
+-   **`tee registro.log`**: Funciona como una bifurcación en forma de "T": imprime todo lo que recibe en la terminal para que lo veas en vivo, y simultáneamente escribe una copia exacta en el archivo `registro.log` (sobrescribiéndolo si ya existía).
+
 # Aplicaciones bioinformáticas {background-color="#2c3e50"}
 
 ## Herramientas de texto útiles
@@ -363,7 +371,19 @@ echo "GC: $gc"
 echo "% GC: $(echo "scale=2; $gc*100/$total" | bc)"
 ```
 
+::: callout-tip
+Si `bc` no está instalado: `sudo apt install bc`.
+
+Depura con `bash -x script.sh`.
+:::
+
 ## Aplicación 3: procesar muchas muestras
+
+Para instalar el software fastqc:
+
+```{bash}
+sudo apt install fastqc
+```
 
 ```{bash}
 #!/bin/bash
@@ -399,6 +419,20 @@ tail -f log.txt        # seguir el progreso
 ```
 
 Útil para análisis largos en servidores o clústeres.
+
+-   **`nohup`** (*No Hang Up*): Evita que el proceso se detenga si cierras la terminal o pierdes la conexión SSH.
+
+-   **`./pipeline.sh datos.fasta`**: Ejecuta el script llamado `pipeline.sh` pasándole `datos.fasta` como archivo de entrada.
+
+-   **`> log.txt`**: Redirige la salida estándar (mensajes normales del programa) hacia el archivo `log.txt`, creándolo o sobrescribiéndolo.
+
+-   **`2>&1`**: Redirige los errores (`2`) hacia el mismo lugar que la salida estándar (`1`), asegurando que tanto los mensajes normales como los de error se guarden en `log.txt`.
+
+-   **`&`**: Envía toda la ejecución anterior al **segundo plano** (*background*), liberando tu terminal inmediatamente para que puedas escribir otros comandos.
+
+**2. Monitoreo en tiempo real**
+
+-   **`tail -f log.txt`**: Lee las últimas líneas de `log.txt` y se queda "escuchando" (`-f` de *follow*) para mostrar en pantalla cualquier texto nuevo que el script vaya escribiendo.
 
 # 🧪 Ejercicio práctico {background-color="#1b6b4a"}
 
@@ -508,6 +542,46 @@ Ejecuta: `chmod +x pipeline.sh && ./pipeline.sh datos`
 ::: callout-tip
 Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh`.
 :::
+
+## Explicación
+
+**Configuración y validación inicial**
+
+-   `#!/bin/bash`: Indica al sistema operativo que debe ejecutar este archivo usando el intérprete de comandos Bash.
+
+-   `set -e`: Hace que el script se detenga inmediatamente si ocurre cualquier error en algún comando, evitando resultados corruptos.
+
+-   `if [ $# -ne 1 ]; then ... fi`: Verifica que hayas pasado exactamente un argumento al ejecutar el script (la ruta de la carpeta). Si no lo haces, muestra cómo usarlo (`Uso: ./pipeline.sh carpeta_con_fasta`) y se cierra con error (`exit 1`).
+
+-   `carpeta=$1`: Guarda la ruta de la carpeta ingresada en una variable llamada `carpeta`.
+
+**2. Preparación de salida**
+
+-   `mkdir -p resultados`: Crea una carpeta llamada `resultados`. La opción `-p` evita que dé error si la carpeta ya existe.
+
+-   `echo -e "archivo\tsecuencias\tbases\tGC" > resultados/resumen_final.tsv`: Crea el archivo de salida en formato TSV (valores separados por tabulaciones) y escribe la primera fila con los encabezados de las columnas. El símbolo `>` sobrescribe el archivo si ya existía.
+
+**3. Procesamiento de archivos (El bucle principal)**
+
+-   `for f in "$carpeta"/*.fasta; do ... done`: Inicia un ciclo que toma uno por uno todos los archivos terminados en `.fasta` dentro de la carpeta indicada.
+
+-   `n=$(grep -c ">" "$f")`: Cuenta cuántas líneas empiezan o contienen el símbolo `>`, que en formato FASTA marca el inicio de cada secuencia. Guarda el total en la variable `n`.
+
+-   `sec=$(grep -v ">" "$f" | tr -d '\n')`: Toma todas las líneas que **no** tienen `>` (`-v`), es decir, las letras de la secuencia (A, T, C, G), y elimina los saltos de línea (`tr -d '\n'`) para unir toda la secuencia en una sola cadena de texto continua.
+
+-   `bases=${#sec}`: Calcula la longitud total de esa cadena de texto, obteniendo el número total de nucleótidos (bases).
+
+-   `gc=$(echo "$sec" | tr -cd 'GCgc' | wc -c)`: Elimina todos los caracteres excepto G, C, g y c (`tr -cd`), y luego cuenta cuántos quedaron (`wc -c`) para saber el total de guaninas y citosinas.
+
+-   `pct=$(echo "scale=2; $gc*100/$bases" | bc)`: Usa la calculadora de terminal `bc` para sacar el porcentaje de GC con dos decimales (`scale=2`).
+
+-   `echo -e "$f\t$n\t$bases\t$pct" >> resultados/resumen_final.tsv`: Añade (`>>`) una nueva fila al archivo de resumen con los 4 datos calculados separados por tabulaciones.
+
+**4. Finalización**
+
+-   `cat resultados/resumen_final.tsv`: Imprime en la pantalla todo el contenido de la tabla generada para que puedas verla al instante.
+
+-   `echo "[3/3] Listo."`: Muestra un mensaje final confirmando que el proceso terminó con éxito.
 
 ## Resumen
 

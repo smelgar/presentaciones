@@ -384,10 +384,6 @@ Sergio Melgar
 <section id="pruebas-más-comunes" class="slide level2">
 <h2>Pruebas más comunes</h2>
 <table class="caption-top">
-<colgroup>
-<col style="width: 35%">
-<col style="width: 64%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Prueba</th>
@@ -413,8 +409,11 @@ Sergio Melgar
 </tr>
 <tr class="odd">
 <td><code>$a -gt $b</code></td>
-<td>$a mayor que <span class="math inline">\(b |
-               | `"\)</span>a” == “$b”`</td>
+<td>a mayor que b</td>
+</tr>
+<tr class="even">
+<td><code>"$a" == "$b"</code></td>
+<td>cadenas iguales</td>
 </tr>
 </tbody>
 </table>
@@ -593,6 +592,12 @@ Sergio Melgar
 <div class="cell">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href=""></a><span class="ex">./pipeline.sh</span> datos.fasta <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tee</span> registro.log</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p>Este comando ejecuta tu script pipeline.sh sobre el archivo datos.fasta y, al mismo tiempo, muestra todo lo que ocurre en tu pantalla y lo guarda en un archivo de registro (registro.log).</p>
+<ul>
+<li><p><strong><code>2&gt;&amp;1</code></strong>: Redirige los errores hacia la salida normal. En Linux/Bash existen dos canales de texto: el canal <code>1</code> (<em>stdout</em>, mensajes normales) y el canal <code>2</code> (<em>stderr</em>, mensajes de error). Con <code>2&gt;&amp;1</code> unes ambos canales en un solo flujo para que <code>tee</code> capture tanto los mensajes de avance como cualquier fallo.</p></li>
+<li><p><strong><code>|</code></strong> (<strong><em>pipe</em></strong> o tubería): Toma todo ese flujo combinado de mensajes y errores y se lo envía directamente al siguiente comando (<code>tee</code>).</p></li>
+<li><p><strong><code>tee registro.log</code></strong>: Funciona como una bifurcación en forma de “T”: imprime todo lo que recibe en la terminal para que lo veas en vivo, y simultáneamente escribe una copia exacta en el archivo <code>registro.log</code> (sobrescribiéndolo si ya existía).</p></li>
+</ul>
 </section></section>
 <section>
 <section id="aplicaciones-bioinformáticas" class="title-slide slide level1 center" data-background-color="#2c3e50">
@@ -634,20 +639,38 @@ Sergio Melgar
 <span id="cb20-6"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
 <span id="cb20-7"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>Si <code>bc</code> no está instalado: <code>sudo apt install bc</code>.</p>
+<p>Depura con <code>bash -x script.sh</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="aplicación-3-procesar-muchas-muestras" class="slide level2">
 <h2>Aplicación 3: procesar muchas muestras</h2>
+<p>Para instalar el software fastqc:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb21-2"><a href=""></a><span class="co"># Control de calidad de todas las muestras</span></span>
-<span id="cb21-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> qc</span>
-<span id="cb21-4"><a href=""></a></span>
-<span id="cb21-5"><a href=""></a><span class="cf">for</span> r1 <span class="kw">in</span> datos/<span class="pp">*</span>_R1.fastq.gz</span>
-<span id="cb21-6"><a href=""></a><span class="cf">do</span></span>
-<span id="cb21-7"><a href=""></a>    <span class="va">muestra</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$r1</span> _R1.fastq.gz<span class="va">)</span></span>
-<span id="cb21-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Analizando </span><span class="va">$muestra</span><span class="st">"</span></span>
-<span id="cb21-9"><a href=""></a>    <span class="ex">fastqc</span> <span class="va">$r1</span> datos/<span class="va">${muestra}</span>_R2.fastq.gz <span class="at">-o</span> qc/</span>
-<span id="cb21-10"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href=""></a><span class="fu">sudo</span> apt install fastqc</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb22-2"><a href=""></a><span class="co"># Control de calidad de todas las muestras</span></span>
+<span id="cb22-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> qc</span>
+<span id="cb22-4"><a href=""></a></span>
+<span id="cb22-5"><a href=""></a><span class="cf">for</span> r1 <span class="kw">in</span> datos/<span class="pp">*</span>_R1.fastq.gz</span>
+<span id="cb22-6"><a href=""></a><span class="cf">do</span></span>
+<span id="cb22-7"><a href=""></a>    <span class="va">muestra</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$r1</span> _R1.fastq.gz<span class="va">)</span></span>
+<span id="cb22-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Analizando </span><span class="va">$muestra</span><span class="st">"</span></span>
+<span id="cb22-9"><a href=""></a>    <span class="ex">fastqc</span> <span class="va">$r1</span> datos/<span class="va">${muestra}</span>_R2.fastq.gz <span class="at">-o</span> qc/</span>
+<span id="cb22-10"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li>El mismo código sirve para 3 o 3000 muestras</li>
@@ -657,20 +680,31 @@ Sergio Melgar
 <section id="aplicación-4-filtrar-variantes-vcf" class="slide level2">
 <h2>Aplicación 4: filtrar variantes (VCF)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href=""></a><span class="co"># Quitar encabezados y contar variantes por cromosoma</span></span>
-<span id="cb22-2"><a href=""></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^#"</span> variantes.vcf <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
-<span id="cb22-3"><a href=""></a></span>
-<span id="cb22-4"><a href=""></a><span class="co"># Quedarse con variantes que pasan el filtro</span></span>
-<span id="cb22-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$7=="PASS"'</span> variantes.vcf <span class="op">&gt;</span> pasan.vcf</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href=""></a><span class="co"># Quitar encabezados y contar variantes por cromosoma</span></span>
+<span id="cb23-2"><a href=""></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^#"</span> variantes.vcf <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb23-3"><a href=""></a></span>
+<span id="cb23-4"><a href=""></a><span class="co"># Quedarse con variantes que pasan el filtro</span></span>
+<span id="cb23-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$7=="PASS"'</span> variantes.vcf <span class="op">&gt;</span> pasan.vcf</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="aplicación-5-ejecución-en-segundo-plano" class="slide level2">
 <h2>Aplicación 5: ejecución en segundo plano</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href=""></a><span class="fu">nohup</span> ./pipeline.sh datos.fasta <span class="op">&gt;</span> log.txt <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
-<span id="cb23-2"><a href=""></a><span class="fu">tail</span> <span class="at">-f</span> log.txt        <span class="co"># seguir el progreso</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href=""></a><span class="fu">nohup</span> ./pipeline.sh datos.fasta <span class="op">&gt;</span> log.txt <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
+<span id="cb24-2"><a href=""></a><span class="fu">tail</span> <span class="at">-f</span> log.txt        <span class="co"># seguir el progreso</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Útil para análisis largos en servidores o clústeres.</p>
+<ul>
+<li><p><strong><code>nohup</code></strong> (<em>No Hang Up</em>): Evita que el proceso se detenga si cierras la terminal o pierdes la conexión SSH.</p></li>
+<li><p><strong><code>./pipeline.sh datos.fasta</code></strong>: Ejecuta el script llamado <code>pipeline.sh</code> pasándole <code>datos.fasta</code> como archivo de entrada.</p></li>
+<li><p><strong><code>&gt; log.txt</code></strong>: Redirige la salida estándar (mensajes normales del programa) hacia el archivo <code>log.txt</code>, creándolo o sobrescribiéndolo.</p></li>
+<li><p><strong><code>2&gt;&amp;1</code></strong>: Redirige los errores (<code>2</code>) hacia el mismo lugar que la salida estándar (<code>1</code>), asegurando que tanto los mensajes normales como los de error se guarden en <code>log.txt</code>.</p></li>
+<li><p><strong><code>&amp;</code></strong>: Envía toda la ejecución anterior al <strong>segundo plano</strong> (<em>background</em>), liberando tu terminal inmediatamente para que puedas escribir otros comandos.</p></li>
+</ul>
+<p><strong>2. Monitoreo en tiempo real</strong></p>
+<ul>
+<li><strong><code>tail -f log.txt</code></strong>: Lee las últimas líneas de <code>log.txt</code> y se queda “escuchando” (<code>-f</code> de <em>follow</em>) para mostrar en pantalla cualquier texto nuevo que el script vaya escribiendo.</li>
+</ul>
 </section></section>
 <section>
 <section id="ejercicio-práctico" class="title-slide slide level1 center" data-background-color="#1b6b4a">
@@ -681,23 +715,23 @@ Sergio Melgar
 <h2>Ejercicio: mini-pipeline de FASTA</h2>
 <p><strong>Parte 1 – Preparar los datos</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_scripts/datos <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/practica_scripts</span>
-<span id="cb24-2"><a href=""></a></span>
-<span id="cb24-3"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra1.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb24-4"><a href=""></a><span class="st">&gt;gen1</span></span>
-<span id="cb24-5"><a href=""></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
-<span id="cb24-6"><a href=""></a><span class="st">&gt;gen2</span></span>
-<span id="cb24-7"><a href=""></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCC</span></span>
-<span id="cb24-8"><a href=""></a><span class="op">EOF</span></span>
-<span id="cb24-9"><a href=""></a></span>
-<span id="cb24-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra2.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb24-11"><a href=""></a><span class="st">&gt;gen3</span></span>
-<span id="cb24-12"><a href=""></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
-<span id="cb24-13"><a href=""></a><span class="st">&gt;gen4</span></span>
-<span id="cb24-14"><a href=""></a><span class="st">GGGCCCGGGCCCATGATGCCC</span></span>
-<span id="cb24-15"><a href=""></a><span class="st">&gt;gen5</span></span>
-<span id="cb24-16"><a href=""></a><span class="st">ATATATATATATATGC</span></span>
-<span id="cb24-17"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_scripts/datos <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/practica_scripts</span>
+<span id="cb25-2"><a href=""></a></span>
+<span id="cb25-3"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra1.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb25-4"><a href=""></a><span class="st">&gt;gen1</span></span>
+<span id="cb25-5"><a href=""></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
+<span id="cb25-6"><a href=""></a><span class="st">&gt;gen2</span></span>
+<span id="cb25-7"><a href=""></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCC</span></span>
+<span id="cb25-8"><a href=""></a><span class="op">EOF</span></span>
+<span id="cb25-9"><a href=""></a></span>
+<span id="cb25-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra2.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb25-11"><a href=""></a><span class="st">&gt;gen3</span></span>
+<span id="cb25-12"><a href=""></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
+<span id="cb25-13"><a href=""></a><span class="st">&gt;gen4</span></span>
+<span id="cb25-14"><a href=""></a><span class="st">GGGCCCGGGCCCATGATGCCC</span></span>
+<span id="cb25-15"><a href=""></a><span class="st">&gt;gen5</span></span>
+<span id="cb25-16"><a href=""></a><span class="st">ATATATATATATATGC</span></span>
+<span id="cb25-17"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="ejercicio-retos" class="slide level2 smaller scrollable">
@@ -726,55 +760,55 @@ Sergio Melgar
 <section id="soluciones-12" class="slide level2 smaller">
 <h2>Soluciones (1/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href=""></a><span class="co"># hola.sh</span></span>
-<span id="cb25-2"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb25-3"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span></span>
-<span id="cb25-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, soy </span><span class="va">$nombre</span><span class="st">. Hoy es </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb25-5"><a href=""></a></span>
-<span id="cb25-6"><a href=""></a><span class="co"># contar.sh</span></span>
-<span id="cb25-7"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb25-8"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb25-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Archivo no encontrado"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
-<span id="cb25-10"><a href=""></a><span class="cf">fi</span></span>
-<span id="cb25-11"><a href=""></a><span class="bu">echo</span> <span class="st">"Secuencias: </span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb25-12"><a href=""></a></span>
-<span id="cb25-13"><a href=""></a><span class="co"># resumen.sh</span></span>
-<span id="cb25-14"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb25-15"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
-<span id="cb25-16"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> datos/<span class="pp">*</span>.fasta</span>
-<span id="cb25-17"><a href=""></a><span class="cf">do</span></span>
-<span id="cb25-18"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="va">$f)</span><span class="st">"</span></span>
-<span id="cb25-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href=""></a><span class="co"># hola.sh</span></span>
+<span id="cb26-2"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb26-3"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span></span>
+<span id="cb26-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, soy </span><span class="va">$nombre</span><span class="st">. Hoy es </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb26-5"><a href=""></a></span>
+<span id="cb26-6"><a href=""></a><span class="co"># contar.sh</span></span>
+<span id="cb26-7"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb26-8"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb26-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Archivo no encontrado"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
+<span id="cb26-10"><a href=""></a><span class="cf">fi</span></span>
+<span id="cb26-11"><a href=""></a><span class="bu">echo</span> <span class="st">"Secuencias: </span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb26-12"><a href=""></a></span>
+<span id="cb26-13"><a href=""></a><span class="co"># resumen.sh</span></span>
+<span id="cb26-14"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb26-15"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
+<span id="cb26-16"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> datos/<span class="pp">*</span>.fasta</span>
+<span id="cb26-17"><a href=""></a><span class="cf">do</span></span>
+<span id="cb26-18"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="va">$f)</span><span class="st">"</span></span>
+<span id="cb26-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="soluciones-22" class="slide level2 smaller">
 <h2>Soluciones (2/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb26-2"><a href=""></a><span class="co"># pipeline.sh</span></span>
-<span id="cb26-3"><a href=""></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb26-4"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$#</span> <span class="ot">-ne</span> 1 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb26-5"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Uso: </span><span class="va">$0</span><span class="st"> carpeta_con_fasta"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
-<span id="cb26-6"><a href=""></a><span class="cf">fi</span></span>
-<span id="cb26-7"><a href=""></a></span>
-<span id="cb26-8"><a href=""></a><span class="va">carpeta</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb26-9"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
-<span id="cb26-10"><a href=""></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"archivo\tsecuencias\tbases\tGC"</span> <span class="op">&gt;</span> resultados/resumen_final.tsv</span>
-<span id="cb26-11"><a href=""></a></span>
-<span id="cb26-12"><a href=""></a><span class="bu">echo</span> <span class="st">"[1/3] Analizando archivos..."</span></span>
-<span id="cb26-13"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="va">$carpeta</span>/<span class="pp">*</span>.fasta</span>
-<span id="cb26-14"><a href=""></a><span class="cf">do</span></span>
-<span id="cb26-15"><a href=""></a>    <span class="va">n</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="va">$f)</span></span>
-<span id="cb26-16"><a href=""></a>    <span class="va">sec</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$f</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
-<span id="cb26-17"><a href=""></a>    <span class="va">bases</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">sec}</span></span>
-<span id="cb26-18"><a href=""></a>    <span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="va">$sec</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
-<span id="cb26-19"><a href=""></a>    <span class="va">pct</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$bases</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span></span>
-<span id="cb26-20"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$n</span><span class="st">\t</span><span class="va">$bases</span><span class="st">\t</span><span class="va">$pct</span><span class="st">"</span> <span class="op">&gt;&gt;</span> resultados/resumen_final.tsv</span>
-<span id="cb26-21"><a href=""></a><span class="cf">done</span></span>
-<span id="cb26-22"><a href=""></a></span>
-<span id="cb26-23"><a href=""></a><span class="bu">echo</span> <span class="st">"[2/3] Mostrando resultados..."</span></span>
-<span id="cb26-24"><a href=""></a><span class="fu">cat</span> resultados/resumen_final.tsv</span>
-<span id="cb26-25"><a href=""></a><span class="bu">echo</span> <span class="st">"[3/3] Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-2"><a href=""></a><span class="co"># pipeline.sh</span></span>
+<span id="cb27-3"><a href=""></a><span class="bu">set</span> <span class="at">-e</span></span>
+<span id="cb27-4"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$#</span> <span class="ot">-ne</span> 1 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-5"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Uso: </span><span class="va">$0</span><span class="st"> carpeta_con_fasta"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
+<span id="cb27-6"><a href=""></a><span class="cf">fi</span></span>
+<span id="cb27-7"><a href=""></a></span>
+<span id="cb27-8"><a href=""></a><span class="va">carpeta</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb27-9"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
+<span id="cb27-10"><a href=""></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"archivo\tsecuencias\tbases\tGC"</span> <span class="op">&gt;</span> resultados/resumen_final.tsv</span>
+<span id="cb27-11"><a href=""></a></span>
+<span id="cb27-12"><a href=""></a><span class="bu">echo</span> <span class="st">"[1/3] Analizando archivos..."</span></span>
+<span id="cb27-13"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="va">$carpeta</span>/<span class="pp">*</span>.fasta</span>
+<span id="cb27-14"><a href=""></a><span class="cf">do</span></span>
+<span id="cb27-15"><a href=""></a>    <span class="va">n</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="va">$f)</span></span>
+<span id="cb27-16"><a href=""></a>    <span class="va">sec</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$f</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
+<span id="cb27-17"><a href=""></a>    <span class="va">bases</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">sec}</span></span>
+<span id="cb27-18"><a href=""></a>    <span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="va">$sec</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
+<span id="cb27-19"><a href=""></a>    <span class="va">pct</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$bases</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span></span>
+<span id="cb27-20"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$n</span><span class="st">\t</span><span class="va">$bases</span><span class="st">\t</span><span class="va">$pct</span><span class="st">"</span> <span class="op">&gt;&gt;</span> resultados/resumen_final.tsv</span>
+<span id="cb27-21"><a href=""></a><span class="cf">done</span></span>
+<span id="cb27-22"><a href=""></a></span>
+<span id="cb27-23"><a href=""></a><span class="bu">echo</span> <span class="st">"[2/3] Mostrando resultados..."</span></span>
+<span id="cb27-24"><a href=""></a><span class="fu">cat</span> resultados/resumen_final.tsv</span>
+<span id="cb27-25"><a href=""></a><span class="bu">echo</span> <span class="st">"[3/3] Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Ejecuta: <code>chmod +x pipeline.sh &amp;&amp; ./pipeline.sh datos</code></p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -790,6 +824,36 @@ Sergio Melgar
 </div>
 </div>
 </div>
+</section>
+<section id="explicación" class="slide level2">
+<h2>Explicación</h2>
+<p><strong>Configuración y validación inicial</strong></p>
+<ul>
+<li><p><code>#!/bin/bash</code>: Indica al sistema operativo que debe ejecutar este archivo usando el intérprete de comandos Bash.</p></li>
+<li><p><code>set -e</code>: Hace que el script se detenga inmediatamente si ocurre cualquier error en algún comando, evitando resultados corruptos.</p></li>
+<li><p><code>if [ $# -ne 1 ]; then ... fi</code>: Verifica que hayas pasado exactamente un argumento al ejecutar el script (la ruta de la carpeta). Si no lo haces, muestra cómo usarlo (<code>Uso: ./pipeline.sh carpeta_con_fasta</code>) y se cierra con error (<code>exit 1</code>).</p></li>
+<li><p><code>carpeta=$1</code>: Guarda la ruta de la carpeta ingresada en una variable llamada <code>carpeta</code>.</p></li>
+</ul>
+<p><strong>2. Preparación de salida</strong></p>
+<ul>
+<li><p><code>mkdir -p resultados</code>: Crea una carpeta llamada <code>resultados</code>. La opción <code>-p</code> evita que dé error si la carpeta ya existe.</p></li>
+<li><p><code>echo -e "archivo\tsecuencias\tbases\tGC" &gt; resultados/resumen_final.tsv</code>: Crea el archivo de salida en formato TSV (valores separados por tabulaciones) y escribe la primera fila con los encabezados de las columnas. El símbolo <code>&gt;</code> sobrescribe el archivo si ya existía.</p></li>
+</ul>
+<p><strong>3. Procesamiento de archivos (El bucle principal)</strong></p>
+<ul>
+<li><p><code>for f in "$carpeta"/*.fasta; do ... done</code>: Inicia un ciclo que toma uno por uno todos los archivos terminados en <code>.fasta</code> dentro de la carpeta indicada.</p></li>
+<li><p><code>n=$(grep -c "&gt;" "$f")</code>: Cuenta cuántas líneas empiezan o contienen el símbolo <code>&gt;</code>, que en formato FASTA marca el inicio de cada secuencia. Guarda el total en la variable <code>n</code>.</p></li>
+<li><p><code>sec=$(grep -v "&gt;" "$f" | tr -d '\n')</code>: Toma todas las líneas que <strong>no</strong> tienen <code>&gt;</code> (<code>-v</code>), es decir, las letras de la secuencia (A, T, C, G), y elimina los saltos de línea (<code>tr -d '\n'</code>) para unir toda la secuencia en una sola cadena de texto continua.</p></li>
+<li><p><code>bases=${#sec}</code>: Calcula la longitud total de esa cadena de texto, obteniendo el número total de nucleótidos (bases).</p></li>
+<li><p><code>gc=$(echo "$sec" | tr -cd 'GCgc' | wc -c)</code>: Elimina todos los caracteres excepto G, C, g y c (<code>tr -cd</code>), y luego cuenta cuántos quedaron (<code>wc -c</code>) para saber el total de guaninas y citosinas.</p></li>
+<li><p><code>pct=$(echo "scale=2; $gc*100/$bases" | bc)</code>: Usa la calculadora de terminal <code>bc</code> para sacar el porcentaje de GC con dos decimales (<code>scale=2</code>).</p></li>
+<li><p><code>echo -e "$f\t$n\t$bases\t$pct" &gt;&gt; resultados/resumen_final.tsv</code>: Añade (<code>&gt;&gt;</code>) una nueva fila al archivo de resumen con los 4 datos calculados separados por tabulaciones.</p></li>
+</ul>
+<p><strong>4. Finalización</strong></p>
+<ul>
+<li><p><code>cat resultados/resumen_final.tsv</code>: Imprime en la pantalla todo el contenido de la tabla generada para que puedas verla al instante.</p></li>
+<li><p><code>echo "[3/3] Listo."</code>: Muestra un mensaje final confirmando que el proceso terminó con éxito.</p></li>
+</ul>
 </section>
 <section id="resumen" class="slide level2">
 <h2>Resumen</h2>
