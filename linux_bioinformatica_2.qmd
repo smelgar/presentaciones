@@ -174,7 +174,7 @@ do
 done
 ```
 
--   `*.fastq` se expande a todos los archivos que coincidan
+-   `*.fastq` incluye a todos los archivos que coincidan con la extensión fastq
 -   Cada línea de FASTQ no vacía: 4 líneas = 1 lectura
 
 ## Bucle for: con números
@@ -207,7 +207,7 @@ done < secuencias.fasta
 
 -   **`< lista_muestras.txt`**: redirige el contenido del archivo hacia la entrada estándar (`stdin`) del bucle `while`.
 
-## Bucle while: leer un archivo línea por línea
+## Bucle while:
 
 ```{bash}
 contador=1
@@ -372,7 +372,7 @@ echo "% GC: $(echo "scale=2; $gc*100/$total" | bc)"
 ```
 
 ::: callout-tip
-Si `bc` no está instalado: `sudo apt install bc`.
+Si `bc` no está instalado: `sudo apt install bc`
 
 Depura con `bash -x script.sh`.
 :::
@@ -462,13 +462,14 @@ EOF
 
 ## Ejercicio: retos {.smaller}
 
-**Parte 2 – Escribe los scripts**
+**Escribe los scripts**
 
 1.  **`hola.sh`**: que imprima tu nombre y la fecha usando una variable y `$(date)`.
 2.  **`contar.sh`**: que reciba un archivo como argumento (`$1`), compruebe con `if` que existe y muestre cuántas secuencias tiene.
 3.  **`resumen.sh`**: un bucle `for` que recorra `datos/*.fasta` e imprima, para cada archivo, su nombre y nº de secuencias. Guarda el resultado en `resultados/resumen.tsv`.
 4.  **`gc.sh`**: calcula el **% GC** de un archivo FASTA recibido como argumento.
 
+<!--
 ## Ejercicio: desafío {.smaller}
 
 **Parte 3 – Pipeline final (`pipeline.sh`)**
@@ -483,7 +484,9 @@ Crea un script que:
 
 **Bonus:** ejecútalo con `nohup` en segundo plano y revisa el log con `tail`.
 
-## Soluciones (1/2) {.smaller}
+-->
+
+## Soluciones {.smaller}
 
 ```{bash}
 # hola.sh
@@ -505,7 +508,19 @@ for f in datos/*.fasta
 do
     echo -e "$f\t$(grep -c '>' $f)"
 done > resultados/resumen.tsv
+
+# gc.sh
+#!/bin/bash
+secuencia=$(grep -v ">" $1 | tr -d '\n')
+total=${#secuencia}
+gc=$(echo "$secuencia" | tr -cd 'GCgc' | wc -c)
+echo "Longitud: $total"
+echo "GC: $gc"
+echo "% GC: $(echo "scale=2; $gc*100/$total" | bc)"
+
 ```
+
+<!--
 
 ## Soluciones (2/2) {.smaller}
 
@@ -538,6 +553,8 @@ echo "[3/3] Listo."
 ```
 
 Ejecuta: `chmod +x pipeline.sh && ./pipeline.sh datos`
+
+
 
 ::: callout-tip
 Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh`.
@@ -582,6 +599,8 @@ Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh
 -   `cat resultados/resumen_final.tsv`: Imprime en la pantalla todo el contenido de la tabla generada para que puedas verla al instante.
 
 -   `echo "[3/3] Listo."`: Muestra un mensaje final confirmando que el proceso terminó con éxito.
+
+-->
 
 ## Resumen
 

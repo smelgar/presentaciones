@@ -449,7 +449,7 @@ Sergio Melgar
 <span id="cb10-4"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
-<li><code>*.fastq</code> se expande a todos los archivos que coincidan</li>
+<li><code>*.fastq</code> incluye a todos los archivos que coincidan con la extensión fastq</li>
 <li>Cada línea de FASTQ no vacía: 4 líneas = 1 lectura</li>
 </ul>
 </section>
@@ -481,8 +481,8 @@ Sergio Melgar
 <li><p><strong><code>&lt; lista_muestras.txt</code></strong>: redirige el contenido del archivo hacia la entrada estándar (<code>stdin</code>) del bucle <code>while</code>.</p></li>
 </ul>
 </section>
-<section id="bucle-while-leer-un-archivo-línea-por-línea-1" class="slide level2">
-<h2>Bucle while: leer un archivo línea por línea</h2>
+<section id="bucle-while" class="slide level2">
+<h2>Bucle while:</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="va">contador</span><span class="op">=</span>1</span>
 <span id="cb13-2"><a href=""></a><span class="cf">while</span> <span class="bu">[</span> <span class="va">$contador</span> <span class="ot">-le</span> 3 <span class="bu">]</span></span>
@@ -648,7 +648,7 @@ Sergio Melgar
 <p><strong>Tip</strong></p>
 </div>
 <div class="callout-content">
-<p>Si <code>bc</code> no está instalado: <code>sudo apt install bc</code>.</p>
+<p>Si <code>bc</code> no está instalado: <code>sudo apt install bc</code></p>
 <p>Depura con <code>bash -x script.sh</code>.</p>
 </div>
 </div>
@@ -736,29 +736,32 @@ Sergio Melgar
 </section>
 <section id="ejercicio-retos" class="slide level2 smaller scrollable">
 <h2>Ejercicio: retos</h2>
-<p><strong>Parte 2 – Escribe los scripts</strong></p>
+<p><strong>Escribe los scripts</strong></p>
 <ol type="1">
 <li><strong><code>hola.sh</code></strong>: que imprima tu nombre y la fecha usando una variable y <code>$(date)</code>.</li>
 <li><strong><code>contar.sh</code></strong>: que reciba un archivo como argumento (<code>$1</code>), compruebe con <code>if</code> que existe y muestre cuántas secuencias tiene.</li>
 <li><strong><code>resumen.sh</code></strong>: un bucle <code>for</code> que recorra <code>datos/*.fasta</code> e imprima, para cada archivo, su nombre y nº de secuencias. Guarda el resultado en <code>resultados/resumen.tsv</code>.</li>
 <li><strong><code>gc.sh</code></strong>: calcula el <strong>% GC</strong> de un archivo FASTA recibido como argumento.</li>
 </ol>
+<!--
+## Ejercicio: desafío {.smaller}
+
+**Parte 3 – Pipeline final (`pipeline.sh`)**
+
+Crea un script que:
+
+5.  Use `set -e` y verifique que recibió **un argumento** (si no, muestre el uso y termine con `exit 1`).
+6.  Cree la carpeta `resultados/` si no existe.
+7.  Para **cada** archivo `.fasta` en la carpeta indicada, calcule nº de secuencias, nº de bases y % GC.
+8.  Escriba una tabla `resultados/resumen_final.tsv` con las columnas: `archivo`, `secuencias`, `bases`, `GC`.
+9.  Imprima mensajes de progreso `[1/3]`, `[2/3]`...
+
+**Bonus:** ejecútalo con `nohup` en segundo plano y revisa el log con `tail`.
+
+-->
 </section>
-<section id="ejercicio-desafío" class="slide level2 smaller scrollable">
-<h2>Ejercicio: desafío</h2>
-<p><strong>Parte 3 – Pipeline final (<code>pipeline.sh</code>)</strong></p>
-<p>Crea un script que:</p>
-<ol start="5" type="1">
-<li>Use <code>set -e</code> y verifique que recibió <strong>un argumento</strong> (si no, muestre el uso y termine con <code>exit 1</code>).</li>
-<li>Cree la carpeta <code>resultados/</code> si no existe.</li>
-<li>Para <strong>cada</strong> archivo <code>.fasta</code> en la carpeta indicada, calcule nº de secuencias, nº de bases y % GC.</li>
-<li>Escriba una tabla <code>resultados/resumen_final.tsv</code> con las columnas: <code>archivo</code>, <code>secuencias</code>, <code>bases</code>, <code>GC</code>.</li>
-<li>Imprima mensajes de progreso <code>[1/3]</code>, <code>[2/3]</code>…</li>
-</ol>
-<p><strong>Bonus:</strong> ejecútalo con <code>nohup</code> en segundo plano y revisa el log con <code>tail</code>.</p>
-</section>
-<section id="soluciones-12" class="slide level2 smaller">
-<h2>Soluciones (1/2)</h2>
+<section id="soluciones" class="slide level2 smaller">
+<h2>Soluciones</h2>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href=""></a><span class="co"># hola.sh</span></span>
 <span id="cb26-2"><a href=""></a><span class="co">#!/bin/bash</span></span>
@@ -778,82 +781,103 @@ Sergio Melgar
 <span id="cb26-16"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> datos/<span class="pp">*</span>.fasta</span>
 <span id="cb26-17"><a href=""></a><span class="cf">do</span></span>
 <span id="cb26-18"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="va">$f)</span><span class="st">"</span></span>
-<span id="cb26-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb26-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span>
+<span id="cb26-20"><a href=""></a></span>
+<span id="cb26-21"><a href=""></a><span class="co"># gc.sh</span></span>
+<span id="cb26-22"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb26-23"><a href=""></a><span class="va">secuencia</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$1</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
+<span id="cb26-24"><a href=""></a><span class="va">total</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">secuencia}</span></span>
+<span id="cb26-25"><a href=""></a><span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$secuencia</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
+<span id="cb26-26"><a href=""></a><span class="bu">echo</span> <span class="st">"Longitud: </span><span class="va">$total</span><span class="st">"</span></span>
+<span id="cb26-27"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
+<span id="cb26-28"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="soluciones-22" class="slide level2 smaller">
-<h2>Soluciones (2/2)</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb27-2"><a href=""></a><span class="co"># pipeline.sh</span></span>
-<span id="cb27-3"><a href=""></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb27-4"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$#</span> <span class="ot">-ne</span> 1 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb27-5"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Uso: </span><span class="va">$0</span><span class="st"> carpeta_con_fasta"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
-<span id="cb27-6"><a href=""></a><span class="cf">fi</span></span>
-<span id="cb27-7"><a href=""></a></span>
-<span id="cb27-8"><a href=""></a><span class="va">carpeta</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb27-9"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
-<span id="cb27-10"><a href=""></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"archivo\tsecuencias\tbases\tGC"</span> <span class="op">&gt;</span> resultados/resumen_final.tsv</span>
-<span id="cb27-11"><a href=""></a></span>
-<span id="cb27-12"><a href=""></a><span class="bu">echo</span> <span class="st">"[1/3] Analizando archivos..."</span></span>
-<span id="cb27-13"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="va">$carpeta</span>/<span class="pp">*</span>.fasta</span>
-<span id="cb27-14"><a href=""></a><span class="cf">do</span></span>
-<span id="cb27-15"><a href=""></a>    <span class="va">n</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="va">$f)</span></span>
-<span id="cb27-16"><a href=""></a>    <span class="va">sec</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$f</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
-<span id="cb27-17"><a href=""></a>    <span class="va">bases</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">sec}</span></span>
-<span id="cb27-18"><a href=""></a>    <span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="va">$sec</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
-<span id="cb27-19"><a href=""></a>    <span class="va">pct</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$bases</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span></span>
-<span id="cb27-20"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$n</span><span class="st">\t</span><span class="va">$bases</span><span class="st">\t</span><span class="va">$pct</span><span class="st">"</span> <span class="op">&gt;&gt;</span> resultados/resumen_final.tsv</span>
-<span id="cb27-21"><a href=""></a><span class="cf">done</span></span>
-<span id="cb27-22"><a href=""></a></span>
-<span id="cb27-23"><a href=""></a><span class="bu">echo</span> <span class="st">"[2/3] Mostrando resultados..."</span></span>
-<span id="cb27-24"><a href=""></a><span class="fu">cat</span> resultados/resumen_final.tsv</span>
-<span id="cb27-25"><a href=""></a><span class="bu">echo</span> <span class="st">"[3/3] Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>Ejecuta: <code>chmod +x pipeline.sh &amp;&amp; ./pipeline.sh datos</code></p>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>Si <code>bc</code> no está instalado: <code>sudo apt install bc</code>. Depura con <code>bash -x script.sh</code>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="explicación" class="slide level2">
-<h2>Explicación</h2>
-<p><strong>Configuración y validación inicial</strong></p>
-<ul>
-<li><p><code>#!/bin/bash</code>: Indica al sistema operativo que debe ejecutar este archivo usando el intérprete de comandos Bash.</p></li>
-<li><p><code>set -e</code>: Hace que el script se detenga inmediatamente si ocurre cualquier error en algún comando, evitando resultados corruptos.</p></li>
-<li><p><code>if [ $# -ne 1 ]; then ... fi</code>: Verifica que hayas pasado exactamente un argumento al ejecutar el script (la ruta de la carpeta). Si no lo haces, muestra cómo usarlo (<code>Uso: ./pipeline.sh carpeta_con_fasta</code>) y se cierra con error (<code>exit 1</code>).</p></li>
-<li><p><code>carpeta=$1</code>: Guarda la ruta de la carpeta ingresada en una variable llamada <code>carpeta</code>.</p></li>
-</ul>
-<p><strong>2. Preparación de salida</strong></p>
-<ul>
-<li><p><code>mkdir -p resultados</code>: Crea una carpeta llamada <code>resultados</code>. La opción <code>-p</code> evita que dé error si la carpeta ya existe.</p></li>
-<li><p><code>echo -e "archivo\tsecuencias\tbases\tGC" &gt; resultados/resumen_final.tsv</code>: Crea el archivo de salida en formato TSV (valores separados por tabulaciones) y escribe la primera fila con los encabezados de las columnas. El símbolo <code>&gt;</code> sobrescribe el archivo si ya existía.</p></li>
-</ul>
-<p><strong>3. Procesamiento de archivos (El bucle principal)</strong></p>
-<ul>
-<li><p><code>for f in "$carpeta"/*.fasta; do ... done</code>: Inicia un ciclo que toma uno por uno todos los archivos terminados en <code>.fasta</code> dentro de la carpeta indicada.</p></li>
-<li><p><code>n=$(grep -c "&gt;" "$f")</code>: Cuenta cuántas líneas empiezan o contienen el símbolo <code>&gt;</code>, que en formato FASTA marca el inicio de cada secuencia. Guarda el total en la variable <code>n</code>.</p></li>
-<li><p><code>sec=$(grep -v "&gt;" "$f" | tr -d '\n')</code>: Toma todas las líneas que <strong>no</strong> tienen <code>&gt;</code> (<code>-v</code>), es decir, las letras de la secuencia (A, T, C, G), y elimina los saltos de línea (<code>tr -d '\n'</code>) para unir toda la secuencia en una sola cadena de texto continua.</p></li>
-<li><p><code>bases=${#sec}</code>: Calcula la longitud total de esa cadena de texto, obteniendo el número total de nucleótidos (bases).</p></li>
-<li><p><code>gc=$(echo "$sec" | tr -cd 'GCgc' | wc -c)</code>: Elimina todos los caracteres excepto G, C, g y c (<code>tr -cd</code>), y luego cuenta cuántos quedaron (<code>wc -c</code>) para saber el total de guaninas y citosinas.</p></li>
-<li><p><code>pct=$(echo "scale=2; $gc*100/$bases" | bc)</code>: Usa la calculadora de terminal <code>bc</code> para sacar el porcentaje de GC con dos decimales (<code>scale=2</code>).</p></li>
-<li><p><code>echo -e "$f\t$n\t$bases\t$pct" &gt;&gt; resultados/resumen_final.tsv</code>: Añade (<code>&gt;&gt;</code>) una nueva fila al archivo de resumen con los 4 datos calculados separados por tabulaciones.</p></li>
-</ul>
-<p><strong>4. Finalización</strong></p>
-<ul>
-<li><p><code>cat resultados/resumen_final.tsv</code>: Imprime en la pantalla todo el contenido de la tabla generada para que puedas verla al instante.</p></li>
-<li><p><code>echo "[3/3] Listo."</code>: Muestra un mensaje final confirmando que el proceso terminó con éxito.</p></li>
-</ul>
+<!--
+
+## Soluciones (2/2) {.smaller}
+
+
+::: {.cell}
+
+```{.bash .cell-code}
+#!/bin/bash
+# pipeline.sh
+set -e
+if [ $# -ne 1 ]; then
+    echo "Uso: $0 carpeta_con_fasta"; exit 1
+fi
+
+carpeta=$1
+mkdir -p resultados
+echo -e "archivo\tsecuencias\tbases\tGC" > resultados/resumen_final.tsv
+
+echo "[1/3] Analizando archivos..."
+for f in $carpeta/*.fasta
+do
+    n=$(grep -c ">" $f)
+    sec=$(grep -v ">" $f | tr -d '\n')
+    bases=${#sec}
+    gc=$(echo $sec | tr -cd 'GCgc' | wc -c)
+    pct=$(echo "scale=2; $gc*100/$bases" | bc)
+    echo -e "$f\t$n\t$bases\t$pct" >> resultados/resumen_final.tsv
+done
+
+echo "[2/3] Mostrando resultados..."
+cat resultados/resumen_final.tsv
+echo "[3/3] Listo."
+```
+:::
+
+
+Ejecuta: `chmod +x pipeline.sh && ./pipeline.sh datos`
+
+
+
+::: callout-tip
+Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh`.
+:::
+
+## Explicación
+
+**Configuración y validación inicial**
+
+-   `#!/bin/bash`: Indica al sistema operativo que debe ejecutar este archivo usando el intérprete de comandos Bash.
+
+-   `set -e`: Hace que el script se detenga inmediatamente si ocurre cualquier error en algún comando, evitando resultados corruptos.
+
+-   `if [ $# -ne 1 ]; then ... fi`: Verifica que hayas pasado exactamente un argumento al ejecutar el script (la ruta de la carpeta). Si no lo haces, muestra cómo usarlo (`Uso: ./pipeline.sh carpeta_con_fasta`) y se cierra con error (`exit 1`).
+
+-   `carpeta=$1`: Guarda la ruta de la carpeta ingresada en una variable llamada `carpeta`.
+
+**2. Preparación de salida**
+
+-   `mkdir -p resultados`: Crea una carpeta llamada `resultados`. La opción `-p` evita que dé error si la carpeta ya existe.
+
+-   `echo -e "archivo\tsecuencias\tbases\tGC" > resultados/resumen_final.tsv`: Crea el archivo de salida en formato TSV (valores separados por tabulaciones) y escribe la primera fila con los encabezados de las columnas. El símbolo `>` sobrescribe el archivo si ya existía.
+
+**3. Procesamiento de archivos (El bucle principal)**
+
+-   `for f in "$carpeta"/*.fasta; do ... done`: Inicia un ciclo que toma uno por uno todos los archivos terminados en `.fasta` dentro de la carpeta indicada.
+
+-   `n=$(grep -c ">" "$f")`: Cuenta cuántas líneas empiezan o contienen el símbolo `>`, que en formato FASTA marca el inicio de cada secuencia. Guarda el total en la variable `n`.
+
+-   `sec=$(grep -v ">" "$f" | tr -d '\n')`: Toma todas las líneas que **no** tienen `>` (`-v`), es decir, las letras de la secuencia (A, T, C, G), y elimina los saltos de línea (`tr -d '\n'`) para unir toda la secuencia en una sola cadena de texto continua.
+
+-   `bases=${#sec}`: Calcula la longitud total de esa cadena de texto, obteniendo el número total de nucleótidos (bases).
+
+-   `gc=$(echo "$sec" | tr -cd 'GCgc' | wc -c)`: Elimina todos los caracteres excepto G, C, g y c (`tr -cd`), y luego cuenta cuántos quedaron (`wc -c`) para saber el total de guaninas y citosinas.
+
+-   `pct=$(echo "scale=2; $gc*100/$bases" | bc)`: Usa la calculadora de terminal `bc` para sacar el porcentaje de GC con dos decimales (`scale=2`).
+
+-   `echo -e "$f\t$n\t$bases\t$pct" >> resultados/resumen_final.tsv`: Añade (`>>`) una nueva fila al archivo de resumen con los 4 datos calculados separados por tabulaciones.
+
+**4. Finalización**
+
+-   `cat resultados/resumen_final.tsv`: Imprime en la pantalla todo el contenido de la tabla generada para que puedas verla al instante.
+
+-   `echo "[3/3] Listo."`: Muestra un mensaje final confirmando que el proceso terminó con éxito.
+
+-->
 </section>
 <section id="resumen" class="slide level2">
 <h2>Resumen</h2>
