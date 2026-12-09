@@ -143,14 +143,14 @@ fi
 
 ## Pruebas más comunes
 
-| Prueba          | Significa                                    |
-|-----------------|----------------------------------------------|
-| `-f arch`       | existe y es archivo                          |
-| `-d dir`        | existe y es directorio                       |
-| `-s arch`       | existe y no está vacío                       |
-| `$a -eq $b`     | números iguales                              |
-| `$a -gt $b`     | a mayor que b                                |   
-| `"$a" == "$b"`  | cadenas iguales                              |
+| Prueba         | Significa              |
+|----------------|------------------------|
+| `-f arch`      | existe y es archivo    |
+| `-d dir`       | existe y es directorio |
+| `-s arch`      | existe y no está vacío |
+| `$a -eq $b`    | números iguales        |
+| `$a -gt $b`    | a mayor que b          |
+| `"$a" == "$b"` | cadenas iguales        |
 
 ::: callout-tip
 Deja **espacios** dentro de los corchetes: `[ -f "$x" ]`. Y entrecomilla las variables.
@@ -469,6 +469,7 @@ EOF
 3.  **`resumen.sh`**: un bucle `for` que recorra `datos/*.fasta` e imprima, para cada archivo, su nombre y nº de secuencias. Guarda el resultado en `resultados/resumen.tsv`.
 4.  **`gc.sh`**: calcula el **% GC** de un archivo FASTA recibido como argumento.
 
+```{=html}
 <!--
 ## Ejercicio: desafío {.smaller}
 
@@ -485,6 +486,7 @@ Crea un script que:
 **Bonus:** ejecútalo con `nohup` en segundo plano y revisa el log con `tail`.
 
 -->
+```
 
 ## Soluciones {.smaller}
 
@@ -520,6 +522,7 @@ echo "% GC: $(echo "scale=2; $gc*100/$total" | bc)"
 
 ```
 
+````{=html}
 <!--
 
 ## Soluciones (2/2) {.smaller}
@@ -601,6 +604,7 @@ Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh
 -   `echo "[3/3] Listo."`: Muestra un mensaje final confirmando que el proceso terminó con éxito.
 
 -->
+````
 
 ## Resumen
 
@@ -609,6 +613,14 @@ Si `bc` no está instalado: `sudo apt install bc`. Depura con `bash -x script.sh
 -   **Condicionales** (`if`) y **bucles** (`for`, `while`)
 -   Los **pipelines** encadenan pasos de análisis
 -   Los scripts automatizan QC, estadísticas, filtrado de variantes y más
+
+## Historial
+
+Para subir el historial de comandos a la plataforma del curso:
+
+`history >> historial.txt # grabar los comandos empleados`
+
+`cloudshell download historial.txt #descargar el archivo creado.`
 
 ## ¡Gracias! {.center}
 

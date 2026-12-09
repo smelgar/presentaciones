@@ -1,0 +1,516 @@
+---
+title: "BLAST y búsqueda de secuencias por similitud"
+subtitle: "Un ejemplo para aprender a instalar y usar software bioinformático en Linux"
+author: "Tu nombre"
+date: today
+lang: es
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: slide
+    code-copy: true
+    footer: "BLAST en Linux"
+    scrollable: true
+engine: knitr
+execute:
+  eval: false
+  echo: true
+---
+
+## Objetivos de la sesión {.smaller}
+
+- Entender **qué es BLAST**, cómo funciona y **por qué es tan importante**
+- Interpretar los resultados: *E-value*, *bit score*, identidad y cobertura
+- Aprender el **proceso general para instalar software** en Linux
+- Instalar y usar **BLAST+** desde la línea de comandos
+- Realizar una **práctica completa**: crear una base de datos y buscar secuencias
+
+::: {.callout-note}
+BLAST es el pretexto ideal: el mismo flujo (instalar → verificar → leer la ayuda → probar con datos pequeños → automatizar) sirve para casi cualquier herramienta bioinformática.
+:::
+
+# Parte 1. Bases de BLAST {background-color="#2c3e50"}
+
+## ¿Qué es BLAST?
+
+**B**asic **L**ocal **A**lignment **S**earch **T**ool (Altschul et al., 1990)
+
+- Algoritmo y programa que **compara una secuencia problema (*query*)** contra una **base de datos** de secuencias
+- Encuentra regiones de **similitud local** entre secuencias
+- Devuelve una lista de **coincidencias (*hits*)** con una medida de significancia estadística
+- Es **heurístico**: mucho más rápido que un alineamiento exhaustivo (Smith-Waterman), con una pérdida mínima de sensibilidad
+
+## ¿Para qué sirve? Importancia
+
+- **Identificar** una secuencia desconocida (¿qué gen o proteína es?)
+- **Inferir función** por homología con secuencias anotadas
+- **Identificar especies** (p. ej. barcoding con 16S, ITS, COI)
+- Buscar **ortólogos y parálogos**, y familias génicas
+- **Controlar la calidad** de ensamblajes y detectar contaminación
+- Anotar genomas y transcriptomas a gran escala
+- Apoyar la **filogenética**: seleccionar secuencias para alinear
+
+::: {.callout-tip}
+Es una de las herramientas más citadas de la biología computacional.
+:::
+
+## Similitud vs. homología {.smaller}
+
+| Concepto | Significado |
+|---|---|
+| **Similitud** | Porcentaje de coincidencia observable entre dos secuencias (se mide) |
+| **Homología** | Ancestro evolutivo común (se **infiere**, no se mide: es sí o no) |
+
+- Alta similitud **significativa** sugiere homología
+- **Ortólogos**: genes que divergieron por especiación
+- **Parálogos**: genes que divergieron por duplicación
+- Se prefiere comparar **proteínas** en lugar de ADN para relaciones lejanas: el código es degenerado y las proteínas se conservan más
+
+## ¿Cómo funciona? (idea general)
+
+1. **Palabras (*seeds*)**: la query se divide en fragmentos cortos (*words*; p. ej. 3 aa en proteínas, 11-28 nt en ADN)
+2. **Búsqueda de coincidencias** de esas palabras en la base de datos
+3. **Extensión**: cada coincidencia se amplía en ambas direcciones mientras la puntuación mejore
+4. Se obtienen **HSP** (*High-scoring Segment Pairs*): segmentos alineados con alta puntuación
+5. Se calcula la **significancia estadística** (E-value) y se ordenan los resultados
+
+## La familia de programas BLAST {.smaller}
+
+| Programa | Query | Base de datos | Uso típico |
+|---|---|---|---|
+| `blastn` | nucleótidos | nucleótidos | identificar ADN, primers, especies |
+| `blastp` | proteína | proteína | función, homólogos |
+| `blastx` | nucleótidos (traducido 6 marcos) | proteína | transcritos/ORFs sin anotar |
+| `tblastn` | proteína | nucleótidos (traducido) | buscar un gen en un genoma |
+| `tblastx` | nucleótidos (traducido) | nucleótidos (traducido) | comparaciones muy sensibles |
+
+## Cómo interpretar los resultados {.smaller}
+
+| Métrica | Qué indica |
+|---|---|
+| **E-value** | Nº de coincidencias **esperadas por azar** con esa puntuación. **Menor = más significativo** (p. ej. < 1e-5; < 1e-50 es muy fuerte) |
+| **Bit score** | Puntuación normalizada: **mayor = mejor**; comparable entre búsquedas |
+| **% identidad** | Porcentaje de posiciones idénticas en el alineamiento |
+| **Cobertura (*query coverage*)** | % de la query que queda alineada |
+| **Longitud del alineamiento** | Una identidad alta en 10 aa puede ser poco informativa |
+
+::: {.callout-warning}
+No te fijes solo en el % de identidad: combina **E-value + cobertura + identidad**.
+:::
+
+## Bases de datos habituales
+
+- **nr / nt**: colecciones no redundantes de proteínas / nucleótidos (NCBI)
+- **RefSeq**: secuencias curadas y de referencia
+- **Swiss-Prot**: proteínas anotadas manualmente (alta calidad)
+- **Bases propias**: tus genomas, ensamblajes o secuencias de interés
+
+## BLAST web vs. BLAST local {.smaller}
+
+| | **Web (NCBI)** | **Local (BLAST+)** |
+|---|---|---|
+| Instalación | No requiere | Sí |
+| Volumen | Pocas secuencias | Miles o millones |
+| Automatización | Limitada | Total (scripts, *pipelines*) |
+| Base de datos | Las de NCBI | Cualquiera, incluida la tuya |
+| Privacidad | Datos enviados a un servidor | Datos en tu equipo |
+| Velocidad | Depende de la cola | Depende de tu hardware |
+
+## Limitaciones a tener en cuenta
+
+- Un *hit* no prueba que la función sea la misma
+- La **calidad de la anotación** en la base de datos se hereda (errores de anotación)
+- Sensibilidad baja para homología muy remota (existen PSI-BLAST, HMMER, DIAMOND)
+- Secuencias de baja complejidad pueden dar resultados engañosos (se filtran por defecto)
+- Para volúmenes enormes de proteínas, **DIAMOND** es mucho más rápido
+
+# Parte 2. Instalación y uso en Linux {background-color="#2c3e50"}
+
+## Cómo se instala software en Linux {.smaller}
+
+| Método | Ejemplo | Cuándo usarlo |
+|---|---|---|
+| **Gestor de paquetes del sistema** | `sudo apt install ...` | Rápido; requiere permisos de administrador |
+| **Conda / Mamba (Bioconda)** | `conda install -c bioconda ...` | Sin *sudo*; entornos aislados; el más usado en bioinformática |
+| **Binarios precompilados** | descargar `.tar.gz` y descomprimir | Versión concreta; clústeres sin permisos |
+| **Compilar desde código fuente** | `./configure && make && make install` | Última opción; máximo control |
+
+::: {.callout-tip}
+En un **clúster (HPC)** casi siempre se usa conda o *módulos* (`module load blast`).
+:::
+
+## Opción 1: instalar con apt (Debian/Ubuntu)
+
+```{bash}
+sudo apt update
+sudo apt install ncbi-blast+
+```
+
+Comprobar:
+
+```{bash}
+which blastn          # ¿dónde está instalado?
+blastn -version       # versión instalada
+```
+
+::: {.callout-note}
+El paquete de los repositorios puede no ser la versión más reciente.
+:::
+
+## Opción 2: instalar con conda (Bioconda)
+
+```{bash}
+# Crear un entorno aislado para BLAST
+conda create -n blast -c conda-forge -c bioconda blast
+conda activate blast
+
+blastn -version
+conda deactivate      # salir del entorno
+```
+
+- Cada entorno tiene **sus propias versiones**: evita conflictos
+- Muy reproducible: `conda env export > blast_env.yml`
+
+## Opción 3: binarios precompilados {.smaller}
+
+Descarga la versión para Linux desde el FTP de NCBI (`ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/`):
+
+```{bash}
+tar -xzvf ncbi-blast-*-x64-linux.tar.gz        # descomprimir
+mkdir -p ~/software && mv ncbi-blast-* ~/software/
+
+# Añadir al PATH (permanente)
+echo 'export PATH=$PATH:~/software/ncbi-blast-*/bin' >> ~/.bashrc
+source ~/.bashrc
+
+blastn -version
+```
+
+- `PATH`: lista de carpetas donde BASH busca ejecutables
+- Sin estar en el `PATH` habría que escribir la ruta completa
+
+## Después de instalar: ritual de verificación
+
+```{bash}
+which blastn              # ubicación
+blastn -version           # versión
+blastn -help              # ayuda corta
+blastn -h                 # ayuda resumida
+blastn -help | less       # ayuda completa, paginada
+```
+
+Siempre **prueba con datos pequeños** antes de lanzar un análisis grande.
+
+## Flujo de trabajo con BLAST+
+
+```
+ FASTA (subject) ──► makeblastdb ──► base de datos
+                                           │
+ FASTA (query)  ───────────────────────► blastp / blastn ──► resultados
+```
+
+1. **Formatear** el FASTA de referencia como base de datos: `makeblastdb`
+2. **Buscar** la query en la base de datos: `blastn`, `blastp`, ...
+3. **Filtrar e interpretar** los resultados con `sort`, `awk`, `cut`...
+
+## Paso 1: crear la base de datos
+
+```{bash}
+makeblastdb -in proteinas.fasta \
+            -dbtype prot \
+            -out db/prot_db \
+            -parse_seqids \
+            -title "Mi base de proteinas"
+```
+
+- `-dbtype`: `nucl` (ADN/ARN) o `prot` (proteínas)
+- `-out`: nombre (prefijo) de la base de datos
+- `-parse_seqids`: permite recuperar secuencias por su identificador
+
+```{bash}
+blastdbcmd -db db/prot_db -info      # resumen de la base de datos
+```
+
+## Paso 2: ejecutar la búsqueda
+
+```{bash}
+blastp -query consulta.fasta \
+       -db db/prot_db \
+       -out resultados/consulta_vs_db.txt \
+       -evalue 1e-5 \
+       -num_threads 4
+```
+
+| Opción | Función |
+|---|---|
+| `-query` | archivo FASTA con las secuencias problema |
+| `-db` | base de datos (prefijo) |
+| `-out` | archivo de salida |
+| `-evalue` | umbral máximo de E-value |
+| `-num_threads` | nº de núcleos a usar |
+| `-max_target_seqs` | máximo de hits por query |
+
+## Formatos de salida (`-outfmt`) {.smaller}
+
+| Código | Formato |
+|---|---|
+| `0` | Alineamientos por pares (por defecto, legible) |
+| `5` / `16` | XML |
+| `6` | **Tabular** (el más útil para análisis) |
+| `7` | Tabular con comentarios |
+| `10` | CSV |
+| `15` | JSON |
+
+```{bash}
+blastp -query q.fasta -db db/prot_db -outfmt 6
+```
+
+Columnas del formato 6 por defecto:
+
+`qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore`
+
+## Formato tabular personalizado
+
+```{bash}
+blastp -query q.fasta -db db/prot_db \
+       -outfmt "6 qseqid sseqid pident length qcovs evalue bitscore stitle" \
+       -out resultados/tabla.tsv
+```
+
+- Puedes elegir las columnas que necesites
+- `qcovs`: cobertura de la query
+- `stitle`: descripción completa del hit
+
+## Procesar los resultados con herramientas de Linux
+
+```{bash}
+# Mejor hit por query (ordenar por bit score y quedarse con el primero)
+sort -k1,1 -k12,12nr resultados/tabla.tsv | awk '!visto[$1]++'
+
+# Solo hits con >= 90% de identidad
+awk '$3 >= 90' resultados/tabla.tsv
+
+# ¿Cuántos hits por query?
+cut -f1 resultados/tabla.tsv | sort | uniq -c
+
+# Recuperar la secuencia de un hit
+blastdbcmd -db db/prot_db -entry hba_humano
+```
+
+## Descargar bases de datos de NCBI
+
+```{bash}
+# Ver bases disponibles
+update_blastdb.perl --showall
+
+# Descargar una base (ejemplo: Swiss-Prot) y descomprimir
+update_blastdb.perl --decompress swissprot
+
+# Indicar dónde están las bases de datos
+export BLASTDB=~/blastdb
+blastp -query q.fasta -db swissprot -outfmt 6
+```
+
+::: {.callout-warning}
+`nr` y `nt` ocupan **cientos de GB**. Descárgalas solo si tienes espacio (`df -h`) y las necesitas.
+:::
+
+## Buenas prácticas
+
+- Empieza con una **base de datos pequeña** para probar parámetros
+- Guarda **comandos y versiones** (reproducibilidad): `blastn -version`
+- Usa **formato 6** para automatizar el análisis
+- Ajusta `-evalue`, `-max_target_seqs`, `-num_threads`
+- Para ADN muy corto usa `-task blastn-short`; para ADN divergente `-task blastn` (en lugar de *megablast*)
+- Documenta con un **script** (`.sh`) en vez de comandos sueltos
+
+## Ejemplo: BLAST dentro de un script
+
+```{bash}
+#!/bin/bash
+set -e
+db=$1
+mkdir -p resultados
+
+for q in consultas/*.fasta
+do
+    nombre=$(basename $q .fasta)
+    echo "Buscando $nombre..."
+    blastp -query $q -db $db -evalue 1e-5 \
+           -outfmt "6 qseqid sseqid pident length qcovs evalue bitscore" \
+           -out resultados/${nombre}.tsv
+done
+echo "Listo."
+```
+
+# 🧪 Parte 3. Práctica {background-color="#1b6b4a"}
+
+## Práctica: preparación {.smaller}
+
+Verifica que BLAST+ está instalado y crea tu espacio de trabajo:
+
+```{bash}
+blastp -version || echo "Instala BLAST+ (apt o conda)"
+
+mkdir -p ~/practica_blast/{datos,db,resultados}
+cd ~/practica_blast
+```
+
+Crea la base de datos de referencia (3 proteínas: α-globina, β-globina y mioglobina):
+
+```{bash}
+cat > datos/proteinas.fasta << 'EOF'
+>hba_humano alfa-globina
+MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR
+>hbb_humano beta-globina
+MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH
+>mb_mioglobina mioglobina
+MGLSDGEWQLVLNVWGKVEADIPGHGQEVLIRLFKGHPETLEKFDKFKHLKSEDEMKASEDLKKHGATVLTALGGILKKKGHHEAELKPLAQSHATKHKIPIKYLEFISEAIIHVLHSRHPGDFGADAQGAMNKALELFRKDIAAKYKELGYQG
+EOF
+```
+
+## Práctica: secuencias problema {.smaller}
+
+Dos *queries*: una es un **fragmento de α-globina con 2 sustituciones**; la otra es una secuencia **sin relación**.
+
+```{bash}
+cat > datos/consulta.fasta << 'EOF'
+>query1_fragmento_mutado
+GKVGAHAGEYGAQALERMFLSFPTTKTYFPHFDVSHGSAQVKGHGKKVADALTNAVAHVDDMPNALS
+>query2_sin_relacion
+MSTWQPLDEHKNRYCIFVAGSTPEQWHKLMNDRRSTVYYIPCEQAGHKLMFWDERTYSNQPLKVCAIHGFEDRTSWYQNLKMPVVEACHRSDG
+EOF
+```
+
+## Práctica: retos (parte A) {.smaller}
+
+1. **Crea la base de datos** `db/prot_db` con `makeblastdb` (tipo proteína, con `-parse_seqids`).
+2. Usa `blastdbcmd -info` y responde: ¿cuántas secuencias contiene y cuántos aminoácidos en total?
+3. Ejecuta **`blastp`** con `consulta.fasta` contra la base de datos, con salida **por defecto** en `resultados/salida_por_defecto.txt`. Ábrela con `less`.
+   - ¿Cuál es el mejor *hit* de `query1`?
+   - ¿Qué E-value y qué identidad tiene?
+4. Repite la búsqueda con **formato tabular** (`-outfmt 6`) y guárdala en `resultados/tabla.tsv`.
+5. ¿Qué ocurre con `query2`? ¿Por qué crees que no devuelve resultados significativos?
+
+## Práctica: retos (parte B) {.smaller}
+
+6. Ejecuta de nuevo con **columnas personalizadas**: `qseqid sseqid pident length qcovs evalue bitscore`, y añade una **cabecera** al archivo con `echo -e`.
+7. Cambia el umbral a `-evalue 10` y compara: ¿aparecen más hits? ¿Son fiables?
+8. Con `blastdbcmd`, **recupera la secuencia** del mejor hit y guárdala en `resultados/mejor_hit.fasta`.
+9. Con `awk`, filtra solo los hits con **identidad ≥ 90 %**.
+10. Escribe un script **`buscar.sh`** que reciba como argumentos la query y la base de datos, y guarde los resultados en `resultados/<nombre_query>.tsv`.
+
+**Bonus (ADN):** repite el flujo con `blastn` usando las secuencias de la última diapositiva de la práctica.
+
+## Bonus: datos de nucleótidos {.smaller}
+
+```{bash}
+cat > datos/genes.fasta << 'EOF'
+>gen1
+ATGAAACGTCTAGCTAGCATCGATCGGGATATCGCGCGATTTAGCTAGGCTAAGCTTGGATCCAGCT
+>gen2
+ATGGCTAAGCTGACCGGTTAACGTACCGATCGGATCCTAGGCTTAACGGATCCATGGCAATTGCCGGAT
+>gen3
+ATGCCCGGGTTTAAACCCGGGTTTATATGCGCGCATATGCGATCGATCGTAGCTAGCTAAATTTCGA
+EOF
+
+cat > datos/consulta_nt.fasta << 'EOF'
+>q_nt_mutada
+CTAACCGGTTAACGTACCGATCGGATCCTAGGCATAACGGATCC
+EOF
+
+makeblastdb -in datos/genes.fasta -dbtype nucl -out db/nt_db -parse_seqids
+blastn -query datos/consulta_nt.fasta -db db/nt_db -task blastn \
+       -outfmt 6 -out resultados/nt.tsv
+```
+
+La *query* proviene de `gen2` con 2 cambios. ¿Qué identidad obtienes? ¿Por qué se usa `-task blastn`?
+
+## Soluciones (1/2) {.smaller}
+
+```{bash}
+# 1. Crear la base de datos
+makeblastdb -in datos/proteinas.fasta -dbtype prot \
+            -out db/prot_db -parse_seqids
+
+# 2. Información
+blastdbcmd -db db/prot_db -info       # 3 secuencias
+
+# 3. Salida por defecto
+blastp -query datos/consulta.fasta -db db/prot_db \
+       -out resultados/salida_por_defecto.txt
+less resultados/salida_por_defecto.txt
+# Mejor hit de query1: hba_humano, identidad ~97 %, E-value muy bajo
+
+# 4. Tabular
+blastp -query datos/consulta.fasta -db db/prot_db \
+       -outfmt 6 -out resultados/tabla.tsv
+cat resultados/tabla.tsv
+
+# 5. query2 no tiene similitud significativa con la base de datos:
+#    no aparece, o solo da coincidencias cortas con E-value alto
+```
+
+## Soluciones (2/2) {.smaller}
+
+```{bash}
+# 6. Columnas personalizadas con cabecera
+echo -e "query\thit\tidentidad\tlongitud\tcobertura\tevalue\tbitscore" \
+     > resultados/tabla_pers.tsv
+blastp -query datos/consulta.fasta -db db/prot_db \
+       -outfmt "6 qseqid sseqid pident length qcovs evalue bitscore" \
+       >> resultados/tabla_pers.tsv
+
+# 7. E-value más permisivo
+blastp -query datos/consulta.fasta -db db/prot_db -evalue 10 -outfmt 6
+
+# 8. Recuperar secuencia del mejor hit
+blastdbcmd -db db/prot_db -entry hba_humano > resultados/mejor_hit.fasta
+
+# 9. Filtrar por identidad
+awk '$3 >= 90' resultados/tabla.tsv
+
+# 10. Script buscar.sh
+cat > buscar.sh << 'EOF'
+#!/bin/bash
+set -e
+if [ $# -ne 2 ]; then echo "Uso: $0 query.fasta base_datos"; exit 1; fi
+nombre=$(basename $1 .fasta)
+mkdir -p resultados
+blastp -query $1 -db $2 -evalue 1e-5 -outfmt 6 \
+       -out resultados/${nombre}.tsv
+echo "Resultados en resultados/${nombre}.tsv"
+EOF
+chmod +x buscar.sh && ./buscar.sh datos/consulta.fasta db/prot_db
+```
+
+::: {.callout-tip}
+Tus valores de E-value pueden variar ligeramente según la versión de BLAST+. Lo importante es que `query1` se alinee con `hba_humano` con identidad alta.
+:::
+
+## Problemas frecuentes {.smaller}
+
+| Mensaje / síntoma | Causa probable |
+|---|---|
+| `blastp: command not found` | BLAST+ no instalado o fuera del `PATH` |
+| `BLAST Database error: No alias or index file found` | Ruta/prefijo de `-db` incorrecto, o falta `makeblastdb` |
+| `Query is Empty!` | Archivo FASTA vacío o mal formado |
+| Sin resultados | E-value muy estricto, tipo de programa equivocado (`blastn` vs `blastp`), o no hay homología |
+| Resultados raros con ADN corto | Usar `-task blastn-short` |
+
+## Resumen
+
+- **BLAST** busca similitud local entre una query y una base de datos
+- Interpreta **E-value, bit score, identidad y cobertura** conjuntamente
+- Para usar un programa nuevo en Linux: **instalar → verificar → ayuda → datos pequeños → automatizar**
+- Flujo de BLAST+: `makeblastdb` → `blastp`/`blastn` → filtrar con `awk`, `sort`, `cut`
+- Los **scripts** vuelven el análisis reproducible y escalable
+
+## ¡Gracias! {.center}
+
+**Recursos:**
+
+- Manual de BLAST+: `blastp -help`, [NCBI BLAST+ Command Line Applications User Manual](https://www.ncbi.nlm.nih.gov/books/NBK279690/)
+- Altschul et al. (1990). *Basic local alignment search tool.* J Mol Biol 215:403-410
+- Alternativas rápidas: **DIAMOND**, **MMseqs2**
