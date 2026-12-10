@@ -5,3 +5,5 @@
 -[Presentación de comandos de Linux 1/2](https://smelgar.github.io/presentaciones/linux_bioinformatica_1.html)
 
 -[Presentación de comandos de Linux 2/2](https://smelgar.github.io/presentaciones/linux_bioinformatica_2.html)
+
+-[Presentación de instalación y ejecución de BLAST](https://smelgar.github.io/presentaciones/blast_linux.html)
