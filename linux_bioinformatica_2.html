@@ -217,6 +217,12 @@ Sergio Melgar
 <li>Aplicar scripts a <strong>tareas bioinformáticas</strong> reales</li>
 <li>Resolver un <strong>ejercicio práctico</strong></li>
 </ul>
+<p>Para descargar archivos de práctica:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href=""></a><span class="ex">gdown</span> 18NuQFQjfBDobHlIIcd8WYFoi86m-Lf1M <span class="at">-O</span> archivo.zip</span>
+<span id="cb1-2"><a href=""></a><span class="fu">unzip</span> archivo.zip</span>
+<span id="cb1-3"><a href=""></a><span class="bu">cd</span> ejemplos_linux_II/</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -251,18 +257,18 @@ Sergio Melgar
 <section id="tu-primer-script" class="slide level2">
 <h2>Tu primer script</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href=""></a><span class="fu">nano</span> hola.sh</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href=""></a><span class="fu">nano</span> hola.sh</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb2-2"><a href=""></a><span class="co"># Mi primer script</span></span>
-<span id="cb2-3"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, bioinformática!"</span></span>
-<span id="cb2-4"><a href=""></a><span class="fu">date</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href=""></a><span class="co"># Mi primer script</span></span>
+<span id="cb3-3"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, bioinformática!"</span></span>
+<span id="cb3-4"><a href=""></a><span class="fu">date</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href=""></a><span class="fu">chmod</span> +x hola.sh     <span class="co"># dar permiso de ejecución</span></span>
-<span id="cb3-2"><a href=""></a><span class="ex">./hola.sh</span>            <span class="co"># ejecutarlo</span></span>
-<span id="cb3-3"><a href=""></a><span class="fu">bash</span> hola.sh         <span class="co"># alternativa sin chmod</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href=""></a><span class="fu">chmod</span> +x hola.sh     <span class="co"># dar permiso de ejecución</span></span>
+<span id="cb4-2"><a href=""></a><span class="ex">./hola.sh</span>            <span class="co"># ejecutarlo</span></span>
+<span id="cb4-3"><a href=""></a><span class="fu">bash</span> hola.sh         <span class="co"># alternativa sin chmod</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><code>#!/bin/bash</code> (<em>shebang</em>): indica qué intérprete usar</li>
@@ -277,11 +283,11 @@ Sergio Melgar
 <section id="variables-1" class="slide level2">
 <h2>Variables</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb4-2"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span>            <span class="co"># SIN espacios alrededor del =</span></span>
-<span id="cb4-3"><a href=""></a><span class="va">muestras</span><span class="op">=</span>12</span>
-<span id="cb4-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola </span><span class="va">$nombre</span><span class="st">, hay </span><span class="va">$muestras</span><span class="st"> muestras"</span></span>
-<span id="cb4-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Ruta: </span><span class="va">${nombre}</span><span class="st">_resultados"</span>    <span class="co"># llaves para delimitar</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb5-2"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span>            <span class="co"># SIN espacios alrededor del =</span></span>
+<span id="cb5-3"><a href=""></a><span class="va">muestras</span><span class="op">=</span>12</span>
+<span id="cb5-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola </span><span class="va">$nombre</span><span class="st">, hay </span><span class="va">$muestras</span><span class="st"> muestras"</span></span>
+<span id="cb5-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Ruta: </span><span class="va">${nombre}</span><span class="st">_resultados"</span>    <span class="co"># llaves para delimitar</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
@@ -305,23 +311,23 @@ Sergio Melgar
 <h2>Sustitución de comandos</h2>
 <p>Guarda la salida de un comando en una variable con <code>$( )</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href=""></a><span class="va">fecha</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +%Y-%m-%d<span class="va">)</span></span>
-<span id="cb5-2"><a href=""></a><span class="va">n_seqs</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> secuencias.fasta<span class="va">)</span></span>
-<span id="cb5-3"><a href=""></a><span class="bu">echo</span> <span class="st">"Análisis del </span><span class="va">$fecha</span><span class="st">: </span><span class="va">$n_seqs</span><span class="st"> secuencias"</span></span>
-<span id="cb5-4"><a href=""></a></span>
-<span id="cb5-5"><a href=""></a><span class="fu">mkdir</span> resultados_<span class="va">$fecha</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href=""></a><span class="va">fecha</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> +%Y-%m-%d<span class="va">)</span></span>
+<span id="cb6-2"><a href=""></a><span class="va">n_seqs</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> secuencias.fasta<span class="va">)</span></span>
+<span id="cb6-3"><a href=""></a><span class="bu">echo</span> <span class="st">"Análisis del </span><span class="va">$fecha</span><span class="st">: </span><span class="va">$n_seqs</span><span class="st"> secuencias"</span></span>
+<span id="cb6-4"><a href=""></a></span>
+<span id="cb6-5"><a href=""></a><span class="fu">mkdir</span> resultados_<span class="va">$fecha</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="argumentos-del-script" class="slide level2">
 <h2>Argumentos del script</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb6-2"><a href=""></a><span class="co"># uso: ./contar.sh archivo.fasta</span></span>
-<span id="cb6-3"><a href=""></a><span class="va">archivo</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb6-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Script: </span><span class="va">$0</span><span class="st">"</span></span>
-<span id="cb6-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Archivo: </span><span class="va">$archivo</span><span class="st">"</span></span>
-<span id="cb6-6"><a href=""></a><span class="bu">echo</span> <span class="st">"Nº de argumentos: </span><span class="va">$#</span><span class="st">"</span></span>
-<span id="cb6-7"><a href=""></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb7-2"><a href=""></a><span class="co"># uso: ./contar.sh archivo.fasta</span></span>
+<span id="cb7-3"><a href=""></a><span class="va">archivo</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb7-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Script: </span><span class="va">$0</span><span class="st">"</span></span>
+<span id="cb7-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Archivo: </span><span class="va">$archivo</span><span class="st">"</span></span>
+<span id="cb7-6"><a href=""></a><span class="bu">echo</span> <span class="st">"Nº de argumentos: </span><span class="va">$#</span><span class="st">"</span></span>
+<span id="cb7-7"><a href=""></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <table class="caption-top">
 <thead>
@@ -357,8 +363,8 @@ Sergio Melgar
 <section id="entrada-del-usuario" class="slide level2">
 <h2>Entrada del usuario</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href=""></a><span class="bu">read</span> <span class="at">-p</span> <span class="st">"¿Nombre de la muestra? "</span> <span class="va">muestra</span></span>
-<span id="cb7-2"><a href=""></a><span class="bu">echo</span> <span class="st">"Procesando </span><span class="va">$muestra</span><span class="st">..."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href=""></a><span class="bu">read</span> <span class="at">-p</span> <span class="st">"¿Nombre de la muestra? "</span> <span class="va">muestra</span></span>
+<span id="cb8-2"><a href=""></a><span class="bu">echo</span> <span class="st">"Procesando </span><span class="va">$muestra</span><span class="st">..."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section></section>
 <section>
@@ -369,16 +375,16 @@ Sergio Melgar
 <section id="condicionales-if" class="slide level2">
 <h2>Condicionales: if</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb8-2"><a href=""></a><span class="va">archivo</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb8-3"><a href=""></a></span>
-<span id="cb8-4"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb8-5"><a href=""></a>    <span class="bu">echo</span> <span class="st">"El archivo existe"</span></span>
-<span id="cb8-6"><a href=""></a><span class="cf">elif</span> <span class="bu">[</span> <span class="ot">-d</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb8-7"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Es un directorio"</span></span>
-<span id="cb8-8"><a href=""></a><span class="cf">else</span></span>
-<span id="cb8-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"No existe"</span></span>
-<span id="cb8-10"><a href=""></a><span class="cf">fi</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb9-2"><a href=""></a><span class="va">archivo</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb9-3"><a href=""></a></span>
+<span id="cb9-4"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb9-5"><a href=""></a>    <span class="bu">echo</span> <span class="st">"El archivo existe"</span></span>
+<span id="cb9-6"><a href=""></a><span class="cf">elif</span> <span class="bu">[</span> <span class="ot">-d</span> <span class="st">"</span><span class="va">$archivo</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb9-7"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Es un directorio"</span></span>
+<span id="cb9-8"><a href=""></a><span class="cf">else</span></span>
+<span id="cb9-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"No existe"</span></span>
+<span id="cb9-10"><a href=""></a><span class="cf">fi</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="pruebas-más-comunes" class="slide level2">
@@ -434,19 +440,19 @@ Sergio Melgar
 <section id="bucle-for-sobre-una-lista" class="slide level2">
 <h2>Bucle for: sobre una lista</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href=""></a><span class="cf">for</span> muestra <span class="kw">in</span> control tratamiento1 tratamiento2</span>
-<span id="cb9-2"><a href=""></a><span class="cf">do</span></span>
-<span id="cb9-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Procesando </span><span class="va">$muestra</span><span class="st">"</span></span>
-<span id="cb9-4"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href=""></a><span class="cf">for</span> muestra <span class="kw">in</span> control tratamiento1 tratamiento2</span>
+<span id="cb10-2"><a href=""></a><span class="cf">do</span></span>
+<span id="cb10-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Procesando </span><span class="va">$muestra</span><span class="st">"</span></span>
+<span id="cb10-4"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="bucle-for-sobre-archivos" class="slide level2">
 <h2>Bucle for: sobre archivos</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fastq</span>
-<span id="cb10-2"><a href=""></a><span class="cf">do</span></span>
-<span id="cb10-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st"> tiene </span><span class="va">$((</span> <span class="va">$(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> <span class="va">$f)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span><span class="st"> lecturas"</span></span>
-<span id="cb10-4"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fastq</span>
+<span id="cb11-2"><a href=""></a><span class="cf">do</span></span>
+<span id="cb11-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st"> tiene </span><span class="va">$((</span> <span class="va">$(</span><span class="fu">wc</span> <span class="at">-l</span> <span class="op">&lt;</span> <span class="va">$f)</span> <span class="op">/</span> <span class="dv">4</span> <span class="va">))</span><span class="st"> lecturas"</span></span>
+<span id="cb11-4"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><code>*.fastq</code> incluye a todos los archivos que coincidan con la extensión fastq</li>
@@ -456,23 +462,23 @@ Sergio Melgar
 <section id="bucle-for-con-números" class="slide level2">
 <h2>Bucle for: con números</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href=""></a><span class="cf">for</span> i <span class="kw">in</span> <span class="dt">{</span><span class="dv">1</span><span class="dt">..</span><span class="dv">5</span><span class="dt">}</span></span>
-<span id="cb11-2"><a href=""></a><span class="cf">do</span></span>
-<span id="cb11-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Réplica </span><span class="va">$i</span><span class="st">"</span></span>
-<span id="cb11-4"><a href=""></a><span class="cf">done</span></span>
-<span id="cb11-5"><a href=""></a></span>
-<span id="cb11-6"><a href=""></a><span class="cf">for</span> <span class="kw">((</span><span class="va">i</span><span class="op">=</span><span class="dv">1</span><span class="kw">;</span> <span class="va">i</span><span class="op">&lt;=</span><span class="dv">3</span><span class="kw">;</span> <span class="va">i</span><span class="op">++</span><span class="kw">));</span> <span class="cf">do</span></span>
-<span id="cb11-7"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Iteración </span><span class="va">$i</span><span class="st">"</span></span>
-<span id="cb11-8"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href=""></a><span class="cf">for</span> i <span class="kw">in</span> <span class="dt">{</span><span class="dv">1</span><span class="dt">..</span><span class="dv">5</span><span class="dt">}</span></span>
+<span id="cb12-2"><a href=""></a><span class="cf">do</span></span>
+<span id="cb12-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Réplica </span><span class="va">$i</span><span class="st">"</span></span>
+<span id="cb12-4"><a href=""></a><span class="cf">done</span></span>
+<span id="cb12-5"><a href=""></a></span>
+<span id="cb12-6"><a href=""></a><span class="cf">for</span> <span class="kw">((</span><span class="va">i</span><span class="op">=</span><span class="dv">1</span><span class="kw">;</span> <span class="va">i</span><span class="op">&lt;=</span><span class="dv">3</span><span class="kw">;</span> <span class="va">i</span><span class="op">++</span><span class="kw">));</span> <span class="cf">do</span></span>
+<span id="cb12-7"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Iteración </span><span class="va">$i</span><span class="st">"</span></span>
+<span id="cb12-8"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="bucle-while-leer-un-archivo-línea-por-línea" class="slide level2">
 <h2>Bucle while: leer un archivo línea por línea</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href=""></a><span class="cf">while</span> <span class="bu">read</span> <span class="va">linea</span></span>
-<span id="cb12-2"><a href=""></a><span class="cf">do</span></span>
-<span id="cb12-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Muestra: </span><span class="va">$linea</span><span class="st">"</span></span>
-<span id="cb12-4"><a href=""></a><span class="cf">done</span> <span class="op">&lt;</span> secuencias.fasta</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="cf">while</span> <span class="bu">read</span> <span class="va">linea</span></span>
+<span id="cb13-2"><a href=""></a><span class="cf">do</span></span>
+<span id="cb13-3"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Muestra: </span><span class="va">$linea</span><span class="st">"</span></span>
+<span id="cb13-4"><a href=""></a><span class="cf">done</span> <span class="op">&lt;</span> secuencias.fasta</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><p><strong><code>while read linea</code></strong>: lee una línea del archivo y la guarda en la variable <code>linea</code>. El bucle se repite hasta llegar al final del archivo.</p></li>
@@ -484,12 +490,12 @@ Sergio Melgar
 <section id="bucle-while" class="slide level2">
 <h2>Bucle while:</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="va">contador</span><span class="op">=</span>1</span>
-<span id="cb13-2"><a href=""></a><span class="cf">while</span> <span class="bu">[</span> <span class="va">$contador</span> <span class="ot">-le</span> 3 <span class="bu">]</span></span>
-<span id="cb13-3"><a href=""></a><span class="cf">do</span></span>
-<span id="cb13-4"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Vuelta </span><span class="va">$contador</span><span class="st">"</span></span>
-<span id="cb13-5"><a href=""></a>    <span class="va">contador</span><span class="op">=</span><span class="va">$((contador</span> <span class="op">+</span> <span class="dv">1</span><span class="va">))</span></span>
-<span id="cb13-6"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href=""></a><span class="va">contador</span><span class="op">=</span>1</span>
+<span id="cb14-2"><a href=""></a><span class="cf">while</span> <span class="bu">[</span> <span class="va">$contador</span> <span class="ot">-le</span> 3 <span class="bu">]</span></span>
+<span id="cb14-3"><a href=""></a><span class="cf">do</span></span>
+<span id="cb14-4"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Vuelta </span><span class="va">$contador</span><span class="st">"</span></span>
+<span id="cb14-5"><a href=""></a>    <span class="va">contador</span><span class="op">=</span><span class="va">$((contador</span> <span class="op">+</span> <span class="dv">1</span><span class="va">))</span></span>
+<span id="cb14-6"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><p><strong><code>contador=1</code></strong>: Crea una variable llamada <code>contador</code> y le asigna el valor inicial de <code>1</code>.</p></li>
@@ -503,15 +509,15 @@ Sergio Melgar
 <section id="funciones" class="slide level2">
 <h2>Funciones</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb14-2"><a href=""></a><span class="fu">contar_secuencias()</span> <span class="kw">{</span></span>
-<span id="cb14-3"><a href=""></a>    <span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span></span>
-<span id="cb14-4"><a href=""></a><span class="kw">}</span></span>
-<span id="cb14-5"><a href=""></a></span>
-<span id="cb14-6"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fasta</span>
-<span id="cb14-7"><a href=""></a><span class="cf">do</span></span>
-<span id="cb14-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st">: </span><span class="va">$(</span><span class="ex">contar_secuencias</span> <span class="va">$f)</span><span class="st"> secuencias"</span></span>
-<span id="cb14-9"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb15-2"><a href=""></a><span class="fu">contar_secuencias()</span> <span class="kw">{</span></span>
+<span id="cb15-3"><a href=""></a>    <span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span></span>
+<span id="cb15-4"><a href=""></a><span class="kw">}</span></span>
+<span id="cb15-5"><a href=""></a></span>
+<span id="cb15-6"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fasta</span>
+<span id="cb15-7"><a href=""></a><span class="cf">do</span></span>
+<span id="cb15-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$f</span><span class="st">: </span><span class="va">$(</span><span class="ex">contar_secuencias</span> <span class="va">$f)</span><span class="st"> secuencias"</span></span>
+<span id="cb15-9"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><p><strong><code>contar_secuencias() { grep -c &gt; $1 }</code></strong>: Crea una función para contar líneas con <code>grep -c</code>, pero le falta el patrón de búsqueda y redirige la salida (<code>&gt; $1</code>) hacia el nombre del archivo en vez de leerlo.</p></li>
@@ -537,23 +543,23 @@ Sergio Melgar
 <section id="pipeline-sencillo" class="slide level2">
 <h2>Pipeline sencillo</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb16-2"><a href=""></a><span class="bu">set</span> <span class="at">-e</span>                     <span class="co"># detener si un comando falla</span></span>
-<span id="cb16-3"><a href=""></a></span>
-<span id="cb16-4"><a href=""></a><span class="va">entrada</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb16-5"><a href=""></a><span class="va">salida</span><span class="op">=</span>resultados</span>
-<span id="cb16-6"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="va">$salida</span></span>
-<span id="cb16-7"><a href=""></a></span>
-<span id="cb16-8"><a href=""></a><span class="bu">echo</span> <span class="st">"[1/3] Contando secuencias..."</span></span>
-<span id="cb16-9"><a href=""></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="va">$entrada</span> <span class="op">&gt;</span> <span class="va">$salida</span>/conteo.txt</span>
-<span id="cb16-10"><a href=""></a></span>
-<span id="cb16-11"><a href=""></a><span class="bu">echo</span> <span class="st">"[2/3] Extrayendo IDs..."</span></span>
-<span id="cb16-12"><a href=""></a><span class="fu">grep</span> <span class="st">"&gt;"</span> <span class="va">$entrada</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/&gt;//'</span> <span class="op">&gt;</span> <span class="va">$salida</span>/ids.txt</span>
-<span id="cb16-13"><a href=""></a></span>
-<span id="cb16-14"><a href=""></a><span class="bu">echo</span> <span class="st">"[3/3] Ordenando IDs..."</span></span>
-<span id="cb16-15"><a href=""></a><span class="fu">sort</span> <span class="va">$salida</span>/ids.txt <span class="op">&gt;</span> <span class="va">$salida</span>/ids_ordenados.txt</span>
-<span id="cb16-16"><a href=""></a></span>
-<span id="cb16-17"><a href=""></a><span class="bu">echo</span> <span class="st">"Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb17-2"><a href=""></a><span class="bu">set</span> <span class="at">-e</span>                     <span class="co"># detener si un comando falla</span></span>
+<span id="cb17-3"><a href=""></a></span>
+<span id="cb17-4"><a href=""></a><span class="va">entrada</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb17-5"><a href=""></a><span class="va">salida</span><span class="op">=</span>resultados</span>
+<span id="cb17-6"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="va">$salida</span></span>
+<span id="cb17-7"><a href=""></a></span>
+<span id="cb17-8"><a href=""></a><span class="bu">echo</span> <span class="st">"[1/3] Contando secuencias..."</span></span>
+<span id="cb17-9"><a href=""></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="va">$entrada</span> <span class="op">&gt;</span> <span class="va">$salida</span>/conteo.txt</span>
+<span id="cb17-10"><a href=""></a></span>
+<span id="cb17-11"><a href=""></a><span class="bu">echo</span> <span class="st">"[2/3] Extrayendo IDs..."</span></span>
+<span id="cb17-12"><a href=""></a><span class="fu">grep</span> <span class="st">"&gt;"</span> <span class="va">$entrada</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/&gt;//'</span> <span class="op">&gt;</span> <span class="va">$salida</span>/ids.txt</span>
+<span id="cb17-13"><a href=""></a></span>
+<span id="cb17-14"><a href=""></a><span class="bu">echo</span> <span class="st">"[3/3] Ordenando IDs..."</span></span>
+<span id="cb17-15"><a href=""></a><span class="fu">sort</span> <span class="va">$salida</span>/ids.txt <span class="op">&gt;</span> <span class="va">$salida</span>/ids_ordenados.txt</span>
+<span id="cb17-16"><a href=""></a></span>
+<span id="cb17-17"><a href=""></a><span class="bu">echo</span> <span class="st">"Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><p><strong>Configuración inicial:</strong></p>
@@ -590,7 +596,7 @@ Sergio Melgar
 <li>Guarda un registro (<em>log</em>) de la ejecución</li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href=""></a><span class="ex">./pipeline.sh</span> datos.fasta <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tee</span> registro.log</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href=""></a><span class="ex">./pipeline.sh</span> datos.fasta <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">|</span> <span class="fu">tee</span> registro.log</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Este comando ejecuta tu script pipeline.sh sobre el archivo datos.fasta y, al mismo tiempo, muestra todo lo que ocurre en tu pantalla y lo guarda en un archivo de registro (registro.log).</p>
 <ul>
@@ -607,37 +613,37 @@ Sergio Melgar
 <section id="herramientas-de-texto-útiles" class="slide level2">
 <h2>Herramientas de texto útiles</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href=""></a><span class="fu">cut</span> <span class="at">-f1,3</span> tabla.tsv             <span class="co"># columnas 1 y 3</span></span>
-<span id="cb18-2"><a href=""></a><span class="fu">sort</span> <span class="at">-k2,2n</span> datos.tsv           <span class="co"># ordenar por columna 2 (numérico)</span></span>
-<span id="cb18-3"><a href=""></a><span class="fu">uniq</span> <span class="at">-c</span>                         <span class="co"># contar repetidos (tras sort)</span></span>
-<span id="cb18-4"><a href=""></a><span class="fu">sed</span> <span class="st">'s/chr//'</span> archivo.bed       <span class="co"># reemplazar texto</span></span>
-<span id="cb18-5"><a href=""></a><span class="fu">awk</span> <span class="st">'{print $1, $3}'</span> archivo    <span class="co"># procesar columnas</span></span>
-<span id="cb18-6"><a href=""></a><span class="fu">tr</span> <span class="st">'ATGC'</span> <span class="st">'TACG'</span> <span class="op">&lt;</span> sec.txt      <span class="co"># sustituir caracteres</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href=""></a><span class="fu">cut</span> <span class="at">-f1,3</span> tabla.tsv             <span class="co"># columnas 1 y 3</span></span>
+<span id="cb19-2"><a href=""></a><span class="fu">sort</span> <span class="at">-k2,2n</span> datos.tsv           <span class="co"># ordenar por columna 2 (numérico)</span></span>
+<span id="cb19-3"><a href=""></a><span class="fu">uniq</span> <span class="at">-c</span>                         <span class="co"># contar repetidos (tras sort)</span></span>
+<span id="cb19-4"><a href=""></a><span class="fu">sed</span> <span class="st">'s/chr//'</span> archivo.bed       <span class="co"># reemplazar texto</span></span>
+<span id="cb19-5"><a href=""></a><span class="fu">awk</span> <span class="st">'{print $1, $3}'</span> archivo    <span class="co"># procesar columnas</span></span>
+<span id="cb19-6"><a href=""></a><span class="fu">tr</span> <span class="st">'ATGC'</span> <span class="st">'TACG'</span> <span class="op">&lt;</span> sec.txt      <span class="co"># sustituir caracteres</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="aplicación-1-estadísticas-de-un-fasta" class="slide level2">
 <h2>Aplicación 1: estadísticas de un FASTA</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb19-2"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fasta</span>
-<span id="cb19-3"><a href=""></a><span class="cf">do</span></span>
-<span id="cb19-4"><a href=""></a>    <span class="va">n</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span><span class="va">)</span></span>
-<span id="cb19-5"><a href=""></a>    <span class="va">bases</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
-<span id="cb19-6"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$n</span><span class="st">\t</span><span class="va">$bases</span><span class="st">"</span></span>
-<span id="cb19-7"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resumen_fasta.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb20-2"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.fasta</span>
+<span id="cb20-3"><a href=""></a><span class="cf">do</span></span>
+<span id="cb20-4"><a href=""></a>    <span class="va">n</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span><span class="va">)</span></span>
+<span id="cb20-5"><a href=""></a>    <span class="va">bases</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
+<span id="cb20-6"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$n</span><span class="st">\t</span><span class="va">$bases</span><span class="st">"</span></span>
+<span id="cb20-7"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resumen_fasta.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Salida: archivo, nº de secuencias y total de bases.</p>
 </section>
 <section id="aplicación-2-contenido-gc" class="slide level2">
 <h2>Aplicación 2: contenido GC</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb20-2"><a href=""></a><span class="va">secuencia</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$1</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
-<span id="cb20-3"><a href=""></a><span class="va">total</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">secuencia}</span></span>
-<span id="cb20-4"><a href=""></a><span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$secuencia</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
-<span id="cb20-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Longitud: </span><span class="va">$total</span><span class="st">"</span></span>
-<span id="cb20-6"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
-<span id="cb20-7"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb21-2"><a href=""></a><span class="va">secuencia</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$1</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
+<span id="cb21-3"><a href=""></a><span class="va">total</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">secuencia}</span></span>
+<span id="cb21-4"><a href=""></a><span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$secuencia</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
+<span id="cb21-5"><a href=""></a><span class="bu">echo</span> <span class="st">"Longitud: </span><span class="va">$total</span><span class="st">"</span></span>
+<span id="cb21-6"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
+<span id="cb21-7"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -658,19 +664,19 @@ Sergio Melgar
 <h2>Aplicación 3: procesar muchas muestras</h2>
 <p>Para instalar el software fastqc:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href=""></a><span class="fu">sudo</span> apt install fastqc</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href=""></a><span class="fu">sudo</span> apt install fastqc</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb22-2"><a href=""></a><span class="co"># Control de calidad de todas las muestras</span></span>
-<span id="cb22-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> qc</span>
-<span id="cb22-4"><a href=""></a></span>
-<span id="cb22-5"><a href=""></a><span class="cf">for</span> r1 <span class="kw">in</span> datos/<span class="pp">*</span>_R1.fastq.gz</span>
-<span id="cb22-6"><a href=""></a><span class="cf">do</span></span>
-<span id="cb22-7"><a href=""></a>    <span class="va">muestra</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$r1</span> _R1.fastq.gz<span class="va">)</span></span>
-<span id="cb22-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Analizando </span><span class="va">$muestra</span><span class="st">"</span></span>
-<span id="cb22-9"><a href=""></a>    <span class="ex">fastqc</span> <span class="va">$r1</span> datos/<span class="va">${muestra}</span>_R2.fastq.gz <span class="at">-o</span> qc/</span>
-<span id="cb22-10"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb23-2"><a href=""></a><span class="co"># Control de calidad de todas las muestras</span></span>
+<span id="cb23-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> qc</span>
+<span id="cb23-4"><a href=""></a></span>
+<span id="cb23-5"><a href=""></a><span class="cf">for</span> r1 <span class="kw">in</span> datos/<span class="pp">*</span>_R1.fastq.gz</span>
+<span id="cb23-6"><a href=""></a><span class="cf">do</span></span>
+<span id="cb23-7"><a href=""></a>    <span class="va">muestra</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$r1</span> _R1.fastq.gz<span class="va">)</span></span>
+<span id="cb23-8"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Analizando </span><span class="va">$muestra</span><span class="st">"</span></span>
+<span id="cb23-9"><a href=""></a>    <span class="ex">fastqc</span> <span class="va">$r1</span> datos/<span class="va">${muestra}</span>_R2.fastq.gz <span class="at">-o</span> qc/</span>
+<span id="cb23-10"><a href=""></a><span class="cf">done</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li>El mismo código sirve para 3 o 3000 muestras</li>
@@ -680,18 +686,18 @@ Sergio Melgar
 <section id="aplicación-4-filtrar-variantes-vcf" class="slide level2">
 <h2>Aplicación 4: filtrar variantes (VCF)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href=""></a><span class="co"># Quitar encabezados y contar variantes por cromosoma</span></span>
-<span id="cb23-2"><a href=""></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^#"</span> variantes.vcf <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
-<span id="cb23-3"><a href=""></a></span>
-<span id="cb23-4"><a href=""></a><span class="co"># Quedarse con variantes que pasan el filtro</span></span>
-<span id="cb23-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$7=="PASS"'</span> variantes.vcf <span class="op">&gt;</span> pasan.vcf</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href=""></a><span class="co"># Quitar encabezados y contar variantes por cromosoma</span></span>
+<span id="cb24-2"><a href=""></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^#"</span> variantes.vcf <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f1</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb24-3"><a href=""></a></span>
+<span id="cb24-4"><a href=""></a><span class="co"># Quedarse con variantes que pasan el filtro</span></span>
+<span id="cb24-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$7=="PASS"'</span> variantes.vcf <span class="op">&gt;</span> pasan.vcf</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="aplicación-5-ejecución-en-segundo-plano" class="slide level2">
 <h2>Aplicación 5: ejecución en segundo plano</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href=""></a><span class="fu">nohup</span> ./pipeline.sh datos.fasta <span class="op">&gt;</span> log.txt <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
-<span id="cb24-2"><a href=""></a><span class="fu">tail</span> <span class="at">-f</span> log.txt        <span class="co"># seguir el progreso</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href=""></a><span class="fu">nohup</span> ./pipeline.sh datos.fasta <span class="op">&gt;</span> log.txt <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
+<span id="cb25-2"><a href=""></a><span class="fu">tail</span> <span class="at">-f</span> log.txt        <span class="co"># seguir el progreso</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Útil para análisis largos en servidores o clústeres.</p>
 <ul>
@@ -715,23 +721,23 @@ Sergio Melgar
 <h2>Ejercicio: mini-pipeline de FASTA</h2>
 <p><strong>Parte 1 – Preparar los datos</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_scripts/datos <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/practica_scripts</span>
-<span id="cb25-2"><a href=""></a></span>
-<span id="cb25-3"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra1.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb25-4"><a href=""></a><span class="st">&gt;gen1</span></span>
-<span id="cb25-5"><a href=""></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
-<span id="cb25-6"><a href=""></a><span class="st">&gt;gen2</span></span>
-<span id="cb25-7"><a href=""></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCC</span></span>
-<span id="cb25-8"><a href=""></a><span class="op">EOF</span></span>
-<span id="cb25-9"><a href=""></a></span>
-<span id="cb25-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra2.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb25-11"><a href=""></a><span class="st">&gt;gen3</span></span>
-<span id="cb25-12"><a href=""></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
-<span id="cb25-13"><a href=""></a><span class="st">&gt;gen4</span></span>
-<span id="cb25-14"><a href=""></a><span class="st">GGGCCCGGGCCCATGATGCCC</span></span>
-<span id="cb25-15"><a href=""></a><span class="st">&gt;gen5</span></span>
-<span id="cb25-16"><a href=""></a><span class="st">ATATATATATATATGC</span></span>
-<span id="cb25-17"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_scripts/datos <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/practica_scripts</span>
+<span id="cb26-2"><a href=""></a></span>
+<span id="cb26-3"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra1.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb26-4"><a href=""></a><span class="st">&gt;gen1</span></span>
+<span id="cb26-5"><a href=""></a><span class="st">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</span></span>
+<span id="cb26-6"><a href=""></a><span class="st">&gt;gen2</span></span>
+<span id="cb26-7"><a href=""></a><span class="st">ATGCGTACGTTAGCTAGCTAGCTAGGATCC</span></span>
+<span id="cb26-8"><a href=""></a><span class="op">EOF</span></span>
+<span id="cb26-9"><a href=""></a></span>
+<span id="cb26-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/muestra2.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb26-11"><a href=""></a><span class="st">&gt;gen3</span></span>
+<span id="cb26-12"><a href=""></a><span class="st">ATGAAATTTGGGCCCTTTAAACCCGGGATGATGATGTAA</span></span>
+<span id="cb26-13"><a href=""></a><span class="st">&gt;gen4</span></span>
+<span id="cb26-14"><a href=""></a><span class="st">GGGCCCGGGCCCATGATGCCC</span></span>
+<span id="cb26-15"><a href=""></a><span class="st">&gt;gen5</span></span>
+<span id="cb26-16"><a href=""></a><span class="st">ATATATATATATATGC</span></span>
+<span id="cb26-17"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="ejercicio-retos" class="slide level2 smaller scrollable">
@@ -763,34 +769,34 @@ Crea un script que:
 <section id="soluciones" class="slide level2 smaller">
 <h2>Soluciones</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href=""></a><span class="co"># hola.sh</span></span>
-<span id="cb26-2"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb26-3"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span></span>
-<span id="cb26-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, soy </span><span class="va">$nombre</span><span class="st">. Hoy es </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb26-5"><a href=""></a></span>
-<span id="cb26-6"><a href=""></a><span class="co"># contar.sh</span></span>
-<span id="cb26-7"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb26-8"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb26-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Archivo no encontrado"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
-<span id="cb26-10"><a href=""></a><span class="cf">fi</span></span>
-<span id="cb26-11"><a href=""></a><span class="bu">echo</span> <span class="st">"Secuencias: </span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb26-12"><a href=""></a></span>
-<span id="cb26-13"><a href=""></a><span class="co"># resumen.sh</span></span>
-<span id="cb26-14"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb26-15"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
-<span id="cb26-16"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> datos/<span class="pp">*</span>.fasta</span>
-<span id="cb26-17"><a href=""></a><span class="cf">do</span></span>
-<span id="cb26-18"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="va">$f)</span><span class="st">"</span></span>
-<span id="cb26-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span>
-<span id="cb26-20"><a href=""></a></span>
-<span id="cb26-21"><a href=""></a><span class="co"># gc.sh</span></span>
-<span id="cb26-22"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb26-23"><a href=""></a><span class="va">secuencia</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$1</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
-<span id="cb26-24"><a href=""></a><span class="va">total</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">secuencia}</span></span>
-<span id="cb26-25"><a href=""></a><span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$secuencia</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
-<span id="cb26-26"><a href=""></a><span class="bu">echo</span> <span class="st">"Longitud: </span><span class="va">$total</span><span class="st">"</span></span>
-<span id="cb26-27"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
-<span id="cb26-28"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href=""></a><span class="co"># hola.sh</span></span>
+<span id="cb27-2"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-3"><a href=""></a><span class="va">nombre</span><span class="op">=</span><span class="st">"Ana"</span></span>
+<span id="cb27-4"><a href=""></a><span class="bu">echo</span> <span class="st">"Hola, soy </span><span class="va">$nombre</span><span class="st">. Hoy es </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb27-5"><a href=""></a></span>
+<span id="cb27-6"><a href=""></a><span class="co"># contar.sh</span></span>
+<span id="cb27-7"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-8"><a href=""></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb27-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Archivo no encontrado"</span><span class="kw">;</span> <span class="bu">exit</span> 1</span>
+<span id="cb27-10"><a href=""></a><span class="cf">fi</span></span>
+<span id="cb27-11"><a href=""></a><span class="bu">echo</span> <span class="st">"Secuencias: </span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb27-12"><a href=""></a></span>
+<span id="cb27-13"><a href=""></a><span class="co"># resumen.sh</span></span>
+<span id="cb27-14"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-15"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
+<span id="cb27-16"><a href=""></a><span class="cf">for</span> f <span class="kw">in</span> datos/<span class="pp">*</span>.fasta</span>
+<span id="cb27-17"><a href=""></a><span class="cf">do</span></span>
+<span id="cb27-18"><a href=""></a>    <span class="bu">echo</span> <span class="at">-e</span> <span class="st">"</span><span class="va">$f</span><span class="st">\t</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'&gt;'</span> <span class="va">$f)</span><span class="st">"</span></span>
+<span id="cb27-19"><a href=""></a><span class="cf">done</span> <span class="op">&gt;</span> resultados/resumen.tsv</span>
+<span id="cb27-20"><a href=""></a></span>
+<span id="cb27-21"><a href=""></a><span class="co"># gc.sh</span></span>
+<span id="cb27-22"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb27-23"><a href=""></a><span class="va">secuencia</span><span class="op">=</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"&gt;"</span> <span class="va">$1</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span><span class="va">)</span></span>
+<span id="cb27-24"><a href=""></a><span class="va">total</span><span class="op">=</span><span class="va">${</span><span class="op">#</span><span class="va">secuencia}</span></span>
+<span id="cb27-25"><a href=""></a><span class="va">gc</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$secuencia</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-cd</span> <span class="st">'GCgc'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span><span class="va">)</span></span>
+<span id="cb27-26"><a href=""></a><span class="bu">echo</span> <span class="st">"Longitud: </span><span class="va">$total</span><span class="st">"</span></span>
+<span id="cb27-27"><a href=""></a><span class="bu">echo</span> <span class="st">"GC: </span><span class="va">$gc</span><span class="st">"</span></span>
+<span id="cb27-28"><a href=""></a><span class="bu">echo</span> <span class="st">"% GC: </span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"scale=2; </span><span class="va">$gc</span><span class="st">*100/</span><span class="va">$total</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">bc</span><span class="va">)</span><span class="st">"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <!--
 

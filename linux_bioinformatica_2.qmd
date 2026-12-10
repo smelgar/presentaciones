@@ -30,6 +30,14 @@ Al terminar esta presentación podrás:
 -   Aplicar scripts a **tareas bioinformáticas** reales
 -   Resolver un **ejercicio práctico**
 
+Para descargar archivos de práctica:
+
+```{bash}
+gdown 18NuQFQjfBDobHlIIcd8WYFoi86m-Lf1M -O archivo.zip
+unzip archivo.zip
+cd ejemplos_linux_II/
+```
+
 ::: callout-note
 Requisito: haber visto la sesión I (navegación, archivos, pipes y procesos).
 :::

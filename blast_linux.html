@@ -9,8 +9,7 @@
 <link href="blast_linux_files/libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.33">
 
-  <meta name="author" content="Tu nombre">
-  <meta name="dcterms.date" content="2026-12-08">
+  <meta name="author" content="Sergio Melgar">
   <title>BLAST y búsqueda de secuencias por similitud</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -201,12 +200,11 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Tu nombre 
+Sergio Melgar 
 </div>
 </div>
 </div>
 
-  <p class="date">2026-12-08</p>
 </section>
 <section id="objetivos-de-la-sesión" class="slide level2 smaller">
 <h2>Objetivos de la sesión</h2>
@@ -229,6 +227,12 @@ Tu nombre
 <p>BLAST es el pretexto ideal: el mismo flujo (instalar → verificar → leer la ayuda → probar con datos pequeños → automatizar) sirve para casi cualquier herramienta bioinformática.</p>
 </div>
 </div>
+</div>
+<p>Para descargar archivos de práctica:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href=""></a><span class="ex">gdown</span> 11ktBn-6nH0MEeeBHfYwn0XoBmzTYa7Rj <span class="at">-O</span> archivoBLAST.zip</span>
+<span id="cb1-2"><a href=""></a><span class="fu">unzip</span> archivoBLAST.zip</span>
+<span id="cb1-3"><a href=""></a><span class="bu">cd</span> ejemplos_blast/</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section>
@@ -301,6 +305,7 @@ Tu nombre
 <li><strong>Parálogos</strong>: genes que divergieron por duplicación</li>
 <li>Se prefiere comparar <strong>proteínas</strong> en lugar de ADN para relaciones lejanas: el código es degenerado y las proteínas se conservan más</li>
 </ul>
+<p><a href="https://commons.wikimedia.org/wiki/File:Ortholog_paralog_analog_examples.svg"><img data-src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Ortholog_paralog_analog_examples.svg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original"></a></p>
 </section>
 <section id="cómo-funciona-idea-general" class="slide level2 scrollable">
 <h2>¿Cómo funciona? (idea general)</h2>
@@ -425,6 +430,11 @@ Tu nombre
 <section id="blast-web-vs.-blast-local" class="slide level2 smaller">
 <h2>BLAST web vs.&nbsp;BLAST local</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
 <thead>
 <tr class="header">
 <th></th>
@@ -535,14 +545,15 @@ Tu nombre
 </section>
 <section id="opción-1-instalar-con-apt-debianubuntu" class="slide level2">
 <h2>Opción 1: instalar con apt (Debian/Ubuntu)</h2>
+<p>Este es el que vamos a usar.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href=""></a><span class="fu">sudo</span> apt update</span>
-<span id="cb1-2"><a href=""></a><span class="fu">sudo</span> apt install ncbi-blast+</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href=""></a><span class="fu">sudo</span> apt update</span>
+<span id="cb2-2"><a href=""></a><span class="fu">sudo</span> apt install ncbi-blast+</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Comprobar:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href=""></a><span class="fu">which</span> blastn          <span class="co"># ¿dónde está instalado?</span></span>
-<span id="cb2-2"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span>       <span class="co"># versión instalada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href=""></a><span class="fu">which</span> blastn          <span class="co"># ¿dónde está instalado?</span></span>
+<span id="cb3-2"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span>       <span class="co"># versión instalada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -561,30 +572,31 @@ Tu nombre
 <section id="opción-2-instalar-con-conda-bioconda" class="slide level2">
 <h2>Opción 2: instalar con conda (Bioconda)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href=""></a><span class="co"># Crear un entorno aislado para BLAST</span></span>
-<span id="cb3-2"><a href=""></a><span class="ex">conda</span> create <span class="at">-n</span> blast <span class="at">-c</span> conda-forge <span class="at">-c</span> bioconda blast</span>
-<span id="cb3-3"><a href=""></a><span class="ex">conda</span> activate blast</span>
-<span id="cb3-4"><a href=""></a></span>
-<span id="cb3-5"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span></span>
-<span id="cb3-6"><a href=""></a><span class="ex">conda</span> deactivate      <span class="co"># salir del entorno</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href=""></a><span class="co"># Crear un entorno aislado para BLAST</span></span>
+<span id="cb4-2"><a href=""></a><span class="ex">conda</span> create <span class="at">-n</span> blast <span class="at">-c</span> conda-forge <span class="at">-c</span> bioconda blast</span>
+<span id="cb4-3"><a href=""></a><span class="ex">conda</span> activate blast</span>
+<span id="cb4-4"><a href=""></a></span>
+<span id="cb4-5"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span></span>
+<span id="cb4-6"><a href=""></a><span class="ex">conda</span> deactivate      <span class="co"># salir del entorno</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li>Cada entorno tiene <strong>sus propias versiones</strong>: evita conflictos</li>
 <li>Muy reproducible: <code>conda env export &gt; blast_env.yml</code></li>
+<li><code>conda env create -f blast_env.yml</code> para reestablecer.</li>
 </ul>
 </section>
 <section id="opción-3-binarios-precompilados" class="slide level2 smaller">
 <h2>Opción 3: binarios precompilados</h2>
 <p>Descarga la versión para Linux desde el FTP de NCBI (<code>ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/</code>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href=""></a><span class="fu">tar</span> <span class="at">-xzvf</span> ncbi-blast-<span class="pp">*</span>-x64-linux.tar.gz        <span class="co"># descomprimir</span></span>
-<span id="cb4-2"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/software <span class="kw">&amp;&amp;</span> <span class="fu">mv</span> ncbi-blast-<span class="pp">*</span> ~/software/</span>
-<span id="cb4-3"><a href=""></a></span>
-<span id="cb4-4"><a href=""></a><span class="co"># Añadir al PATH (permanente)</span></span>
-<span id="cb4-5"><a href=""></a><span class="bu">echo</span> <span class="st">'export PATH=$PATH:~/software/ncbi-blast-*/bin'</span> <span class="op">&gt;&gt;</span> ~/.bashrc</span>
-<span id="cb4-6"><a href=""></a><span class="bu">source</span> ~/.bashrc</span>
-<span id="cb4-7"><a href=""></a></span>
-<span id="cb4-8"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href=""></a><span class="fu">tar</span> <span class="at">-xzvf</span> ncbi-blast-<span class="pp">*</span>-x64-linux.tar.gz        <span class="co"># descomprimir</span></span>
+<span id="cb5-2"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/software <span class="kw">&amp;&amp;</span> <span class="fu">mv</span> ncbi-blast-<span class="pp">*</span> ~/software/</span>
+<span id="cb5-3"><a href=""></a></span>
+<span id="cb5-4"><a href=""></a><span class="co"># Añadir al PATH (permanente)</span></span>
+<span id="cb5-5"><a href=""></a><span class="bu">echo</span> <span class="st">'export PATH=$PATH:~/software/ncbi-blast-*/bin'</span> <span class="op">&gt;&gt;</span> ~/.bashrc</span>
+<span id="cb5-6"><a href=""></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb5-7"><a href=""></a></span>
+<span id="cb5-8"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><code>PATH</code>: lista de carpetas donde BASH busca ejecutables</li>
@@ -594,11 +606,11 @@ Tu nombre
 <section id="después-de-instalar-ritual-de-verificación" class="slide level2">
 <h2>Después de instalar: ritual de verificación</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href=""></a><span class="fu">which</span> blastn              <span class="co"># ubicación</span></span>
-<span id="cb5-2"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span>           <span class="co"># versión</span></span>
-<span id="cb5-3"><a href=""></a><span class="ex">blastn</span> <span class="at">-help</span>              <span class="co"># ayuda corta</span></span>
-<span id="cb5-4"><a href=""></a><span class="ex">blastn</span> <span class="at">-h</span>                 <span class="co"># ayuda resumida</span></span>
-<span id="cb5-5"><a href=""></a><span class="ex">blastn</span> <span class="at">-help</span> <span class="kw">|</span> <span class="fu">less</span>       <span class="co"># ayuda completa, paginada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href=""></a><span class="fu">which</span> blastn              <span class="co"># ubicación</span></span>
+<span id="cb6-2"><a href=""></a><span class="ex">blastn</span> <span class="at">-version</span>           <span class="co"># versión</span></span>
+<span id="cb6-3"><a href=""></a><span class="ex">blastn</span> <span class="at">-help</span>              <span class="co"># ayuda corta</span></span>
+<span id="cb6-4"><a href=""></a><span class="ex">blastn</span> <span class="at">-h</span>                 <span class="co"># ayuda resumida</span></span>
+<span id="cb6-5"><a href=""></a><span class="ex">blastn</span> <span class="at">-help</span> <span class="kw">|</span> <span class="fu">less</span>       <span class="co"># ayuda completa, paginada</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Siempre <strong>prueba con datos pequeños</strong> antes de lanzar un análisis grande.</p>
 </section>
@@ -616,11 +628,11 @@ Tu nombre
 <section id="paso-1-crear-la-base-de-datos" class="slide level2">
 <h2>Paso 1: crear la base de datos</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> proteinas.fasta <span class="dt">\</span></span>
-<span id="cb7-2"><a href=""></a>            <span class="at">-dbtype</span> prot <span class="dt">\</span></span>
-<span id="cb7-3"><a href=""></a>            <span class="at">-out</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb7-4"><a href=""></a>            <span class="at">-parse_seqids</span> <span class="dt">\</span></span>
-<span id="cb7-5"><a href=""></a>            <span class="at">-title</span> <span class="st">"Mi base de proteinas"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> datos/proteinas.fasta <span class="dt">\</span></span>
+<span id="cb8-2"><a href=""></a>            <span class="at">-dbtype</span> prot <span class="dt">\</span></span>
+<span id="cb8-3"><a href=""></a>            <span class="at">-out</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb8-4"><a href=""></a>            <span class="at">-parse_seqids</span> <span class="dt">\</span></span>
+<span id="cb8-5"><a href=""></a>            <span class="at">-title</span> <span class="st">"Mi base de proteinas"</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li><code>-dbtype</code>: <code>nucl</code> (ADN/ARN) o <code>prot</code> (proteínas)</li>
@@ -628,17 +640,17 @@ Tu nombre
 <li><code>-parse_seqids</code>: permite recuperar secuencias por su identificador</li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-info</span>      <span class="co"># resumen de la base de datos</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-info</span>      <span class="co"># resumen de la base de datos</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="paso-2-ejecutar-la-búsqueda" class="slide level2">
 <h2>Paso 2: ejecutar la búsqueda</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> consulta.fasta <span class="dt">\</span></span>
-<span id="cb9-2"><a href=""></a>       <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb9-3"><a href=""></a>       <span class="at">-out</span> resultados/consulta_vs_db.txt <span class="dt">\</span></span>
-<span id="cb9-4"><a href=""></a>       <span class="at">-evalue</span> 1e-5 <span class="dt">\</span></span>
-<span id="cb9-5"><a href=""></a>       <span class="at">-num_threads</span> 4</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="dt">\</span></span>
+<span id="cb10-2"><a href=""></a>       <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb10-3"><a href=""></a>       <span class="at">-out</span> resultados/consulta_vs_db.txt <span class="dt">\</span></span>
+<span id="cb10-4"><a href=""></a>       <span class="at">-evalue</span> 1e-5 <span class="dt">\</span></span>
+<span id="cb10-5"><a href=""></a>       <span class="at">-num_threads</span> 4</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <table class="caption-top">
 <thead>
@@ -712,7 +724,7 @@ Tu nombre
 </tbody>
 </table>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> q.fasta <span class="at">-db</span> db/prot_db <span class="at">-outfmt</span> 6</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="at">-outfmt</span> 6</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Columnas del formato 6 por defecto:</p>
 <p><code>qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore</code></p>
@@ -720,9 +732,9 @@ Tu nombre
 <section id="formato-tabular-personalizado" class="slide level2">
 <h2>Formato tabular personalizado</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> q.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb11-2"><a href=""></a>       <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore stitle"</span> <span class="dt">\</span></span>
-<span id="cb11-3"><a href=""></a>       <span class="at">-out</span> resultados/tabla.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb12-2"><a href=""></a>       <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore stitle"</span> <span class="dt">\</span></span>
+<span id="cb12-3"><a href=""></a>       <span class="at">-out</span> resultados/tabla.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ul>
 <li>Puedes elegir las columnas que necesites</li>
@@ -733,31 +745,31 @@ Tu nombre
 <section id="procesar-los-resultados-con-herramientas-de-linux" class="slide level2">
 <h2>Procesar los resultados con herramientas de Linux</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href=""></a><span class="co"># Mejor hit por query (ordenar por bit score y quedarse con el primero)</span></span>
-<span id="cb12-2"><a href=""></a><span class="fu">sort</span> <span class="at">-k1,1</span> <span class="at">-k12,12nr</span> resultados/tabla.tsv <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'!visto[$1]++'</span></span>
-<span id="cb12-3"><a href=""></a></span>
-<span id="cb12-4"><a href=""></a><span class="co"># Solo hits con &gt;= 90% de identidad</span></span>
-<span id="cb12-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$3 &gt;= 90'</span> resultados/tabla.tsv</span>
-<span id="cb12-6"><a href=""></a></span>
-<span id="cb12-7"><a href=""></a><span class="co"># ¿Cuántos hits por query?</span></span>
-<span id="cb12-8"><a href=""></a><span class="fu">cut</span> <span class="at">-f1</span> resultados/tabla.tsv <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
-<span id="cb12-9"><a href=""></a></span>
-<span id="cb12-10"><a href=""></a><span class="co"># Recuperar la secuencia de un hit</span></span>
-<span id="cb12-11"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-entry</span> hba_humano</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="co"># Mejor hit por query (ordenar por bit score y quedarse con el primero)</span></span>
+<span id="cb13-2"><a href=""></a><span class="fu">sort</span> <span class="at">-k1,1</span> <span class="at">-k12,12nr</span> resultados/tabla.tsv <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'!visto[$1]++'</span></span>
+<span id="cb13-3"><a href=""></a></span>
+<span id="cb13-4"><a href=""></a><span class="co"># Solo hits con &gt;= 90% de identidad</span></span>
+<span id="cb13-5"><a href=""></a><span class="fu">awk</span> <span class="st">'$3 &gt;= 90'</span> resultados/tabla.tsv</span>
+<span id="cb13-6"><a href=""></a></span>
+<span id="cb13-7"><a href=""></a><span class="co"># ¿Cuántos hits por query?</span></span>
+<span id="cb13-8"><a href=""></a><span class="fu">cut</span> <span class="at">-f1</span> resultados/tabla.tsv <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb13-9"><a href=""></a></span>
+<span id="cb13-10"><a href=""></a><span class="co"># Recuperar la secuencia de un hit</span></span>
+<span id="cb13-11"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-entry</span> hba_humano</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="descargar-bases-de-datos-de-ncbi" class="slide level2">
 <h2>Descargar bases de datos de NCBI</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href=""></a><span class="co"># Ver bases disponibles</span></span>
-<span id="cb13-2"><a href=""></a><span class="ex">update_blastdb.perl</span> <span class="at">--showall</span></span>
-<span id="cb13-3"><a href=""></a></span>
-<span id="cb13-4"><a href=""></a><span class="co"># Descargar una base (ejemplo: Swiss-Prot) y descomprimir</span></span>
-<span id="cb13-5"><a href=""></a><span class="ex">update_blastdb.perl</span> <span class="at">--decompress</span> swissprot</span>
-<span id="cb13-6"><a href=""></a></span>
-<span id="cb13-7"><a href=""></a><span class="co"># Indicar dónde están las bases de datos</span></span>
-<span id="cb13-8"><a href=""></a><span class="bu">export</span> <span class="va">BLASTDB</span><span class="op">=</span>~/blastdb</span>
-<span id="cb13-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> q.fasta <span class="at">-db</span> swissprot <span class="at">-outfmt</span> 6</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href=""></a><span class="co"># Ver bases disponibles</span></span>
+<span id="cb14-2"><a href=""></a><span class="ex">update_blastdb</span> <span class="at">--showall</span></span>
+<span id="cb14-3"><a href=""></a></span>
+<span id="cb14-4"><a href=""></a><span class="co"># Descargar una base (ejemplo: Swiss-Prot) y descomprimir</span></span>
+<span id="cb14-5"><a href=""></a><span class="ex">update_blastdb</span> <span class="at">--decompress</span> swissprot</span>
+<span id="cb14-6"><a href=""></a></span>
+<span id="cb14-7"><a href=""></a><span class="co"># Indicar dónde están las bases de datos</span></span>
+<span id="cb14-8"><a href=""></a><span class="bu">export</span> <span class="va">BLASTDB</span><span class="op">=</span>~/blastdb</span>
+<span id="cb14-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> swissprot <span class="at">-outfmt</span> 6</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
@@ -779,28 +791,27 @@ Tu nombre
 <li>Empieza con una <strong>base de datos pequeña</strong> para probar parámetros</li>
 <li>Guarda <strong>comandos y versiones</strong> (reproducibilidad): <code>blastn -version</code></li>
 <li>Usa <strong>formato 6</strong> para automatizar el análisis</li>
-<li>Ajusta <code>-evalue</code>, <code>-max_target_seqs</code>, <code>-num_threads</code></li>
-<li>Para ADN muy corto usa <code>-task blastn-short</code>; para ADN divergente <code>-task blastn</code> (en lugar de <em>megablast</em>)</li>
+<li>Ajusta <code>-evalue</code>, <code>-max_target_seqs</code>, <code>-num_threads</code> <!-- -   Para ADN muy corto usa `-task blastn-short`; para ADN divergente `-task blastn` (en lugar de *megablast*) --></li>
 <li>Documenta con un <strong>script</strong> (<code>.sh</code>) en vez de comandos sueltos</li>
 </ul>
 </section>
 <section id="ejemplo-blast-dentro-de-un-script" class="slide level2">
 <h2>Ejemplo: BLAST dentro de un script</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
-<span id="cb14-2"><a href=""></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb14-3"><a href=""></a><span class="va">db</span><span class="op">=</span><span class="va">$1</span></span>
-<span id="cb14-4"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
-<span id="cb14-5"><a href=""></a></span>
-<span id="cb14-6"><a href=""></a><span class="cf">for</span> q <span class="kw">in</span> consultas/<span class="pp">*</span>.fasta</span>
-<span id="cb14-7"><a href=""></a><span class="cf">do</span></span>
-<span id="cb14-8"><a href=""></a>    <span class="va">nombre</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$q</span> .fasta<span class="va">)</span></span>
-<span id="cb14-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Buscando </span><span class="va">$nombre</span><span class="st">..."</span></span>
-<span id="cb14-10"><a href=""></a>    <span class="ex">blastp</span> <span class="at">-query</span> <span class="va">$q</span> <span class="at">-db</span> <span class="va">$db</span> <span class="at">-evalue</span> 1e-5 <span class="dt">\</span></span>
-<span id="cb14-11"><a href=""></a>           <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore"</span> <span class="dt">\</span></span>
-<span id="cb14-12"><a href=""></a>           <span class="at">-out</span> resultados/<span class="va">${nombre}</span>.tsv</span>
-<span id="cb14-13"><a href=""></a><span class="cf">done</span></span>
-<span id="cb14-14"><a href=""></a><span class="bu">echo</span> <span class="st">"Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href=""></a><span class="co">#!/bin/bash</span></span>
+<span id="cb15-2"><a href=""></a><span class="bu">set</span> <span class="at">-e</span></span>
+<span id="cb15-3"><a href=""></a><span class="va">db</span><span class="op">=</span><span class="va">$1</span></span>
+<span id="cb15-4"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> resultados</span>
+<span id="cb15-5"><a href=""></a></span>
+<span id="cb15-6"><a href=""></a><span class="cf">for</span> q <span class="kw">in</span> consultas/<span class="pp">*</span>.fasta</span>
+<span id="cb15-7"><a href=""></a><span class="cf">do</span></span>
+<span id="cb15-8"><a href=""></a>    <span class="va">nombre</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$q</span> .fasta<span class="va">)</span></span>
+<span id="cb15-9"><a href=""></a>    <span class="bu">echo</span> <span class="st">"Buscando </span><span class="va">$nombre</span><span class="st">..."</span></span>
+<span id="cb15-10"><a href=""></a>    <span class="ex">blastp</span> <span class="at">-query</span> <span class="va">$q</span> <span class="at">-db</span> <span class="va">$db</span> <span class="at">-evalue</span> 1e-5 <span class="dt">\</span></span>
+<span id="cb15-11"><a href=""></a>           <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore"</span> <span class="dt">\</span></span>
+<span id="cb15-12"><a href=""></a>           <span class="at">-out</span> resultados/<span class="va">${nombre}</span>.tsv</span>
+<span id="cb15-13"><a href=""></a><span class="cf">done</span></span>
+<span id="cb15-14"><a href=""></a><span class="bu">echo</span> <span class="st">"Listo."</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section></section>
 <section>
@@ -812,33 +823,33 @@ Tu nombre
 <h2>Práctica: preparación</h2>
 <p>Verifica que BLAST+ está instalado y crea tu espacio de trabajo:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-version</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"Instala BLAST+ (apt o conda)"</span></span>
-<span id="cb15-2"><a href=""></a></span>
-<span id="cb15-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_blast/<span class="dt">{datos</span><span class="op">,</span><span class="dt">db</span><span class="op">,</span><span class="dt">resultados}</span></span>
-<span id="cb15-4"><a href=""></a><span class="bu">cd</span> ~/practica_blast</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href=""></a><span class="ex">blastp</span> <span class="at">-version</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">"Instala BLAST+ (apt o conda)"</span></span>
+<span id="cb16-2"><a href=""></a></span>
+<span id="cb16-3"><a href=""></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/practica_blast/<span class="dt">{datos</span><span class="op">,</span><span class="dt">db</span><span class="op">,</span><span class="dt">resultados}</span></span>
+<span id="cb16-4"><a href=""></a><span class="bu">cd</span> ~/practica_blast</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Crea la base de datos de referencia (3 proteínas: α-globina, β-globina y mioglobina):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/proteinas.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb16-2"><a href=""></a><span class="st">&gt;hba_humano alfa-globina</span></span>
-<span id="cb16-3"><a href=""></a><span class="st">MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR</span></span>
-<span id="cb16-4"><a href=""></a><span class="st">&gt;hbb_humano beta-globina</span></span>
-<span id="cb16-5"><a href=""></a><span class="st">MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH</span></span>
-<span id="cb16-6"><a href=""></a><span class="st">&gt;mb_mioglobina mioglobina</span></span>
-<span id="cb16-7"><a href=""></a><span class="st">MGLSDGEWQLVLNVWGKVEADIPGHGQEVLIRLFKGHPETLEKFDKFKHLKSEDEMKASEDLKKHGATVLTALGGILKKKGHHEAELKPLAQSHATKHKIPIKYLEFISEAIIHVLHSRHPGDFGADAQGAMNKALELFRKDIAAKYKELGYQG</span></span>
-<span id="cb16-8"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/proteinas.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb17-2"><a href=""></a><span class="st">&gt;hba_humano alfa-globina</span></span>
+<span id="cb17-3"><a href=""></a><span class="st">MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR</span></span>
+<span id="cb17-4"><a href=""></a><span class="st">&gt;hbb_humano beta-globina</span></span>
+<span id="cb17-5"><a href=""></a><span class="st">MVHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH</span></span>
+<span id="cb17-6"><a href=""></a><span class="st">&gt;mb_mioglobina mioglobina</span></span>
+<span id="cb17-7"><a href=""></a><span class="st">MGLSDGEWQLVLNVWGKVEADIPGHGQEVLIRLFKGHPETLEKFDKFKHLKSEDEMKASEDLKKHGATVLTALGGILKKKGHHEAELKPLAQSHATKHKIPIKYLEFISEAIIHVLHSRHPGDFGADAQGAMNKALELFRKDIAAKYKELGYQG</span></span>
+<span id="cb17-8"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="práctica-secuencias-problema" class="slide level2 smaller">
 <h2>Práctica: secuencias problema</h2>
 <p>Dos <em>queries</em>: una es un <strong>fragmento de α-globina con 2 sustituciones</strong>; la otra es una secuencia <strong>sin relación</strong>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/consulta.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb17-2"><a href=""></a><span class="st">&gt;query1_fragmento_mutado</span></span>
-<span id="cb17-3"><a href=""></a><span class="st">GKVGAHAGEYGAQALERMFLSFPTTKTYFPHFDVSHGSAQVKGHGKKVADALTNAVAHVDDMPNALS</span></span>
-<span id="cb17-4"><a href=""></a><span class="st">&gt;query2_sin_relacion</span></span>
-<span id="cb17-5"><a href=""></a><span class="st">MSTWQPLDEHKNRYCIFVAGSTPEQWHKLMNDRRSTVYYIPCEQAGHKLMFWDERTYSNQPLKVCAIHGFEDRTSWYQNLKMPVVEACHRSDG</span></span>
-<span id="cb17-6"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/consulta.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb18-2"><a href=""></a><span class="st">&gt;query1_fragmento_mutado</span></span>
+<span id="cb18-3"><a href=""></a><span class="st">GKVGAHAGEYGAQALERMFLSFPTTKTYFPHFDVSHGSAQVKGHGKKVADALTNAVAHVDDMPNALS</span></span>
+<span id="cb18-4"><a href=""></a><span class="st">&gt;query2_sin_relacion</span></span>
+<span id="cb18-5"><a href=""></a><span class="st">MSTWQPLDEHKNRYCIFVAGSTPEQWHKLMNDRRSTVYYIPCEQAGHKLMFWDERTYSNQPLKVCAIHGFEDRTSWYQNLKMPVVEACHRSDG</span></span>
+<span id="cb18-6"><a href=""></a><span class="op">EOF</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="práctica-retos-parte-a" class="slide level2 smaller scrollable">
@@ -869,82 +880,82 @@ Tu nombre
 <section id="bonus-datos-de-nucleótidos" class="slide level2 smaller">
 <h2>Bonus: datos de nucleótidos</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/genes.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb18-2"><a href=""></a><span class="st">&gt;gen1</span></span>
-<span id="cb18-3"><a href=""></a><span class="st">ATGAAACGTCTAGCTAGCATCGATCGGGATATCGCGCGATTTAGCTAGGCTAAGCTTGGATCCAGCT</span></span>
-<span id="cb18-4"><a href=""></a><span class="st">&gt;gen2</span></span>
-<span id="cb18-5"><a href=""></a><span class="st">ATGGCTAAGCTGACCGGTTAACGTACCGATCGGATCCTAGGCTTAACGGATCCATGGCAATTGCCGGAT</span></span>
-<span id="cb18-6"><a href=""></a><span class="st">&gt;gen3</span></span>
-<span id="cb18-7"><a href=""></a><span class="st">ATGCCCGGGTTTAAACCCGGGTTTATATGCGCGCATATGCGATCGATCGTAGCTAGCTAAATTTCGA</span></span>
-<span id="cb18-8"><a href=""></a><span class="op">EOF</span></span>
-<span id="cb18-9"><a href=""></a></span>
-<span id="cb18-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/consulta_nt.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb18-11"><a href=""></a><span class="st">&gt;q_nt_mutada</span></span>
-<span id="cb18-12"><a href=""></a><span class="st">CTAACCGGTTAACGTACCGATCGGATCCTAGGCATAACGGATCC</span></span>
-<span id="cb18-13"><a href=""></a><span class="op">EOF</span></span>
-<span id="cb18-14"><a href=""></a></span>
-<span id="cb18-15"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> datos/genes.fasta <span class="at">-dbtype</span> nucl <span class="at">-out</span> db/nt_db <span class="at">-parse_seqids</span></span>
-<span id="cb18-16"><a href=""></a><span class="ex">blastn</span> <span class="at">-query</span> datos/consulta_nt.fasta <span class="at">-db</span> db/nt_db <span class="at">-task</span> blastn <span class="dt">\</span></span>
-<span id="cb18-17"><a href=""></a>       <span class="at">-outfmt</span> 6 <span class="at">-out</span> resultados/nt.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/genes.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb19-2"><a href=""></a><span class="st">&gt;gen1</span></span>
+<span id="cb19-3"><a href=""></a><span class="st">ATGAAACGTCTAGCTAGCATCGATCGGGATATCGCGCGATTTAGCTAGGCTAAGCTTGGATCCAGCT</span></span>
+<span id="cb19-4"><a href=""></a><span class="st">&gt;gen2</span></span>
+<span id="cb19-5"><a href=""></a><span class="st">ATGGCTAAGCTGACCGGTTAACGTACCGATCGGATCCTAGGCTTAACGGATCCATGGCAATTGCCGGAT</span></span>
+<span id="cb19-6"><a href=""></a><span class="st">&gt;gen3</span></span>
+<span id="cb19-7"><a href=""></a><span class="st">ATGCCCGGGTTTAAACCCGGGTTTATATGCGCGCATATGCGATCGATCGTAGCTAGCTAAATTTCGA</span></span>
+<span id="cb19-8"><a href=""></a><span class="op">EOF</span></span>
+<span id="cb19-9"><a href=""></a></span>
+<span id="cb19-10"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> datos/consulta_nt.fasta <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb19-11"><a href=""></a><span class="st">&gt;q_nt_mutada</span></span>
+<span id="cb19-12"><a href=""></a><span class="st">CTAACCGGTTAACGTACCGATCGGATCCTAGGCATAACGGATCC</span></span>
+<span id="cb19-13"><a href=""></a><span class="op">EOF</span></span>
+<span id="cb19-14"><a href=""></a></span>
+<span id="cb19-15"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> datos/genes.fasta <span class="at">-dbtype</span> nucl <span class="at">-out</span> db/nt_db <span class="at">-parse_seqids</span></span>
+<span id="cb19-16"><a href=""></a><span class="ex">blastn</span> <span class="at">-query</span> datos/consulta_nt.fasta <span class="at">-db</span> db/nt_db <span class="at">-task</span> blastn <span class="dt">\</span></span>
+<span id="cb19-17"><a href=""></a>       <span class="at">-outfmt</span> 6 <span class="at">-out</span> resultados/nt.tsv</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>La <em>query</em> proviene de <code>gen2</code> con 2 cambios. ¿Qué identidad obtienes? ¿Por qué se usa <code>-task blastn</code>?</p>
 </section>
 <section id="soluciones-12" class="slide level2 smaller">
 <h2>Soluciones (1/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href=""></a><span class="co"># 1. Crear la base de datos</span></span>
-<span id="cb19-2"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> datos/proteinas.fasta <span class="at">-dbtype</span> prot <span class="dt">\</span></span>
-<span id="cb19-3"><a href=""></a>            <span class="at">-out</span> db/prot_db <span class="at">-parse_seqids</span></span>
-<span id="cb19-4"><a href=""></a></span>
-<span id="cb19-5"><a href=""></a><span class="co"># 2. Información</span></span>
-<span id="cb19-6"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-info</span>       <span class="co"># 3 secuencias</span></span>
-<span id="cb19-7"><a href=""></a></span>
-<span id="cb19-8"><a href=""></a><span class="co"># 3. Salida por defecto</span></span>
-<span id="cb19-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb19-10"><a href=""></a>       <span class="at">-out</span> resultados/salida_por_defecto.txt</span>
-<span id="cb19-11"><a href=""></a><span class="fu">less</span> resultados/salida_por_defecto.txt</span>
-<span id="cb19-12"><a href=""></a><span class="co"># Mejor hit de query1: hba_humano, identidad ~97 %, E-value muy bajo</span></span>
-<span id="cb19-13"><a href=""></a></span>
-<span id="cb19-14"><a href=""></a><span class="co"># 4. Tabular</span></span>
-<span id="cb19-15"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb19-16"><a href=""></a>       <span class="at">-outfmt</span> 6 <span class="at">-out</span> resultados/tabla.tsv</span>
-<span id="cb19-17"><a href=""></a><span class="fu">cat</span> resultados/tabla.tsv</span>
-<span id="cb19-18"><a href=""></a></span>
-<span id="cb19-19"><a href=""></a><span class="co"># 5. query2 no tiene similitud significativa con la base de datos:</span></span>
-<span id="cb19-20"><a href=""></a><span class="co">#    no aparece, o solo da coincidencias cortas con E-value alto</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href=""></a><span class="co"># 1. Crear la base de datos</span></span>
+<span id="cb20-2"><a href=""></a><span class="ex">makeblastdb</span> <span class="at">-in</span> datos/proteinas.fasta <span class="at">-dbtype</span> prot <span class="dt">\</span></span>
+<span id="cb20-3"><a href=""></a>            <span class="at">-out</span> db/prot_db <span class="at">-parse_seqids</span></span>
+<span id="cb20-4"><a href=""></a></span>
+<span id="cb20-5"><a href=""></a><span class="co"># 2. Información</span></span>
+<span id="cb20-6"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-info</span>       <span class="co"># 3 secuencias</span></span>
+<span id="cb20-7"><a href=""></a></span>
+<span id="cb20-8"><a href=""></a><span class="co"># 3. Salida por defecto</span></span>
+<span id="cb20-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb20-10"><a href=""></a>       <span class="at">-out</span> resultados/salida_por_defecto.txt</span>
+<span id="cb20-11"><a href=""></a><span class="fu">less</span> resultados/salida_por_defecto.txt</span>
+<span id="cb20-12"><a href=""></a><span class="co"># Mejor hit de query1: hba_humano, identidad ~97 %, E-value muy bajo</span></span>
+<span id="cb20-13"><a href=""></a></span>
+<span id="cb20-14"><a href=""></a><span class="co"># 4. Tabular</span></span>
+<span id="cb20-15"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb20-16"><a href=""></a>       <span class="at">-outfmt</span> 6 <span class="at">-out</span> resultados/tabla.tsv</span>
+<span id="cb20-17"><a href=""></a><span class="fu">cat</span> resultados/tabla.tsv</span>
+<span id="cb20-18"><a href=""></a></span>
+<span id="cb20-19"><a href=""></a><span class="co"># 5. query2 no tiene similitud significativa con la base de datos:</span></span>
+<span id="cb20-20"><a href=""></a><span class="co">#    no aparece, o solo da coincidencias cortas con E-value alto</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="soluciones-22" class="slide level2 smaller">
 <h2>Soluciones (2/2)</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href=""></a><span class="co"># 6. Columnas personalizadas con cabecera</span></span>
-<span id="cb20-2"><a href=""></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"query\thit\tidentidad\tlongitud\tcobertura\tevalue\tbitscore"</span> <span class="dt">\</span></span>
-<span id="cb20-3"><a href=""></a>     <span class="op">&gt;</span> resultados/tabla_pers.tsv</span>
-<span id="cb20-4"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
-<span id="cb20-5"><a href=""></a>       <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore"</span> <span class="dt">\</span></span>
-<span id="cb20-6"><a href=""></a>       <span class="op">&gt;&gt;</span> resultados/tabla_pers.tsv</span>
-<span id="cb20-7"><a href=""></a></span>
-<span id="cb20-8"><a href=""></a><span class="co"># 7. E-value más permisivo</span></span>
-<span id="cb20-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="at">-evalue</span> 10 <span class="at">-outfmt</span> 6</span>
-<span id="cb20-10"><a href=""></a></span>
-<span id="cb20-11"><a href=""></a><span class="co"># 8. Recuperar secuencia del mejor hit</span></span>
-<span id="cb20-12"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-entry</span> hba_humano <span class="op">&gt;</span> resultados/mejor_hit.fasta</span>
-<span id="cb20-13"><a href=""></a></span>
-<span id="cb20-14"><a href=""></a><span class="co"># 9. Filtrar por identidad</span></span>
-<span id="cb20-15"><a href=""></a><span class="fu">awk</span> <span class="st">'$3 &gt;= 90'</span> resultados/tabla.tsv</span>
-<span id="cb20-16"><a href=""></a></span>
-<span id="cb20-17"><a href=""></a><span class="co"># 10. Script buscar.sh</span></span>
-<span id="cb20-18"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> buscar.sh <span class="op">&lt;&lt; 'EOF'</span></span>
-<span id="cb20-19"><a href=""></a><span class="st">#!/bin/bash</span></span>
-<span id="cb20-20"><a href=""></a><span class="st">set -e</span></span>
-<span id="cb20-21"><a href=""></a><span class="st">if [ $# -ne 2 ]; then echo "Uso: $0 query.fasta base_datos"; exit 1; fi</span></span>
-<span id="cb20-22"><a href=""></a><span class="st">nombre=$(basename $1 .fasta)</span></span>
-<span id="cb20-23"><a href=""></a><span class="st">mkdir -p resultados</span></span>
-<span id="cb20-24"><a href=""></a><span class="st">blastp -query $1 -db $2 -evalue 1e-5 -outfmt 6 \</span></span>
-<span id="cb20-25"><a href=""></a><span class="st">       -out resultados/${nombre}.tsv</span></span>
-<span id="cb20-26"><a href=""></a><span class="st">echo "Resultados en resultados/${nombre}.tsv"</span></span>
-<span id="cb20-27"><a href=""></a><span class="op">EOF</span></span>
-<span id="cb20-28"><a href=""></a><span class="fu">chmod</span> +x buscar.sh <span class="kw">&amp;&amp;</span> <span class="ex">./buscar.sh</span> datos/consulta.fasta db/prot_db</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href=""></a><span class="co"># 6. Columnas personalizadas con cabecera</span></span>
+<span id="cb21-2"><a href=""></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"query\thit\tidentidad\tlongitud\tcobertura\tevalue\tbitscore"</span> <span class="dt">\</span></span>
+<span id="cb21-3"><a href=""></a>     <span class="op">&gt;</span> resultados/tabla_pers.tsv</span>
+<span id="cb21-4"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="dt">\</span></span>
+<span id="cb21-5"><a href=""></a>       <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length qcovs evalue bitscore"</span> <span class="dt">\</span></span>
+<span id="cb21-6"><a href=""></a>       <span class="op">&gt;&gt;</span> resultados/tabla_pers.tsv</span>
+<span id="cb21-7"><a href=""></a></span>
+<span id="cb21-8"><a href=""></a><span class="co"># 7. E-value más permisivo</span></span>
+<span id="cb21-9"><a href=""></a><span class="ex">blastp</span> <span class="at">-query</span> datos/consulta.fasta <span class="at">-db</span> db/prot_db <span class="at">-evalue</span> 10 <span class="at">-outfmt</span> 6</span>
+<span id="cb21-10"><a href=""></a></span>
+<span id="cb21-11"><a href=""></a><span class="co"># 8. Recuperar secuencia del mejor hit</span></span>
+<span id="cb21-12"><a href=""></a><span class="ex">blastdbcmd</span> <span class="at">-db</span> db/prot_db <span class="at">-entry</span> hba_humano <span class="op">&gt;</span> resultados/mejor_hit.fasta</span>
+<span id="cb21-13"><a href=""></a></span>
+<span id="cb21-14"><a href=""></a><span class="co"># 9. Filtrar por identidad</span></span>
+<span id="cb21-15"><a href=""></a><span class="fu">awk</span> <span class="st">'$3 &gt;= 90'</span> resultados/tabla.tsv</span>
+<span id="cb21-16"><a href=""></a></span>
+<span id="cb21-17"><a href=""></a><span class="co"># 10. Script buscar.sh</span></span>
+<span id="cb21-18"><a href=""></a><span class="fu">cat</span> <span class="op">&gt;</span> buscar.sh <span class="op">&lt;&lt; 'EOF'</span></span>
+<span id="cb21-19"><a href=""></a><span class="st">#!/bin/bash</span></span>
+<span id="cb21-20"><a href=""></a><span class="st">set -e</span></span>
+<span id="cb21-21"><a href=""></a><span class="st">if [ $# -ne 2 ]; then echo "Uso: $0 query.fasta base_datos"; exit 1; fi</span></span>
+<span id="cb21-22"><a href=""></a><span class="st">nombre=$(basename $1 .fasta)</span></span>
+<span id="cb21-23"><a href=""></a><span class="st">mkdir -p resultados</span></span>
+<span id="cb21-24"><a href=""></a><span class="st">blastp -query $1 -db $2 -evalue 1e-5 -outfmt 6 \</span></span>
+<span id="cb21-25"><a href=""></a><span class="st">       -out resultados/${nombre}.tsv</span></span>
+<span id="cb21-26"><a href=""></a><span class="st">echo "Resultados en resultados/${nombre}.tsv"</span></span>
+<span id="cb21-27"><a href=""></a><span class="op">EOF</span></span>
+<span id="cb21-28"><a href=""></a><span class="fu">chmod</span> +x buscar.sh <span class="kw">&amp;&amp;</span> <span class="ex">./buscar.sh</span> datos/consulta.fasta db/prot_db</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
