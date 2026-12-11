@@ -30,7 +30,6 @@ execute:
 BLAST es el pretexto ideal: el mismo flujo (instalar → verificar → leer la ayuda → probar con datos pequeños → automatizar) sirve para casi cualquier herramienta bioinformática.
 :::
 
-
 Para descargar archivos de práctica:
 
 ```{bash}
@@ -335,8 +334,7 @@ blastp -query datos/consulta.fasta -db swissprot -outfmt 6
 -   Empieza con una **base de datos pequeña** para probar parámetros
 -   Guarda **comandos y versiones** (reproducibilidad): `blastn -version`
 -   Usa **formato 6** para automatizar el análisis
--   Ajusta `-evalue`, `-max_target_seqs`, `-num_threads`
-<!-- -   Para ADN muy corto usa `-task blastn-short`; para ADN divergente `-task blastn` (en lugar de *megablast*) -->
+-   Ajusta `-evalue`, `-max_target_seqs`, `-num_threads` <!-- -   Para ADN muy corto usa `-task blastn-short`; para ADN divergente `-task blastn` (en lugar de *megablast*) -->
 -   Documenta con un **script** (`.sh`) en vez de comandos sueltos
 
 ## Ejemplo: BLAST dentro de un script
@@ -416,6 +414,14 @@ EOF
 10. Escribe un script **`buscar.sh`** que reciba como argumentos la query y la base de datos, y guarde los resultados en `resultados/<nombre_query>.tsv`.
 
 **Bonus (ADN):** repite el flujo con `blastn` usando las secuencias de la última diapositiva de la práctica.
+
+## Historial
+
+Para subir el historial de comandos a la plataforma del curso:
+
+`history >> historial.txt # grabar los comandos empleados`
+
+`cloudshell download historial.txt #descargar el archivo creado.`
 
 ## Bonus: datos de nucleótidos {.smaller}
 
@@ -528,5 +534,3 @@ Tus valores de E-value pueden variar ligeramente según la versión de BLAST+. L
 -   Manual de BLAST+: `blastp -help`, [NCBI BLAST+ Command Line Applications User Manual](https://www.ncbi.nlm.nih.gov/books/NBK279690/)
 -   Altschul et al. (1990). *Basic local alignment search tool.* J Mol Biol 215:403-410
 -   Alternativas rápidas: **DIAMOND**, **MMseqs2**
-
-
