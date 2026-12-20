@@ -1,0 +1,310 @@
+---
+title: "Genómica de poblaciones aplicada al estudio de insectos transmisores de enfermedades"
+subtitle: "Estructura genética, dispersión y control de *Triatoma dimidiata s.l.* en la frontera Guatemala–El Salvador"
+author: "Basado en Melgar et al. (2024)"
+format:
+  revealjs:
+    theme: simple
+    slide-number: c/t
+    toc: true
+    toc-depth: 1
+    toc-title: "Contenido de la clase"
+    transition: slide
+    code-fold: false
+    smaller: false
+    scrollable: true
+lang: es
+---
+
+## Objetivos y agenda de la clase (2 horas)
+
+-   **Tema central:** Cómo los marcadores genómicos de alta resolución (SNP) permiten estudiar la dinámica poblacional de *Triatoma dimidiata s.l.* y orientar su control.
+-   **Estructura de la sesión:**
+    1.  **Subtema 1:** De los marcadores tradicionales a los SNP de todo el genoma: flujo de trabajo molecular, bioinformático, **estadísticas** $F$ e **índices de parentesco**.
+    2.  **Subtema 2:** Interpretación multiescala del flujo génico, factores ambientales y diseño de estrategias de control vectorial.
+
+::: notes
+Presentación basada en Melgar et al. (2024), *Journal of Medical Entomology*, 61(6): 1309–1321, con apoyo en Cahan et al. (2019) y Bargues et al. (2008).
+:::
+
+# Introducción: La enfermedad de Chagas y su transmisión
+
+## ¿Qué es la enfermedad de Chagas? {.smaller}
+
+-   **Definición y agente causal:** También llamada **tripanosomiasis americana** (descrita por Carlos Chagas en 1909), es una enfermedad parasitaria causada por el protozoo flagelado ***Trypanosoma cruzi***.
+
+[![](https://upload.wikimedia.org/wikipedia/commons/3/3a/Trypanosoma_cruzi_B.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original){width="400"}](https://commons.wikimedia.org/wiki/File:Trypanosoma_cruzi_B.jpg)
+
+## ¿Qué es la enfermedad de Chagas? {.smaller}
+
+-   **Distribución e impacto en salud pública:**
+    -   Endémica en las Américas (aproximadamente desde EE. UU. hasta el sur de Argentina y Chile, entre 40°N y 46°S).
+    -   Representa la cuarta causa de pérdida económica por enfermedad en América Latina, con \~8 a 12 millones de personas infectadas y más de 25 millones en riesgo.
+    -   Más de **200 especies de mamíferos** (domésticos y silvestres) actúan como reservorios.
+
+## ¿Qué es la enfermedad de Chagas? {.smaller}
+
+-   **Fases clínicas:**
+
+    -   **Fase aguda (\~2 meses):** Alta parasitemia, a menudo asintomática u oligosintomática; puede presentar *chagoma de inoculación* o *signo de Romaña*, fiebre, miocarditis aguda o meningoencefalitis.
+
+    ![](https://upload.wikimedia.org/wikipedia/commons/a/a7/Signo_de_Roma%C3%B1a_pntd.0008836.g002_Modificado.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original){width="400"}
+
+    -   **Fase crónica:** Forma indeterminada, cardíaca (arritmias, insuficiencia cardíaca), digestiva (megaesófago, megacolon) o mixta.
+
+## Transmisión vectorial: el papel de los triatominos {.smaller}
+
+La principal vía de infección humana ocurre en áreas rurales y periurbanas a través de **insectos hematófagos** de la subfamilia **Triatominae** (Hemiptera: Reduviidae):
+
+-   **Hábitos del vector:** Se ocultan durante el día en grietas y rendijas de paredes y techos de viviendas, y salen de noche para alimentarse de sangre.
+-   **Vectores clave en las Américas:** *Triatoma dimidiata* (principal vector en Centroamérica y Mesoamérica), *Triatoma infestans* (Cono Sur), *Rhodnius prolixus* y *Panstrongylus* spp.
+
+[![](https://upload.wikimedia.org/wikipedia/commons/0/0c/Pared_de_adobe_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original){width="400"}](https://commons.wikimedia.org/wiki/File:Pared_de_adobe_I.jpg)
+
+-   **Mecanismo de infección (transmisión por heces/orina):**
+    1.  Al picar a un mamífero infectado, el insecto ingiere **tripomastigotes sanguícolas**.
+    2.  En el intestino del triatomino se multiplican como **epimastigotes** y maduran en la ampolla rectal a **tripomastigotes metacíclicos** (forma infectante).
+    3.  Al volver a alimentarse, el insecto **defeca u orina** sobre la piel; el parásito ingresa al hospedador por la herida de la picadura, lesiones cutáneas o mucosas (ojos, boca, fosas nasales).
+    4.  En los tejidos del hospedador vertebrado se multiplican como **amastigotes** y regresan al torrente sanguíneo.
+
+## Otras vías de transmisión de *Trypanosoma cruzi* {.smaller}
+
+Además de la vía vectorial clásica, el parásito puede transmitirse por otras rutas de importancia epidemiológica:
+
+-   **Vía oral (alimentaria):** Ingestión de alimentos o bebidas contaminados con heces/orina de triatominos (p. ej., jugos naturales, frutas, *açaí*, vinos de palma) o carnes crudas de reservorios. Presenta cuadros agudos más severos y mayor mortalidad (8–35 % frente a \<5–10 % en la vía vectorial).
+-   **Transfusiones sanguíneas y trasplantes de órganos:** A partir de donantes infectados.
+-   **Vía congénita (transplacentaria):** Transmisión de madre infectada al feto durante el embarazo.
+-   **Otras vías menos frecuentes:** Lactancia materna, uso compartido de jeringas (drogas endovenosas) y accidentes de laboratorio.
+
+[![](https://upload.wikimedia.org/wikipedia/commons/b/b4/Owoce_Acai.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original){width="400"}](https://commons.wikimedia.org/wiki/File:Owoce_Acai.jpg)
+
+## Contexto del estudio {.smaller}
+
+-   **Organismo:** *Triatoma dimidiata s.l.* (Hemiptera: Reduviidae), principal vector de la enfermedad de Chagas en Centroamérica.
+-   **Área prioritaria de control:** Frontera entre **Guatemala** y **El Salvador**.
+-   **Diseño de muestreo multiescala (2012–2013):**
+    -   **50 especímenes** en total (22 en Guatemala y 28 en El Salvador).
+    -   **5 departamentos** (Chiquimula y Jutiapa en Guatemala; Ahuachapán, Santa Ana y Sonsonate en El Salvador).
+    -   **12 aldeas** y múltiples viviendas por aldea.
+
+# Subtema 1: Flujo de trabajo molecular, bioinformático y principios genético-poblacionales (1 hora)
+
+## Salto tecnológico: de marcadores previos a SNP genómicos
+
+-   **Limitaciones previas:** Estudios anteriores usaban genes mitocondriales/nucleares o microsatélites con menor resolución para detectar movimientos finos.
+-   **Genotipado por secuenciación (GBS):**
+    -   Extracción de ADN exclusivamente de las **patas** del insecto (reduce contaminación por contenido intestinal).
+    -   Generación de **930 polimorfismos de un solo nucleótido (SNP)** distribuidos en todo el genoma.
+
+## Pipeline bioinformático y control de calidad {.smaller}
+
+1.  **Ensamblaje *de novo*:** Construcción del catálogo de referencia con `STACKS` (`denovo_map.pl`).
+2.  **Control de contaminación:** Verificación frente a índices de `Bowtie2` para otros grupos biológicos.
+3.  **Filtrado estricto del archivo VCF:**
+    -   Loci faltantes: `< 20 %` (`MISS = 0.8`)
+    -   Frecuencia alélica mínima: `MAF = 0.01`
+    -   Calidad de variante: `QUAL = 30`
+    -   Profundidad de lectura: `MIN_DEPTH = 10` a `MAX_DEPTH = 50`
+
+## Análisis genético-poblacional en R {.smaller}
+
+El estudio integra un ecosistema reproducible de paquetes en **R**:
+
+| Análisis | Paquete en R | Función principal |
+|:-----------------------|:-----------------------|:-----------------------|
+| Importación y conversión | `vcfR` (1.14.0), `adegenet` (2.1.10) | Convertir VCF a objetos `genind` y `genpop` |
+| Mezcla genética | `LEA` (3.12.2) | Algoritmo SNMF ($K = 2\text{ a }10$, 300 repeticiones) |
+| Agrupamiento multivariado | `adegenet` (2.1.10) | Análisis discriminante de componentes principales (DAPC) |
+| Diversidad y diferenciación | `hierfstat` (0.5-11) | Cálculo de $H_O$, $H_S$, $F_{IS}$ y $F_{ST}$ |
+| Parentesco | `SNPRelate` (1.34.1) | Identidad por estado (*Identity by State*, formato GDS) |
+
+## Principios de genética de poblaciones: el modelo de Hardy–Weinberg {.smaller}
+
+Para interpretar las estadísticas $F$, primero necesitamos un **modelo nulo de referencia**:
+
+-   **Equilibrio de Hardy–Weinberg (HWE):** Describe una población ideal con apareamiento aleatorio (*panmixia*), sin migración, mutación, selección ni deriva génica.
+-   **Heterocigosidad observada (**$H_O$): Proporción real de individuos heterocigotos medida directamente en los SNP de la muestra.
+-   **Heterocigosidad esperada (**$H_S$): Proporción de heterocigotos que *debería* observarse dentro de una subpoblación si estuviera en equilibrio de Hardy–Weinberg.
+-   **¿Qué indica la desviación?** Cuando $H_O < H_S$, existe un **déficit de heterocigotos**, señal clásica de apareamiento no aleatorio o estructura poblacional.
+
+## ¿Qué miden las estadísticas $F$? (Niveles jerárquicos) {.smaller}
+
+Las estadísticas $F$ (índices de fijación) cuantifican la reducción de heterocigosidad debida a la **endogamia** y a la **subdivisión poblacional** a distintas escalas:
+
+| Estadístico | Escala que evalúa | Interpretación biológica |
+|:-----------------------|:-----------------------|:-----------------------|
+| $F_{IS}$ | **I**ndividuo dentro de **S**ubpoblación | Mide el exceso o déficit de heterocigotos dentro de una población local (apareamiento no aleatorio / endogamia). |
+| $F_{ST}$ | **S**ubpoblación respecto al **T**otal | Mide la diferenciación genética entre subpoblaciones debida a deriva y flujo génico restringido. |
+| $F_{CT}$, $F_{SC}$ | Jerarquía en **AMOVA** | Particionan la varianza molecular entre grupos regionales ($F_{CT}$) y entre poblaciones dentro de grupos ($F_{SC}$). |
+
+::: notes
+En Bargues et al. (2008) sobre *T. dimidiata*, se ejemplifica el uso jerárquico de $F_{CT}$, $F_{SC}$ y $F_{ST}$ en AMOVA.
+:::
+
+## $F_{IS}$: Endogamia y déficit de heterocigotos {.smaller}
+
+-   **Definición conceptual:** Compara $H_O$ con $H_S$ dentro de cada subpoblación (departamento o aldea): $$F_{IS} = 1 - \frac{H_O}{H_S}$$
+-   **Cómo leer sus valores:**
+    -   $F_{IS} \approx 0$: Apareamiento aleatorio dentro de la población ($H_O \approx H_S$).
+    -   $F_{IS} > 0$: Déficit de heterocigotos ($H_O < H_S$), indicador de **endogamia** (cruce entre individuos emparentados).
+    -   $F_{IS} < 0$: Exceso de heterocigotos ($H_O > H_S$), posible mezcla reciente o evitación de endogamia.
+-   **En *T. dimidiata s.l.*:** En los 4 grupos departamentales analizados, más de 600 de los 930 SNP presentaron $H_O$ entre 0 y 0.1 (siempre menor que $H_S$), generando valores significativos de $F_{IS}$ entre **0.2438 y 0.3277** ($p < 10^{-14}$).
+
+## $F_{ST}$: Diferenciación genética y flujo génico {.smaller}
+
+-   **Definición conceptual:** Mide qué proporción de la variación genética total se debe a diferencias en frecuencias alélicas **entre** subpoblaciones:
+    -   Va de **0** (poblaciones genéticamente idénticas, alto flujo génico / panmixia) a **1** (aislamiento completo, alelos distintos fijados).
+-   **Criterios de interpretación de Wright (1978) usados en el artículo:**
+    -   $F_{ST} < 0.05$: Diferenciación genética **baja** → conectividad activa / migración frecuente.
+    -   $0.05 < F_{ST} < 0.10$: Diferenciación genética **moderada** → flujo génico restringido.
+    -   $F_{ST} > 0.10$: Diferenciación genética más marcada → mayor aislamiento histórico o geográfico.
+
+## Lectura biológica del $F_{ST}$ en el estudio de *T. dimidiata s.l.* {.smaller}
+
+Los valores pareados de $F_{ST}$ entre departamentos (calculados con `hierfstat`) traducen directamente la dispersión del vector en el territorio:
+
+-   **Menor diferenciación (**$F_{ST} = 0.0177$): Entre **Santa Ana** y **Sonsonate–Ahuachapán** (El Salvador) → diferenciación baja ($< 0.05$), consistente con alto movimiento e intercambio génico entre departamentos salvadoreños.
+-   **Mayor diferenciación (**$F_{ST} = 0.1124$): Entre **Chiquimula** (Guatemala) y **Sonsonate–Ahuachapán** (El Salvador) → mayor aislamiento relativo entre ambos extremos del área de estudio.
+-   **Conclusión metodológica:** El $F_{ST}$ es inversamente proporcional al flujo génico; valores bajos sugieren poblaciones conectadas que deben controlarse de forma coordinada.
+
+## Semejanza entre parientes: ¿qué es y por qué importa en vectores? {.smaller}
+
+Mientras $F_{ST}$ compara **poblaciones**, el análisis de parentesco (*relatedness* / *kinship*) evalúa la **similitud genética entre pares de individuos**:
+
+-   **Fundamento biológico:** Los individuos emparentados (hermanos, progenitores y crías o miembros de una colonia doméstica) comparten una mayor proporción de alelos que dos individuos tomados al azar.
+-   **Preguntas clave en epidemiología de Chagas:**
+    -   ¿Los triatominos capturados dentro de una misma vivienda pertenecen a una misma familia o son inmigrantes independientes?
+    -   Tras el rociado con insecticidas, ¿la reinfestación proviene de **sobrevivientes locales** emparentados con la población previa o de **inmigrantes** no emparentados de casas vecinas?
+
+## Índices que reflejan la semejanza entre parientes {.smaller}
+
+Los estudios genómicos de triatominos emplean métricas complementarias para cuantificar el parentesco:
+
+| Índice / Enfoque | Qué mide | Aplicación en los estudios del curso |
+|:-----------------------|:-----------------------|:-----------------------|
+| **Identidad por Estado (IBS)** | Proporción de alelos compartidos idénticos entre pares de individuos en los SNP analizados. | En **Melgar et al. (2024)** (`SNPRelate`), se usó IBS sobre los 930 SNP (archivo VCF → formato GDS) para construir dendrogramas de parentesco por pares. |
+| **Parentesco (*Kinship*) y autocorrelación espacial** | Grado de parentesco genético entre pares de individuos en función del espacio o el tiempo (pre/post-rociado). | En **Cahan et al. (2019)** (2,000–3,000 SNP en Jutiapa), permitió distinguir entre cría intradomiciliaria de sobrevivientes e inmigración desde casas vecinas. |
+| **Puente con** $F_{IS}$ y $H_O$ | Consecuencia poblacional del cruce entre parientes cercanos. | El apareamiento intradomiciliario entre parientes produce déficit de heterocigotos ($H_O < H_S$) y $F_{IS} > 0$. |
+
+## Cómo interpretar un dendrograma de parentesco (*Relatedness dendrogram*) {.smaller}
+
+A partir de las distancias genéticas calculadas por IBS (`SNPRelate`), los dendrogramas visualizan la cercanía genética entre especímenes:
+
+-   **Parientes más cercanos:** Comparten la **misma rama ancestral** y están separados por **ramas derivadas cortas**.
+-   **Menor grado de parentesco:** Individuos ubicados en **ramas relativamente largas** o dispersos en clados distintos (por ejemplo, especímenes de El Chaperno intercalados con muestras de El Salvador).
+-   **Lectura multiescala en Melgar et al. (2024):**
+    -   **País y departamento (Fig. 6):** Agrupamiento general por país, pero con flujo génico visible entre El Chaperno (Guatemala) y El Salvador, y mayor mezcla entre departamentos salvadoreños.
+    -   **Aldea y vivienda (Fig. 7):** Permite contrastar aldeas cerradas (El Carrizal) frente a aldeas conectadas (El Chaperno) y evaluar el parentesco dentro de una misma casa.
+
+## Evidencia de parentesco intradomiciliario y reinfestación {.smaller}
+
+-   **Escala de vivienda (Melgar et al., 2024):**
+    -   En las **3 viviendas de Guatemala** con más de un espécimen recolectado (2 en El Carrizal y 1 en El Chaperno), los insectos de la **misma casa** mostraron el **mayor grado de parentesco** entre sí.
+    -   No se observaron especímenes genéticamente disímiles conviviendo dentro de la misma vivienda.
+-   **Dinámica tras insecticida (Cahan et al., 2019):**
+    -   En viviendas tratadas con piretroides y reinfestadas antes de 2 años (35.5 %), los insectos recolectados post-rociado estaban más estrechamente emparentados con los capturados **pre-rociado en la misma casa** (supervivencia residual).
+    -   La inmigración de insectos **no emparentados** ocurrió principalmente a escala local desde viviendas vecinas con alta infestación.
+
+## Ejemplo de flujo en R (estructura conceptual) {.smaller}
+
+```{r}
+#| eval: false
+#| echo: true
+
+library(vcfR)
+library(adegenet)
+library(LEA)
+library(hierfstat)
+library(SNPRelate)
+
+# 1. Leer archivo VCF filtrado (930 SNPs, 50 especímenes)
+vcf <- read.vcfR("batch_1NombreCorto_(1)_filteredMAF0.01.vcf")
+genind_obj <- vcfR2genind(vcf)
+
+# 2. Mezcla genética con SNMF (K = 2..10, 300 repeticiones; óptimo K = 3)
+# obj_snmf <- snmf("datos.geno", K = 2:10, repetitions = 300, entropy = TRUE)
+
+# 3. Estadísticas F y diversidad genética entre departamentos
+# basic.stats(genind_obj)    # Ho, Hs, Fis
+# pairwise.WCfst(genind_obj) # Fst por pares
+
+# 4. Semejanza entre parientes por Identidad por Estado (IBS) en SNPRelate
+# Conversión de VCF a formato GDS y cálculo de matriz de distancias IBS por pares
+# para construir dendrogramas de parentesco por país, aldea y vivienda
+```
+
+## Resultados clave del Subtema 1: Agrupamiento ($K = 3$)
+
+-   **Entropía mínima en SNMF:** El número óptimo de grupos genéticos ancestrales fue $K = 3$.
+-   **Separación por país (**$K = 2$): Clara diferenciación entre Guatemala y El Salvador, aunque con señales puntuales de mezcla.
+-   **DAPC (**$K = 3$):
+    -   **Grupo A:** Mezcla entre Jutiapa (Guatemala) y El Salvador (Santa Ana, Sonsonate, Ahuachapán).
+    -   **Grupo B:** Exclusivo de El Salvador.
+    -   **Grupo C:** Exclusivo de Guatemala (Jutiapa y Chiquimula).
+
+# Subtema 2: Interpretación multiescala, ambiente y control vectorial (1 hora)
+
+## Estructura genética a escala regional y departamental {.smaller}
+
+-   **Entre países:** Flujo génico restringido en general, pero con conectividad documentada entre la aldea **El Chaperno (Jutiapa, Guatemala)** y **El Salvador**.
+-   **Dentro de El Salvador:** Mayor flujo génico e intercambio entre departamentos (Santa Ana, Sonsonate y Ahuachapán muestran menor diferenciación $F_{ST}$ entre sí).
+-   **Dentro de Guatemala:** Mayor diferenciación; **Chiquimula** aparece como el departamento más aislado genéticamente en el dendrograma de $F_{ST}$.
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig2.jpeg?Expires=1800570083&Signature=VU~rbqhd9a4JPp3-TlAenuLXTgDA-d0~b8jiGU0S~QXCl82wkS51yzTcDiidmMai9Ot6vs2i7Juj2FoK4tB9DlRFlXjLg5-L7az-wReK-YwZq5Om1-DIitrm3Pqi9iYG2-MqOZqGSpXzoQfki3rBHxxzujbttWe0iWmxN6ai1OVVKJ9ez87hvH~i-48Z4~GWgGaK1NJikV2pk2V2LzOIyCghxlako2t5eEs2ZX94psFhAChb2E0987ac6wIswOTLY2CUa0THheKQFeUc4ibMaLraAqcuqHIOC5Pm92rF-hFmXXrR1cN~apjz4E7LOPmAA94gGLQddx-topym32Y5rg__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
+## Análisis Discriminante de Componentes Principales
+
+El DAPC combina dos técnicas estadísticas en dos pasos clave:
+
+1.  **Reducción de dimensiones (PCA):** Primero transforma los datos genéticos mediante un Análisis de Componentes Principales. Esto elimina la correlación entre marcadores genéticos.
+
+2.  **Discriminación de grupos (DA):** Luego aplica un Análisis Discriminante sobre los componentes principales retenidos. Este paso busca diferenciar a las poblaciones entre sí.
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig5.jpeg?Expires=1800570083&Signature=2d8qiOSWdaXuYxXx23kSh6eiEdv0Bhm~D4RZSkBhStQxZA6Na3GNUHHWAZnQoHoVBdxvVeacemsvr9fw6AHtuw1tgz-QaX5y7EMEtx-pVL8zivjDW2IK2wFhnL7ro8qDFB9ju7-T~sZfot1zZPgHH~pK15nuGJ94kurbNDiGY2MVqpgi~nnQxrunxBayE61vT8AHpsBcF~kbPDxseDyA4wiYoQwlQJ966VS3dgXa2msJyMxyJZhe1G9DvZMYDpo5-ZcXCAcZp2~7iGadnU5wFQzEO2McAlVoMPxD7fkUzOkU1rj1QhaVHzj8USvro5-NnhH7XJqhmgRr4T7limDSFQ__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
+## Estructura genética a escala de aldea y vivienda {.smaller}
+
+-   **Contraste entre aldeas vecinas en Jutiapa:**
+    -   **El Chaperno:** Mayor diversidad genética y conexión con El Salvador; sus especímenes se dispersan en el dendrograma de parentesco.
+    -   **El Carrizal:** Grupo genético aislado y la menor diversidad genética; sus especímenes se agrupan estrechamente entre sí.
+-   **Nivel intradomiciliario (Guatemala):** En las viviendas con más de un espécimen recolectado, los individuos de la **misma casa** son los más estrechamente emparentados entre sí.
+
+## Diversidad genética y endogamia por departamento {.smaller}
+
+En todos los departamentos, más de 600 de los 930 SNP mostraron baja heterocigosidad observada ($H_O < H_S$), evidenciando **endogamia significativa (**$F_{IS} > 0$):
+
+| Departamento                      | $H_O$  | $H_S$  | $F_{IS}$ |
+|:----------------------------------|:------:|:------:|:--------:|
+| Chiquimula, Guatemala             | 0.0740 | 0.1259 |  0.2438  |
+| Jutiapa, Guatemala                | 0.0800 | 0.1367 |  0.2832  |
+| Santa Ana, El Salvador            | 0.0948 | 0.1421 |  0.3100  |
+| Sonsonate–Ahuachapán, El Salvador | 0.0761 | 0.1348 |  0.3277  |
+
+## Factores ambientales y sociales asociados {.smaller}
+
+-   **Correlación significativa con la distancia genética:**
+    -   **Distancia geográfica:** Mayor correlación (aislamiento por distancia debido a la limitada capacidad de vuelo de *T. dimidiata s.l.*).
+    -   **Elevación:** Sin solapamiento entre países (El Salvador: 963–2,316 m; Guatemala: 3,048–5,053 m). El Carrizal está a mayor elevación y separado de El Chaperno por una cadena montañosa.
+    -   **Precipitación:** Correlación significativa (Guatemala es en promedio más seca y fría que El Salvador).
+    -   **Temperatura:** No significativa.
+-   **Factores sociales:** Transporte pasivo en bienes (madera o ropa) entre El Chaperno y El Salvador; mayor densidad de habitantes por vivienda en El Salvador (4.1–4.5 vs. 3.5–3.8 en Guatemala); posible aislamiento cultural en Chiquimula (población Chortí).
+
+## Implicaciones para el control vectorial {.smaller}
+
+1.  **Escala binacional:** El control puede gestionarse de manera **independiente** en Guatemala y El Salvador, vigilando el corredor de flujo génico **El Chaperno–El Salvador**.
+2.  **Escala departamental y de aldea:**
+    -   Zonas aisladas (**Chiquimula**, **El Carrizal**) pueden tratarse de forma focalizada e individual.
+    -   En **El Salvador**, las condiciones homogéneas y el alto flujo génico favorecen campañas coordinadas a **escala nacional**.
+3.  **Escala local y estructural:** Dado que la reinfestación surge de sobrevivientes intradomiciliarios emparentados y dispersión desde casas cercanas, se requieren intervenciones **al menos a escala de aldea** junto con **mejoras estructurales en las viviendas** (enfoque Ecohealth).
+
+## Preguntas de discusión para el cierre {.smaller}
+
+-   ¿Por qué el ADN extraído únicamente de las patas mejora la calidad de los datos en estudios GBS de triatominos?
+-   ¿Qué diferencia hay entre lo que mide $F_{ST}$ y lo que refleja un dendrograma de parentesco por Identidad por Estado (IBS)?
+-   ¿Cómo ayuda el análisis de parentesco a distinguir entre falla del insecticida (supervivencia residual) y recolonización desde viviendas vecinas?
+
+## Referencias principales
+
+-   Melgar, S., Castellanos, S., Stevens, L., Monroy, M. C., & Dorn, P. L. (2024). Genetic diversity of the Chagas vector *Triatoma dimidiata s.l.* (Hemiptera: Reduviidae) across geographic scales in a top-priority area for control. *Journal of Medical Entomology*, 61(6), 1309–1321. https://doi.org/10.1093/jme/tjae066
+-   Cahan, S. H., Orantes, L. C., Wallin, K. F., Hanley, J. P., Rizzo, D. M., Stevens, L., Dorn, P. L., Rodas, A., & Monroy, C. (2019). Residual survival and local dispersal drive reinfestation by *Triatoma dimidiata* following insecticide application in Guatemala. *Infection, Genetics and Evolution*, 74, 104000. https://doi.org/10.1016/j.meegid.2019.104000
+-   Bargues, M. D., et al. (2008). Phylogeography and genetic variation of *Triatoma dimidiata*, the main Chagas disease vector in Central America, and its position within the genus *Triatoma*. *PLoS Neglected Tropical Diseases*, 2(5), e233.

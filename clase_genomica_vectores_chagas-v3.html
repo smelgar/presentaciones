@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="clase_genomica_vectores_chagas-v3_files/libs/clipboard/clipboard.min.js"></script>
+<script src="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/tabby.min.js"></script>
+<script src="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/popper.min.js"></script>
+<script src="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="clase_genomica_vectores_chagas-v3_files/libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
+
+  <meta name="author" content="Basado en Melgar et al.&nbsp;(2024)">
+  <title>Genómica de poblaciones aplicada al estudio de insectos transmisores de enfermedades</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/dist/theme/quarto-2c1b5f745a11cfad616ebade4a4a7d24.css">
+  <link href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Genómica de poblaciones aplicada al estudio de insectos transmisores de enfermedades</h1>
+  <p class="subtitle">Estructura genética, dispersión y control de <em>Triatoma dimidiata s.l.</em> en la frontera Guatemala–El Salvador</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Basado en Melgar et al.&nbsp;(2024) 
+</div>
+</div>
+</div>
+
+</section><section id="TOC">
+<nav role="doc-toc"> 
+<h2 id="toc-title">Contenido de la clase</h2>
+<ul>
+<li><a href="#/introducción-la-enfermedad-de-chagas-y-su-transmisión" id="/toc-introducción-la-enfermedad-de-chagas-y-su-transmisión">Introducción: La enfermedad de Chagas y su transmisión</a></li>
+<li><a href="#/subtema-1-flujo-de-trabajo-molecular-bioinformático-y-principios-genético-poblacionales-1-hora" id="/toc-subtema-1-flujo-de-trabajo-molecular-bioinformático-y-principios-genético-poblacionales-1-hora">Subtema 1: Flujo de trabajo molecular, bioinformático y principios genético-poblacionales (1 hora)</a></li>
+<li><a href="#/subtema-2-interpretación-multiescala-ambiente-y-control-vectorial-1-hora" id="/toc-subtema-2-interpretación-multiescala-ambiente-y-control-vectorial-1-hora">Subtema 2: Interpretación multiescala, ambiente y control vectorial (1 hora)</a></li>
+</ul>
+</nav>
+</section>
+<section id="objetivos-y-agenda-de-la-clase-2-horas" class="slide level2 scrollable">
+<h2>Objetivos y agenda de la clase (2 horas)</h2>
+<ul>
+<li><strong>Tema central:</strong> Cómo los marcadores genómicos de alta resolución (SNP) permiten estudiar la dinámica poblacional de <em>Triatoma dimidiata s.l.</em> y orientar su control.</li>
+<li><strong>Estructura de la sesión:</strong>
+<ol type="1">
+<li><strong>Subtema 1:</strong> De los marcadores tradicionales a los SNP de todo el genoma: flujo de trabajo molecular, bioinformático, <strong>estadísticas</strong> <span class="math inline">\(F\)</span> e <strong>índices de parentesco</strong>.</li>
+<li><strong>Subtema 2:</strong> Interpretación multiescala del flujo génico, factores ambientales y diseño de estrategias de control vectorial.</li>
+</ol></li>
+</ul>
+<aside class="notes">
+<p>Presentación basada en Melgar et al.&nbsp;(2024), <em>Journal of Medical Entomology</em>, 61(6): 1309–1321, con apoyo en Cahan et al.&nbsp;(2019) y Bargues et al.&nbsp;(2008).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="introducción-la-enfermedad-de-chagas-y-su-transmisión" class="title-slide slide level1 center">
+<h1>Introducción: La enfermedad de Chagas y su transmisión</h1>
+
+</section>
+<section id="qué-es-la-enfermedad-de-chagas" class="slide level2 smaller">
+<h2>¿Qué es la enfermedad de Chagas?</h2>
+<ul>
+<li><strong>Definición y agente causal:</strong> También llamada <strong>tripanosomiasis americana</strong> (descrita por Carlos Chagas en 1909), es una enfermedad parasitaria causada por el protozoo flagelado <strong><em>Trypanosoma cruzi</em></strong>.</li>
+</ul>
+<p><a href="https://commons.wikimedia.org/wiki/File:Trypanosoma_cruzi_B.jpg"><img data-src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Trypanosoma_cruzi_B.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" width="400"></a></p>
+</section>
+<section id="qué-es-la-enfermedad-de-chagas-1" class="slide level2 smaller">
+<h2>¿Qué es la enfermedad de Chagas?</h2>
+<ul>
+<li><strong>Distribución e impacto en salud pública:</strong>
+<ul>
+<li>Endémica en las Américas (aproximadamente desde EE. UU. hasta el sur de Argentina y Chile, entre 40°N y 46°S).</li>
+<li>Representa la cuarta causa de pérdida económica por enfermedad en América Latina, con ~8 a 12 millones de personas infectadas y más de 25 millones en riesgo.</li>
+<li>Más de <strong>200 especies de mamíferos</strong> (domésticos y silvestres) actúan como reservorios.</li>
+</ul></li>
+</ul>
+</section>
+<section id="qué-es-la-enfermedad-de-chagas-2" class="slide level2 smaller">
+<h2>¿Qué es la enfermedad de Chagas?</h2>
+<ul>
+<li><p><strong>Fases clínicas:</strong></p>
+<ul>
+<li><strong>Fase aguda (~2 meses):</strong> Alta parasitemia, a menudo asintomática u oligosintomática; puede presentar <em>chagoma de inoculación</em> o <em>signo de Romaña</em>, fiebre, miocarditis aguda o meningoencefalitis.</li>
+</ul>
+<p><img data-src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Signo_de_Roma%C3%B1a_pntd.0008836.g002_Modificado.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" width="400"></p>
+<ul>
+<li><strong>Fase crónica:</strong> Forma indeterminada, cardíaca (arritmias, insuficiencia cardíaca), digestiva (megaesófago, megacolon) o mixta.</li>
+</ul></li>
+</ul>
+</section>
+<section id="transmisión-vectorial-el-papel-de-los-triatominos" class="slide level2 smaller scrollable">
+<h2>Transmisión vectorial: el papel de los triatominos</h2>
+<p>La principal vía de infección humana ocurre en áreas rurales y periurbanas a través de <strong>insectos hematófagos</strong> de la subfamilia <strong>Triatominae</strong> (Hemiptera: Reduviidae):</p>
+<ul>
+<li><strong>Hábitos del vector:</strong> Se ocultan durante el día en grietas y rendijas de paredes y techos de viviendas, y salen de noche para alimentarse de sangre.</li>
+<li><strong>Vectores clave en las Américas:</strong> <em>Triatoma dimidiata</em> (principal vector en Centroamérica y Mesoamérica), <em>Triatoma infestans</em> (Cono Sur), <em>Rhodnius prolixus</em> y <em>Panstrongylus</em> spp.</li>
+</ul>
+<p><a href="https://commons.wikimedia.org/wiki/File:Pared_de_adobe_I.jpg"><img data-src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Pared_de_adobe_I.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" width="400"></a></p>
+<ul>
+<li><strong>Mecanismo de infección (transmisión por heces/orina):</strong>
+<ol type="1">
+<li>Al picar a un mamífero infectado, el insecto ingiere <strong>tripomastigotes sanguícolas</strong>.</li>
+<li>En el intestino del triatomino se multiplican como <strong>epimastigotes</strong> y maduran en la ampolla rectal a <strong>tripomastigotes metacíclicos</strong> (forma infectante).</li>
+<li>Al volver a alimentarse, el insecto <strong>defeca u orina</strong> sobre la piel; el parásito ingresa al hospedador por la herida de la picadura, lesiones cutáneas o mucosas (ojos, boca, fosas nasales).</li>
+<li>En los tejidos del hospedador vertebrado se multiplican como <strong>amastigotes</strong> y regresan al torrente sanguíneo.</li>
+</ol></li>
+</ul>
+</section>
+<section id="otras-vías-de-transmisión-de-trypanosoma-cruzi" class="slide level2 smaller">
+<h2>Otras vías de transmisión de <em>Trypanosoma cruzi</em></h2>
+<p>Además de la vía vectorial clásica, el parásito puede transmitirse por otras rutas de importancia epidemiológica:</p>
+<ul>
+<li><strong>Vía oral (alimentaria):</strong> Ingestión de alimentos o bebidas contaminados con heces/orina de triatominos (p.&nbsp;ej., jugos naturales, frutas, <em>açaí</em>, vinos de palma) o carnes crudas de reservorios. Presenta cuadros agudos más severos y mayor mortalidad (8–35 % frente a &lt;5–10 % en la vía vectorial).</li>
+<li><strong>Transfusiones sanguíneas y trasplantes de órganos:</strong> A partir de donantes infectados.</li>
+<li><strong>Vía congénita (transplacentaria):</strong> Transmisión de madre infectada al feto durante el embarazo.</li>
+<li><strong>Otras vías menos frecuentes:</strong> Lactancia materna, uso compartido de jeringas (drogas endovenosas) y accidentes de laboratorio.</li>
+</ul>
+<p><a href="https://commons.wikimedia.org/wiki/File:Owoce_Acai.jpg"><img data-src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Owoce_Acai.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=index&amp;utm_content=original" width="400"></a></p>
+</section>
+<section id="contexto-del-estudio" class="slide level2 smaller">
+<h2>Contexto del estudio</h2>
+<ul>
+<li><strong>Organismo:</strong> <em>Triatoma dimidiata s.l.</em> (Hemiptera: Reduviidae), principal vector de la enfermedad de Chagas en Centroamérica.</li>
+<li><strong>Área prioritaria de control:</strong> Frontera entre <strong>Guatemala</strong> y <strong>El Salvador</strong>.</li>
+<li><strong>Diseño de muestreo multiescala (2012–2013):</strong>
+<ul>
+<li><strong>50 especímenes</strong> en total (22 en Guatemala y 28 en El Salvador).</li>
+<li><strong>5 departamentos</strong> (Chiquimula y Jutiapa en Guatemala; Ahuachapán, Santa Ana y Sonsonate en El Salvador).</li>
+<li><strong>12 aldeas</strong> y múltiples viviendas por aldea.</li>
+</ul></li>
+</ul>
+</section></section>
+<section>
+<section id="subtema-1-flujo-de-trabajo-molecular-bioinformático-y-principios-genético-poblacionales-1-hora" class="title-slide slide level1 center">
+<h1>Subtema 1: Flujo de trabajo molecular, bioinformático y principios genético-poblacionales (1 hora)</h1>
+
+</section>
+<section id="salto-tecnológico-de-marcadores-previos-a-snp-genómicos" class="slide level2">
+<h2>Salto tecnológico: de marcadores previos a SNP genómicos</h2>
+<ul>
+<li><strong>Limitaciones previas:</strong> Estudios anteriores usaban genes mitocondriales/nucleares o microsatélites con menor resolución para detectar movimientos finos.</li>
+<li><strong>Genotipado por secuenciación (GBS):</strong>
+<ul>
+<li>Extracción de ADN exclusivamente de las <strong>patas</strong> del insecto (reduce contaminación por contenido intestinal).</li>
+<li>Generación de <strong>930 polimorfismos de un solo nucleótido (SNP)</strong> distribuidos en todo el genoma.</li>
+</ul></li>
+</ul>
+</section>
+<section id="pipeline-bioinformático-y-control-de-calidad" class="slide level2 smaller scrollable">
+<h2>Pipeline bioinformático y control de calidad</h2>
+<ol type="1">
+<li><strong>Ensamblaje <em>de novo</em>:</strong> Construcción del catálogo de referencia con <code>STACKS</code> (<code>denovo_map.pl</code>).</li>
+<li><strong>Control de contaminación:</strong> Verificación frente a índices de <code>Bowtie2</code> para otros grupos biológicos.</li>
+<li><strong>Filtrado estricto del archivo VCF:</strong>
+<ul>
+<li>Loci faltantes: <code>&lt; 20 %</code> (<code>MISS = 0.8</code>)</li>
+<li>Frecuencia alélica mínima: <code>MAF = 0.01</code></li>
+<li>Calidad de variante: <code>QUAL = 30</code></li>
+<li>Profundidad de lectura: <code>MIN_DEPTH = 10</code> a <code>MAX_DEPTH = 50</code></li>
+</ul></li>
+</ol>
+</section>
+<section id="análisis-genético-poblacional-en-r" class="slide level2 smaller">
+<h2>Análisis genético-poblacional en R</h2>
+<p>El estudio integra un ecosistema reproducible de paquetes en <strong>R</strong>:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Análisis</th>
+<th style="text-align: left;">Paquete en R</th>
+<th style="text-align: left;">Función principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Importación y conversión</td>
+<td style="text-align: left;"><code>vcfR</code> (1.14.0), <code>adegenet</code> (2.1.10)</td>
+<td style="text-align: left;">Convertir VCF a objetos <code>genind</code> y <code>genpop</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mezcla genética</td>
+<td style="text-align: left;"><code>LEA</code> (3.12.2)</td>
+<td style="text-align: left;">Algoritmo SNMF (<span class="math inline">\(K = 2\text{ a }10\)</span>, 300 repeticiones)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Agrupamiento multivariado</td>
+<td style="text-align: left;"><code>adegenet</code> (2.1.10)</td>
+<td style="text-align: left;">Análisis discriminante de componentes principales (DAPC)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diversidad y diferenciación</td>
+<td style="text-align: left;"><code>hierfstat</code> (0.5-11)</td>
+<td style="text-align: left;">Cálculo de <span class="math inline">\(H_O\)</span>, <span class="math inline">\(H_S\)</span>, <span class="math inline">\(F_{IS}\)</span> y <span class="math inline">\(F_{ST}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parentesco</td>
+<td style="text-align: left;"><code>SNPRelate</code> (1.34.1)</td>
+<td style="text-align: left;">Identidad por estado (<em>Identity by State</em>, formato GDS)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="principios-de-genética-de-poblaciones-el-modelo-de-hardyweinberg" class="slide level2 smaller">
+<h2>Principios de genética de poblaciones: el modelo de Hardy–Weinberg</h2>
+<p>Para interpretar las estadísticas <span class="math inline">\(F\)</span>, primero necesitamos un <strong>modelo nulo de referencia</strong>:</p>
+<ul>
+<li><strong>Equilibrio de Hardy–Weinberg (HWE):</strong> Describe una población ideal con apareamiento aleatorio (<em>panmixia</em>), sin migración, mutación, selección ni deriva génica.</li>
+<li><strong>Heterocigosidad observada (</strong><span class="math inline">\(H_O\)</span>): Proporción real de individuos heterocigotos medida directamente en los SNP de la muestra.</li>
+<li><strong>Heterocigosidad esperada (</strong><span class="math inline">\(H_S\)</span>): Proporción de heterocigotos que <em>debería</em> observarse dentro de una subpoblación si estuviera en equilibrio de Hardy–Weinberg.</li>
+<li><strong>¿Qué indica la desviación?</strong> Cuando <span class="math inline">\(H_O &lt; H_S\)</span>, existe un <strong>déficit de heterocigotos</strong>, señal clásica de apareamiento no aleatorio o estructura poblacional.</li>
+</ul>
+</section>
+<section id="qué-miden-las-estadísticas-f-niveles-jerárquicos" class="slide level2 smaller">
+<h2>¿Qué miden las estadísticas <span class="math inline">\(F\)</span>? (Niveles jerárquicos)</h2>
+<p>Las estadísticas <span class="math inline">\(F\)</span> (índices de fijación) cuantifican la reducción de heterocigosidad debida a la <strong>endogamia</strong> y a la <strong>subdivisión poblacional</strong> a distintas escalas:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estadístico</th>
+<th style="text-align: left;">Escala que evalúa</th>
+<th style="text-align: left;">Interpretación biológica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F_{IS}\)</span></td>
+<td style="text-align: left;"><strong>I</strong>ndividuo dentro de <strong>S</strong>ubpoblación</td>
+<td style="text-align: left;">Mide el exceso o déficit de heterocigotos dentro de una población local (apareamiento no aleatorio / endogamia).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F_{ST}\)</span></td>
+<td style="text-align: left;"><strong>S</strong>ubpoblación respecto al <strong>T</strong>otal</td>
+<td style="text-align: left;">Mide la diferenciación genética entre subpoblaciones debida a deriva y flujo génico restringido.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F_{CT}\)</span>, <span class="math inline">\(F_{SC}\)</span></td>
+<td style="text-align: left;">Jerarquía en <strong>AMOVA</strong></td>
+<td style="text-align: left;">Particionan la varianza molecular entre grupos regionales (<span class="math inline">\(F_{CT}\)</span>) y entre poblaciones dentro de grupos (<span class="math inline">\(F_{SC}\)</span>).</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>En Bargues et al.&nbsp;(2008) sobre <em>T. dimidiata</em>, se ejemplifica el uso jerárquico de <span class="math inline">\(F_{CT}\)</span>, <span class="math inline">\(F_{SC}\)</span> y <span class="math inline">\(F_{ST}\)</span> en AMOVA.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="f_is-endogamia-y-déficit-de-heterocigotos" class="slide level2 smaller">
+<h2><span class="math inline">\(F_{IS}\)</span>: Endogamia y déficit de heterocigotos</h2>
+<ul>
+<li><strong>Definición conceptual:</strong> Compara <span class="math inline">\(H_O\)</span> con <span class="math inline">\(H_S\)</span> dentro de cada subpoblación (departamento o aldea): <span class="math display">\[F_{IS} = 1 - \frac{H_O}{H_S}\]</span></li>
+<li><strong>Cómo leer sus valores:</strong>
+<ul>
+<li><span class="math inline">\(F_{IS} \approx 0\)</span>: Apareamiento aleatorio dentro de la población (<span class="math inline">\(H_O \approx H_S\)</span>).</li>
+<li><span class="math inline">\(F_{IS} &gt; 0\)</span>: Déficit de heterocigotos (<span class="math inline">\(H_O &lt; H_S\)</span>), indicador de <strong>endogamia</strong> (cruce entre individuos emparentados).</li>
+<li><span class="math inline">\(F_{IS} &lt; 0\)</span>: Exceso de heterocigotos (<span class="math inline">\(H_O &gt; H_S\)</span>), posible mezcla reciente o evitación de endogamia.</li>
+</ul></li>
+<li><strong>En <em>T. dimidiata s.l.</em>:</strong> En los 4 grupos departamentales analizados, más de 600 de los 930 SNP presentaron <span class="math inline">\(H_O\)</span> entre 0 y 0.1 (siempre menor que <span class="math inline">\(H_S\)</span>), generando valores significativos de <span class="math inline">\(F_{IS}\)</span> entre <strong>0.2438 y 0.3277</strong> (<span class="math inline">\(p &lt; 10^{-14}\)</span>).</li>
+</ul>
+</section>
+<section id="f_st-diferenciación-genética-y-flujo-génico" class="slide level2 smaller">
+<h2><span class="math inline">\(F_{ST}\)</span>: Diferenciación genética y flujo génico</h2>
+<ul>
+<li><strong>Definición conceptual:</strong> Mide qué proporción de la variación genética total se debe a diferencias en frecuencias alélicas <strong>entre</strong> subpoblaciones:
+<ul>
+<li>Va de <strong>0</strong> (poblaciones genéticamente idénticas, alto flujo génico / panmixia) a <strong>1</strong> (aislamiento completo, alelos distintos fijados).</li>
+</ul></li>
+<li><strong>Criterios de interpretación de Wright (1978) usados en el artículo:</strong>
+<ul>
+<li><span class="math inline">\(F_{ST} &lt; 0.05\)</span>: Diferenciación genética <strong>baja</strong> → conectividad activa / migración frecuente.</li>
+<li><span class="math inline">\(0.05 &lt; F_{ST} &lt; 0.10\)</span>: Diferenciación genética <strong>moderada</strong> → flujo génico restringido.</li>
+<li><span class="math inline">\(F_{ST} &gt; 0.10\)</span>: Diferenciación genética más marcada → mayor aislamiento histórico o geográfico.</li>
+</ul></li>
+</ul>
+</section>
+<section id="lectura-biológica-del-f_st-en-el-estudio-de-t.-dimidiata-s.l." class="slide level2 smaller">
+<h2>Lectura biológica del <span class="math inline">\(F_{ST}\)</span> en el estudio de <em>T. dimidiata s.l.</em></h2>
+<p>Los valores pareados de <span class="math inline">\(F_{ST}\)</span> entre departamentos (calculados con <code>hierfstat</code>) traducen directamente la dispersión del vector en el territorio:</p>
+<ul>
+<li><strong>Menor diferenciación (</strong><span class="math inline">\(F_{ST} = 0.0177\)</span>): Entre <strong>Santa Ana</strong> y <strong>Sonsonate–Ahuachapán</strong> (El Salvador) → diferenciación baja (<span class="math inline">\(&lt; 0.05\)</span>), consistente con alto movimiento e intercambio génico entre departamentos salvadoreños.</li>
+<li><strong>Mayor diferenciación (</strong><span class="math inline">\(F_{ST} = 0.1124\)</span>): Entre <strong>Chiquimula</strong> (Guatemala) y <strong>Sonsonate–Ahuachapán</strong> (El Salvador) → mayor aislamiento relativo entre ambos extremos del área de estudio.</li>
+<li><strong>Conclusión metodológica:</strong> El <span class="math inline">\(F_{ST}\)</span> es inversamente proporcional al flujo génico; valores bajos sugieren poblaciones conectadas que deben controlarse de forma coordinada.</li>
+</ul>
+</section>
+<section id="semejanza-entre-parientes-qué-es-y-por-qué-importa-en-vectores" class="slide level2 smaller">
+<h2>Semejanza entre parientes: ¿qué es y por qué importa en vectores?</h2>
+<p>Mientras <span class="math inline">\(F_{ST}\)</span> compara <strong>poblaciones</strong>, el análisis de parentesco (<em>relatedness</em> / <em>kinship</em>) evalúa la <strong>similitud genética entre pares de individuos</strong>:</p>
+<ul>
+<li><strong>Fundamento biológico:</strong> Los individuos emparentados (hermanos, progenitores y crías o miembros de una colonia doméstica) comparten una mayor proporción de alelos que dos individuos tomados al azar.</li>
+<li><strong>Preguntas clave en epidemiología de Chagas:</strong>
+<ul>
+<li>¿Los triatominos capturados dentro de una misma vivienda pertenecen a una misma familia o son inmigrantes independientes?</li>
+<li>Tras el rociado con insecticidas, ¿la reinfestación proviene de <strong>sobrevivientes locales</strong> emparentados con la población previa o de <strong>inmigrantes</strong> no emparentados de casas vecinas?</li>
+</ul></li>
+</ul>
+</section>
+<section id="índices-que-reflejan-la-semejanza-entre-parientes" class="slide level2 smaller">
+<h2>Índices que reflejan la semejanza entre parientes</h2>
+<p>Los estudios genómicos de triatominos emplean métricas complementarias para cuantificar el parentesco:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Índice / Enfoque</th>
+<th style="text-align: left;">Qué mide</th>
+<th style="text-align: left;">Aplicación en los estudios del curso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Identidad por Estado (IBS)</strong></td>
+<td style="text-align: left;">Proporción de alelos compartidos idénticos entre pares de individuos en los SNP analizados.</td>
+<td style="text-align: left;">En <strong>Melgar et al.&nbsp;(2024)</strong> (<code>SNPRelate</code>), se usó IBS sobre los 930 SNP (archivo VCF → formato GDS) para construir dendrogramas de parentesco por pares.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Parentesco (<em>Kinship</em>) y autocorrelación espacial</strong></td>
+<td style="text-align: left;">Grado de parentesco genético entre pares de individuos en función del espacio o el tiempo (pre/post-rociado).</td>
+<td style="text-align: left;">En <strong>Cahan et al.&nbsp;(2019)</strong> (2,000–3,000 SNP en Jutiapa), permitió distinguir entre cría intradomiciliaria de sobrevivientes e inmigración desde casas vecinas.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Puente con</strong> <span class="math inline">\(F_{IS}\)</span> y <span class="math inline">\(H_O\)</span></td>
+<td style="text-align: left;">Consecuencia poblacional del cruce entre parientes cercanos.</td>
+<td style="text-align: left;">El apareamiento intradomiciliario entre parientes produce déficit de heterocigotos (<span class="math inline">\(H_O &lt; H_S\)</span>) y <span class="math inline">\(F_{IS} &gt; 0\)</span>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cómo-interpretar-un-dendrograma-de-parentesco-relatedness-dendrogram" class="slide level2 smaller">
+<h2>Cómo interpretar un dendrograma de parentesco (<em>Relatedness dendrogram</em>)</h2>
+<p>A partir de las distancias genéticas calculadas por IBS (<code>SNPRelate</code>), los dendrogramas visualizan la cercanía genética entre especímenes:</p>
+<ul>
+<li><strong>Parientes más cercanos:</strong> Comparten la <strong>misma rama ancestral</strong> y están separados por <strong>ramas derivadas cortas</strong>.</li>
+<li><strong>Menor grado de parentesco:</strong> Individuos ubicados en <strong>ramas relativamente largas</strong> o dispersos en clados distintos (por ejemplo, especímenes de El Chaperno intercalados con muestras de El Salvador).</li>
+<li><strong>Lectura multiescala en Melgar et al.&nbsp;(2024):</strong>
+<ul>
+<li><strong>País y departamento (Fig. 6):</strong> Agrupamiento general por país, pero con flujo génico visible entre El Chaperno (Guatemala) y El Salvador, y mayor mezcla entre departamentos salvadoreños.</li>
+<li><strong>Aldea y vivienda (Fig. 7):</strong> Permite contrastar aldeas cerradas (El Carrizal) frente a aldeas conectadas (El Chaperno) y evaluar el parentesco dentro de una misma casa.</li>
+</ul></li>
+</ul>
+</section>
+<section id="evidencia-de-parentesco-intradomiciliario-y-reinfestación" class="slide level2 smaller">
+<h2>Evidencia de parentesco intradomiciliario y reinfestación</h2>
+<ul>
+<li><strong>Escala de vivienda (Melgar et al., 2024):</strong>
+<ul>
+<li>En las <strong>3 viviendas de Guatemala</strong> con más de un espécimen recolectado (2 en El Carrizal y 1 en El Chaperno), los insectos de la <strong>misma casa</strong> mostraron el <strong>mayor grado de parentesco</strong> entre sí.</li>
+<li>No se observaron especímenes genéticamente disímiles conviviendo dentro de la misma vivienda.</li>
+</ul></li>
+<li><strong>Dinámica tras insecticida (Cahan et al., 2019):</strong>
+<ul>
+<li>En viviendas tratadas con piretroides y reinfestadas antes de 2 años (35.5 %), los insectos recolectados post-rociado estaban más estrechamente emparentados con los capturados <strong>pre-rociado en la misma casa</strong> (supervivencia residual).</li>
+<li>La inmigración de insectos <strong>no emparentados</strong> ocurrió principalmente a escala local desde viviendas vecinas con alta infestación.</li>
+</ul></li>
+</ul>
+</section>
+<section id="ejemplo-de-flujo-en-r-estructura-conceptual" class="slide level2 smaller">
+<h2>Ejemplo de flujo en R (estructura conceptual)</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="fu">library</span>(vcfR)</span>
+<span id="cb1-2"><a href=""></a><span class="fu">library</span>(adegenet)</span>
+<span id="cb1-3"><a href=""></a><span class="fu">library</span>(LEA)</span>
+<span id="cb1-4"><a href=""></a><span class="fu">library</span>(hierfstat)</span>
+<span id="cb1-5"><a href=""></a><span class="fu">library</span>(SNPRelate)</span>
+<span id="cb1-6"><a href=""></a></span>
+<span id="cb1-7"><a href=""></a><span class="co"># 1. Leer archivo VCF filtrado (930 SNPs, 50 especímenes)</span></span>
+<span id="cb1-8"><a href=""></a>vcf <span class="ot">&lt;-</span> <span class="fu">read.vcfR</span>(<span class="st">"batch_1NombreCorto_(1)_filteredMAF0.01.vcf"</span>)</span>
+<span id="cb1-9"><a href=""></a>genind_obj <span class="ot">&lt;-</span> <span class="fu">vcfR2genind</span>(vcf)</span>
+<span id="cb1-10"><a href=""></a></span>
+<span id="cb1-11"><a href=""></a><span class="co"># 2. Mezcla genética con SNMF (K = 2..10, 300 repeticiones; óptimo K = 3)</span></span>
+<span id="cb1-12"><a href=""></a><span class="co"># obj_snmf &lt;- snmf("datos.geno", K = 2:10, repetitions = 300, entropy = TRUE)</span></span>
+<span id="cb1-13"><a href=""></a></span>
+<span id="cb1-14"><a href=""></a><span class="co"># 3. Estadísticas F y diversidad genética entre departamentos</span></span>
+<span id="cb1-15"><a href=""></a><span class="co"># basic.stats(genind_obj)    # Ho, Hs, Fis</span></span>
+<span id="cb1-16"><a href=""></a><span class="co"># pairwise.WCfst(genind_obj) # Fst por pares</span></span>
+<span id="cb1-17"><a href=""></a></span>
+<span id="cb1-18"><a href=""></a><span class="co"># 4. Semejanza entre parientes por Identidad por Estado (IBS) en SNPRelate</span></span>
+<span id="cb1-19"><a href=""></a><span class="co"># Conversión de VCF a formato GDS y cálculo de matriz de distancias IBS por pares</span></span>
+<span id="cb1-20"><a href=""></a><span class="co"># para construir dendrogramas de parentesco por país, aldea y vivienda</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="resultados-clave-del-subtema-1-agrupamiento-k-3" class="slide level2">
+<h2>Resultados clave del Subtema 1: Agrupamiento (<span class="math inline">\(K = 3\)</span>)</h2>
+<ul>
+<li><strong>Entropía mínima en SNMF:</strong> El número óptimo de grupos genéticos ancestrales fue <span class="math inline">\(K = 3\)</span>.</li>
+<li><strong>Separación por país (</strong><span class="math inline">\(K = 2\)</span>): Clara diferenciación entre Guatemala y El Salvador, aunque con señales puntuales de mezcla.</li>
+<li><strong>DAPC (</strong><span class="math inline">\(K = 3\)</span>):
+<ul>
+<li><strong>Grupo A:</strong> Mezcla entre Jutiapa (Guatemala) y El Salvador (Santa Ana, Sonsonate, Ahuachapán).</li>
+<li><strong>Grupo B:</strong> Exclusivo de El Salvador.</li>
+<li><strong>Grupo C:</strong> Exclusivo de Guatemala (Jutiapa y Chiquimula).</li>
+</ul></li>
+</ul>
+</section></section>
+<section>
+<section id="subtema-2-interpretación-multiescala-ambiente-y-control-vectorial-1-hora" class="title-slide slide level1 center">
+<h1>Subtema 2: Interpretación multiescala, ambiente y control vectorial (1 hora)</h1>
+
+</section>
+<section id="estructura-genética-a-escala-regional-y-departamental" class="slide level2 smaller">
+<h2>Estructura genética a escala regional y departamental</h2>
+<ul>
+<li><strong>Entre países:</strong> Flujo génico restringido en general, pero con conectividad documentada entre la aldea <strong>El Chaperno (Jutiapa, Guatemala)</strong> y <strong>El Salvador</strong>.</li>
+<li><strong>Dentro de El Salvador:</strong> Mayor flujo génico e intercambio entre departamentos (Santa Ana, Sonsonate y Ahuachapán muestran menor diferenciación <span class="math inline">\(F_{ST}\)</span> entre sí).</li>
+<li><strong>Dentro de Guatemala:</strong> Mayor diferenciación; <strong>Chiquimula</strong> aparece como el departamento más aislado genéticamente en el dendrograma de <span class="math inline">\(F_{ST}\)</span>.</li>
+</ul>
+<p><a href="https://academic.oup.com/jme/article/61/6/1309/7708333"><img data-src="https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig2.jpeg?Expires=1800570083&amp;Signature=VU~rbqhd9a4JPp3-TlAenuLXTgDA-d0~b8jiGU0S~QXCl82wkS51yzTcDiidmMai9Ot6vs2i7Juj2FoK4tB9DlRFlXjLg5-L7az-wReK-YwZq5Om1-DIitrm3Pqi9iYG2-MqOZqGSpXzoQfki3rBHxxzujbttWe0iWmxN6ai1OVVKJ9ez87hvH~i-48Z4~GWgGaK1NJikV2pk2V2LzOIyCghxlako2t5eEs2ZX94psFhAChb2E0987ac6wIswOTLY2CUa0THheKQFeUc4ibMaLraAqcuqHIOC5Pm92rF-hFmXXrR1cN~apjz4E7LOPmAA94gGLQddx-topym32Y5rg__&amp;Key-Pair-Id=APKAIE5G5CRDK6RD3PGA"></a></p>
+</section>
+<section id="análisis-discriminante-de-componentes-principales" class="slide level2 scrollable">
+<h2>Análisis Discriminante de Componentes Principales</h2>
+<p>El DAPC combina dos técnicas estadísticas en dos pasos clave:</p>
+<ol type="1">
+<li><p><strong>Reducción de dimensiones (PCA):</strong> Primero transforma los datos genéticos mediante un Análisis de Componentes Principales. Esto elimina la correlación entre marcadores genéticos.</p></li>
+<li><p><strong>Discriminación de grupos (DA):</strong> Luego aplica un Análisis Discriminante sobre los componentes principales retenidos. Este paso busca diferenciar a las poblaciones entre sí.</p></li>
+</ol>
+<p><a href="https://academic.oup.com/jme/article/61/6/1309/7708333"><img data-src="https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig5.jpeg?Expires=1800570083&amp;Signature=2d8qiOSWdaXuYxXx23kSh6eiEdv0Bhm~D4RZSkBhStQxZA6Na3GNUHHWAZnQoHoVBdxvVeacemsvr9fw6AHtuw1tgz-QaX5y7EMEtx-pVL8zivjDW2IK2wFhnL7ro8qDFB9ju7-T~sZfot1zZPgHH~pK15nuGJ94kurbNDiGY2MVqpgi~nnQxrunxBayE61vT8AHpsBcF~kbPDxseDyA4wiYoQwlQJ966VS3dgXa2msJyMxyJZhe1G9DvZMYDpo5-ZcXCAcZp2~7iGadnU5wFQzEO2McAlVoMPxD7fkUzOkU1rj1QhaVHzj8USvro5-NnhH7XJqhmgRr4T7limDSFQ__&amp;Key-Pair-Id=APKAIE5G5CRDK6RD3PGA"></a></p>
+</section>
+<section id="estructura-genética-a-escala-de-aldea-y-vivienda" class="slide level2 smaller">
+<h2>Estructura genética a escala de aldea y vivienda</h2>
+<ul>
+<li><strong>Contraste entre aldeas vecinas en Jutiapa:</strong>
+<ul>
+<li><strong>El Chaperno:</strong> Mayor diversidad genética y conexión con El Salvador; sus especímenes se dispersan en el dendrograma de parentesco.</li>
+<li><strong>El Carrizal:</strong> Grupo genético aislado y la menor diversidad genética; sus especímenes se agrupan estrechamente entre sí.</li>
+</ul></li>
+<li><strong>Nivel intradomiciliario (Guatemala):</strong> En las viviendas con más de un espécimen recolectado, los individuos de la <strong>misma casa</strong> son los más estrechamente emparentados entre sí.</li>
+</ul>
+</section>
+<section id="diversidad-genética-y-endogamia-por-departamento" class="slide level2 smaller">
+<h2>Diversidad genética y endogamia por departamento</h2>
+<p>En todos los departamentos, más de 600 de los 930 SNP mostraron baja heterocigosidad observada (<span class="math inline">\(H_O &lt; H_S\)</span>), evidenciando <strong>endogamia significativa (</strong><span class="math inline">\(F_{IS} &gt; 0\)</span>):</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Departamento</th>
+<th style="text-align: center;"><span class="math inline">\(H_O\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(H_S\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(F_{IS}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Chiquimula, Guatemala</td>
+<td style="text-align: center;">0.0740</td>
+<td style="text-align: center;">0.1259</td>
+<td style="text-align: center;">0.2438</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jutiapa, Guatemala</td>
+<td style="text-align: center;">0.0800</td>
+<td style="text-align: center;">0.1367</td>
+<td style="text-align: center;">0.2832</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Santa Ana, El Salvador</td>
+<td style="text-align: center;">0.0948</td>
+<td style="text-align: center;">0.1421</td>
+<td style="text-align: center;">0.3100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sonsonate–Ahuachapán, El Salvador</td>
+<td style="text-align: center;">0.0761</td>
+<td style="text-align: center;">0.1348</td>
+<td style="text-align: center;">0.3277</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="factores-ambientales-y-sociales-asociados" class="slide level2 smaller">
+<h2>Factores ambientales y sociales asociados</h2>
+<ul>
+<li><strong>Correlación significativa con la distancia genética:</strong>
+<ul>
+<li><strong>Distancia geográfica:</strong> Mayor correlación (aislamiento por distancia debido a la limitada capacidad de vuelo de <em>T. dimidiata s.l.</em>).</li>
+<li><strong>Elevación:</strong> Sin solapamiento entre países (El Salvador: 963–2,316 m; Guatemala: 3,048–5,053 m). El Carrizal está a mayor elevación y separado de El Chaperno por una cadena montañosa.</li>
+<li><strong>Precipitación:</strong> Correlación significativa (Guatemala es en promedio más seca y fría que El Salvador).</li>
+<li><strong>Temperatura:</strong> No significativa.</li>
+</ul></li>
+<li><strong>Factores sociales:</strong> Transporte pasivo en bienes (madera o ropa) entre El Chaperno y El Salvador; mayor densidad de habitantes por vivienda en El Salvador (4.1–4.5 vs.&nbsp;3.5–3.8 en Guatemala); posible aislamiento cultural en Chiquimula (población Chortí).</li>
+</ul>
+</section>
+<section id="implicaciones-para-el-control-vectorial" class="slide level2 smaller scrollable">
+<h2>Implicaciones para el control vectorial</h2>
+<ol type="1">
+<li><strong>Escala binacional:</strong> El control puede gestionarse de manera <strong>independiente</strong> en Guatemala y El Salvador, vigilando el corredor de flujo génico <strong>El Chaperno–El Salvador</strong>.</li>
+<li><strong>Escala departamental y de aldea:</strong>
+<ul>
+<li>Zonas aisladas (<strong>Chiquimula</strong>, <strong>El Carrizal</strong>) pueden tratarse de forma focalizada e individual.</li>
+<li>En <strong>El Salvador</strong>, las condiciones homogéneas y el alto flujo génico favorecen campañas coordinadas a <strong>escala nacional</strong>.</li>
+</ul></li>
+<li><strong>Escala local y estructural:</strong> Dado que la reinfestación surge de sobrevivientes intradomiciliarios emparentados y dispersión desde casas cercanas, se requieren intervenciones <strong>al menos a escala de aldea</strong> junto con <strong>mejoras estructurales en las viviendas</strong> (enfoque Ecohealth).</li>
+</ol>
+</section>
+<section id="preguntas-de-discusión-para-el-cierre" class="slide level2 smaller">
+<h2>Preguntas de discusión para el cierre</h2>
+<ul>
+<li>¿Por qué el ADN extraído únicamente de las patas mejora la calidad de los datos en estudios GBS de triatominos?</li>
+<li>¿Qué diferencia hay entre lo que mide <span class="math inline">\(F_{ST}\)</span> y lo que refleja un dendrograma de parentesco por Identidad por Estado (IBS)?</li>
+<li>¿Cómo ayuda el análisis de parentesco a distinguir entre falla del insecticida (supervivencia residual) y recolonización desde viviendas vecinas?</li>
+</ul>
+</section>
+<section id="referencias-principales" class="slide level2">
+<h2>Referencias principales</h2>
+<ul>
+<li>Melgar, S., Castellanos, S., Stevens, L., Monroy, M. C., &amp; Dorn, P. L. (2024). Genetic diversity of the Chagas vector <em>Triatoma dimidiata s.l.</em> (Hemiptera: Reduviidae) across geographic scales in a top-priority area for control. <em>Journal of Medical Entomology</em>, 61(6), 1309–1321. https://doi.org/10.1093/jme/tjae066</li>
+<li>Cahan, S. H., Orantes, L. C., Wallin, K. F., Hanley, J. P., Rizzo, D. M., Stevens, L., Dorn, P. L., Rodas, A., &amp; Monroy, C. (2019). Residual survival and local dispersal drive reinfestation by <em>Triatoma dimidiata</em> following insecticide application in Guatemala. <em>Infection, Genetics and Evolution</em>, 74, 104000. https://doi.org/10.1016/j.meegid.2019.104000</li>
+<li>Bargues, M. D., et al.&nbsp;(2008). Phylogeography and genetic variation of <em>Triatoma dimidiata</em>, the main Chagas disease vector in Central America, and its position within the genus <em>Triatoma</em>. <em>PLoS Neglected Tropical Diseases</em>, 2(5), e233.</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="clase_genomica_vectores_chagas-v3_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
