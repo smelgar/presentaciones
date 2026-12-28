@@ -184,6 +184,17 @@ Los valores pareados de $F_{ST}$ entre departamentos (calculados con `hierfstat`
 -   **Mayor diferenciación (**$F_{ST} = 0.1124$): Entre **Chiquimula** (Guatemala) y **Sonsonate–Ahuachapán** (El Salvador) → mayor aislamiento relativo entre ambos extremos del área de estudio.
 -   **Conclusión metodológica:** El $F_{ST}$ es inversamente proporcional al flujo génico; valores bajos sugieren poblaciones conectadas que deben controlarse de forma coordinada.
 
+|   | Chiquimula, Guatemala | Jutiapa, Guatemala | Santa Ana, El Salvador | Sonsonate-Ahuachapán, El Salvador |
+|:--------------|:--------------|:--------------|:--------------|:--------------|
+| **Chiquimula, Guatemala** | 0 | 0.0539–0.1135 | 0.0487–0.1121 | 0.0698–0.1440 |
+| **Jutiapa, Guatemala** | 0.0879 | 0 | 0.0314–0.04965 | 0.04938–0.0741 |
+| **Santa Ana, El Salvador** | 0.0870 | 0.0410 | 0 | 0.0083–0.0297 |
+| **Sonsonate-Ahuachapán, El Salvador** | 0.1124 | 0.0582 | 0.0177 | 0 |
+
+: Comparación de valores entre ubicaciones de Guatemala y El Salvador {#tbl-ubicaciones}
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig3.jpeg?Expires=1800570083&Signature=O2kyccICFmdJgxXW-JEaIu9fjltFAwaOClUfUIxN4yjXLTRCizikZjMH1enLnpyoVc8cl2qqGEXQkQc3ZmXsPmp6pTVc2HkCR2bDueAgIhBrXU9qMZZa-D8BgROB3py9-J9QoZ0NO48ADkyih53WOC4xqAGYRNmRKB9MTwTR6afpxFZxgLNHx3kqYD5D5I1sq7XPubXiuhoUEcUvK9OzYtie4p7h5IdGN~5df6set3Iw9EsAKMRRXEcCcyS-qbxvCuSNci-LU8RQnxKGiUTYG0UG8siIgLqEuFvRPZFQbY7rMU7vMY~w1wcueJWq1IfZJtJSheDKk4OzRvgPmflrnQ__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
 ## Semejanza entre parientes: ¿qué es y por qué importa en vectores? {.smaller}
 
 Mientras $F_{ST}$ compara **poblaciones**, el análisis de parentesco (*relatedness* / *kinship*) evalúa la **similitud genética entre pares de individuos**:
@@ -211,16 +222,25 @@ A partir de las distancias genéticas calculadas por IBS (`SNPRelate`), los dend
 -   **Menor grado de parentesco:** Individuos ubicados en **ramas relativamente largas** o dispersos en clados distintos (por ejemplo, especímenes de El Chaperno intercalados con muestras de El Salvador).
 -   **Lectura multiescala en Melgar et al. (2024):**
     -   **País y departamento (Fig. 6):** Agrupamiento general por país, pero con flujo génico visible entre El Chaperno (Guatemala) y El Salvador, y mayor mezcla entre departamentos salvadoreños.
-    -   **Aldea y vivienda (Fig. 7):** Permite contrastar aldeas cerradas (El Carrizal) frente a aldeas conectadas (El Chaperno) y evaluar el parentesco dentro de una misma casa.
+    -   
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig6.jpeg?Expires=1800570083&Signature=tCbx3Jn769bzMTqBWM9BgD2OHrNc6gpPiK25brHcJX-X0rB9HSuT~~U~lmvHKqnOMhX7mjhUDlXI6W5g4598-s9mBs00Y1VMVUgLwYmHEWxjI1VHRsYRlMMfz63igJQX2ReQkMGx0yqkSFTKLB~b8ZMLL61wdh7lV0ErAkttQhhW9GJfQpagDVbsCtdCFI3gCyLjoF~AVDnf4MGgR93Yg1j8qcoYYq0iEHtyh5TkdqNYpjaSoWv1Z3KfU4c-AQAn5v8M7aNyRncXpvSZJKqhPK-yoCIY9ERkQYKq14r--UaW1Oh0sBT~8glJ61Aw8sg7lpEEpYzSY5kolVm8qk160A__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
 
 ## Evidencia de parentesco intradomiciliario y reinfestación {.smaller}
 
--   **Escala de vivienda (Melgar et al., 2024):**
+-   **Aldea y vivienda (Fig. 7):** Permite contrastar aldeas cerradas (El Carrizal) frente a aldeas conectadas (El Chaperno) y evaluar el parentesco dentro de una misma casa.
+
+<!-- -->
+
+-   **Escala de vivienda:**
     -   En las **3 viviendas de Guatemala** con más de un espécimen recolectado (2 en El Carrizal y 1 en El Chaperno), los insectos de la **misma casa** mostraron el **mayor grado de parentesco** entre sí.
     -   No se observaron especímenes genéticamente disímiles conviviendo dentro de la misma vivienda.
--   **Dinámica tras insecticida (Cahan et al., 2019):**
-    -   En viviendas tratadas con piretroides y reinfestadas antes de 2 años (35.5 %), los insectos recolectados post-rociado estaban más estrechamente emparentados con los capturados **pre-rociado en la misma casa** (supervivencia residual).
-    -   La inmigración de insectos **no emparentados** ocurrió principalmente a escala local desde viviendas vecinas con alta infestación.
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig7.jpeg?Expires=1800570083&Signature=ClOo6Xo3fXjwYqns5SM-uW5zDDZNjs9Psuk--lEIuvFG3fWe~AW~R~mNy0TGHcSH8ASRv3TPs2a9f8Q6SHuA-AAM3pSPVkdev-QUACG2aReHLnHrtjOFXi4vDr3VP9KHhkcmmijW~JkM3xAt81d6vtgN9NyvG0DHJze0oBNP4h0lOpvt0dTPqKl5zWKgnPVfkN-7TkNn5Od8OSjv~Qr5W7sRq1YBE95lUXVCB6c7UEt0us4SzJ-eOIdsy5TVLkiNDpPIsJ3Zn4bEKBjWbh-wTcL4Q56Pjl-mUDZXFwueWgStHGtCEixLiO75OlJlDrr~bYdaX8KyZfOl3qSfC~kiZg__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
+**▵: individuos de la misma aldea**
+
+**⨻: individuos de la misma casa**
 
 ## Ejemplo de flujo en R (estructura conceptual) {.smaller}
 
@@ -254,12 +274,17 @@ genind_obj <- vcfR2genind(vcf)
 
 -   **Entropía mínima en SNMF:** El número óptimo de grupos genéticos ancestrales fue $K = 3$.
 -   **Separación por país (**$K = 2$): Clara diferenciación entre Guatemala y El Salvador, aunque con señales puntuales de mezcla.
+
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig2.jpeg?Expires=1800570083&Signature=VU~rbqhd9a4JPp3-TlAenuLXTgDA-d0~b8jiGU0S~QXCl82wkS51yzTcDiidmMai9Ot6vs2i7Juj2FoK4tB9DlRFlXjLg5-L7az-wReK-YwZq5Om1-DIitrm3Pqi9iYG2-MqOZqGSpXzoQfki3rBHxxzujbttWe0iWmxN6ai1OVVKJ9ez87hvH~i-48Z4~GWgGaK1NJikV2pk2V2LzOIyCghxlako2t5eEs2ZX94psFhAChb2E0987ac6wIswOTLY2CUa0THheKQFeUc4ibMaLraAqcuqHIOC5Pm92rF-hFmXXrR1cN~apjz4E7LOPmAA94gGLQddx-topym32Y5rg__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
 -   **DAPC (**$K = 3$):
     -   **Grupo A:** Mezcla entre Jutiapa (Guatemala) y El Salvador (Santa Ana, Sonsonate, Ahuachapán).
     -   **Grupo B:** Exclusivo de El Salvador.
     -   **Grupo C:** Exclusivo de Guatemala (Jutiapa y Chiquimula).
 
-# Subtema 2: Interpretación multiescala, ambiente y control vectorial (1 hora)
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig5.jpeg?Expires=1800570083&Signature=2d8qiOSWdaXuYxXx23kSh6eiEdv0Bhm~D4RZSkBhStQxZA6Na3GNUHHWAZnQoHoVBdxvVeacemsvr9fw6AHtuw1tgz-QaX5y7EMEtx-pVL8zivjDW2IK2wFhnL7ro8qDFB9ju7-T~sZfot1zZPgHH~pK15nuGJ94kurbNDiGY2MVqpgi~nnQxrunxBayE61vT8AHpsBcF~kbPDxseDyA4wiYoQwlQJ966VS3dgXa2msJyMxyJZhe1G9DvZMYDpo5-ZcXCAcZp2~7iGadnU5wFQzEO2McAlVoMPxD7fkUzOkU1rj1QhaVHzj8USvro5-NnhH7XJqhmgRr4T7limDSFQ__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
+# Subtema 2: Interpretación multiescala, ambiente y control vectorial
 
 ## Estructura genética a escala regional y departamental {.smaller}
 
@@ -286,6 +311,8 @@ El DAPC combina dos técnicas estadísticas en dos pasos clave:
     -   **El Carrizal:** Grupo genético aislado y la menor diversidad genética; sus especímenes se agrupan estrechamente entre sí.
 -   **Nivel intradomiciliario (Guatemala):** En las viviendas con más de un espécimen recolectado, los individuos de la **misma casa** son los más estrechamente emparentados entre sí.
 
+![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_fig7.jpeg?Expires=1800570083&Signature=ClOo6Xo3fXjwYqns5SM-uW5zDDZNjs9Psuk--lEIuvFG3fWe~AW~R~mNy0TGHcSH8ASRv3TPs2a9f8Q6SHuA-AAM3pSPVkdev-QUACG2aReHLnHrtjOFXi4vDr3VP9KHhkcmmijW~JkM3xAt81d6vtgN9NyvG0DHJze0oBNP4h0lOpvt0dTPqKl5zWKgnPVfkN-7TkNn5Od8OSjv~Qr5W7sRq1YBE95lUXVCB6c7UEt0us4SzJ-eOIdsy5TVLkiNDpPIsJ3Zn4bEKBjWbh-wTcL4Q56Pjl-mUDZXFwueWgStHGtCEixLiO75OlJlDrr~bYdaX8KyZfOl3qSfC~kiZg__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)
+
 ## Diversidad genética y endogamia por departamento {.smaller}
 
 En todos los departamentos, más de 600 de los 930 SNP mostraron baja heterocigosidad observada ($H_O < H_S$), evidenciando **endogamia significativa (**$F_{IS} > 0$):
@@ -306,6 +333,8 @@ En todos los departamentos, más de 600 de los 930 SNP mostraron baja heterocigo
     -   **Temperatura:** No significativa.
 -   **Factores sociales:** Transporte pasivo en bienes (madera o ropa) entre El Chaperno y El Salvador; mayor densidad de habitantes por vivienda en El Salvador (4.1–4.5 vs. 3.5–3.8 en Guatemala); posible aislamiento cultural en Chiquimula (población Chortí).
 
+[![](https://oup.silverchair-cdn.com/oup/backfile/Content_public/Journal/jme/61/6/10.1093_jme_tjae066/1/m_tjae066_iffig1.jpeg?Expires=1800570083&Signature=1cVLCSF3hbZymwgoV1FPLWaUcKGAv6t4gMz0X7KeqkaeWXNYDJT81dyo8Ye24jlUL~i4aXNgnnG2mDl7YXs5NFo3U06XUdi~m9DezszLCjFn0tNe4C53wuNmN~ser7SdEh8ZQIPZpi6ploJDPvPXmKMdqjGd7yu5kPPYcDKUfI0md396CtUyNq9mKT-cyBqWwjr~4xbnX5i2bJ3F3IcgqxqQS7aMu83rvYXLRB1LCehzXDrfWYAN6Z94c39mqwV8q4a1QM67h5kkfYZKMDfHbf6IoF8S~SYoH2SDbELf87O8ZZ~M7EaR1KTSOjUsMxg~BrLSCxBnE7gtHKIuY33iQg__&Key-Pair-Id=APKAIE5G5CRDK6RD3PGA)](https://academic.oup.com/jme/article/61/6/1309/7708333)
+
 ## Implicaciones para el control vectorial {.smaller}
 
 1.  **Escala binacional:** El control puede gestionarse de manera **independiente** en Guatemala y El Salvador, vigilando el corredor de flujo génico **El Chaperno–El Salvador**.
@@ -313,12 +342,6 @@ En todos los departamentos, más de 600 de los 930 SNP mostraron baja heterocigo
     -   Zonas aisladas (**Chiquimula**, **El Carrizal**) pueden tratarse de forma focalizada e individual.
     -   En **El Salvador**, las condiciones homogéneas y el alto flujo génico favorecen campañas coordinadas a **escala nacional**.
 3.  **Escala local y estructural:** Dado que la reinfestación surge de sobrevivientes intradomiciliarios emparentados y dispersión desde casas cercanas, se requieren intervenciones **al menos a escala de aldea** junto con **mejoras estructurales en las viviendas** (enfoque Ecohealth).
-
-## Preguntas de discusión para el cierre {.smaller}
-
--   ¿Por qué el ADN extraído únicamente de las patas mejora la calidad de los datos en estudios GBS de triatominos?
--   ¿Qué diferencia hay entre lo que mide $F_{ST}$ y lo que refleja un dendrograma de parentesco por Identidad por Estado (IBS)?
--   ¿Cómo ayuda el análisis de parentesco a distinguir entre falla del insecticida (supervivencia residual) y recolonización desde viviendas vecinas?
 
 ## Referencias principales
 
