@@ -16,7 +16,7 @@ format:
 lang: es
 ---
 
-## Objetivos y agenda de la clase (2 horas)
+## Objetivos y agenda de la clase
 
 -   **Tema central:** Cómo los marcadores genómicos de alta resolución (SNP) permiten estudiar la dinámica poblacional de *Triatoma dimidiata s.l.* y orientar su control.
 -   **Estructura de la sesión:**
@@ -87,7 +87,7 @@ Además de la vía vectorial clásica, el parásito puede transmitirse por otras
     -   **5 departamentos** (Chiquimula y Jutiapa en Guatemala; Ahuachapán, Santa Ana y Sonsonate en El Salvador).
     -   **12 aldeas** y múltiples viviendas por aldea.
 
-# Subtema 1: Flujo de trabajo molecular, bioinformático y principios genético-poblacionales (1 hora)
+# Subtema 1: Flujo de trabajo molecular, bioinformático y principios genético-poblacionales
 
 ## Salto tecnológico: de marcadores previos a SNP genómicos
 
