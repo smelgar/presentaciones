@@ -7,3 +7,5 @@
 -[Presentación de comandos de Linux 2/2](https://smelgar.github.io/presentaciones/linux_bioinformatica_2.html)
 
 -[Presentación de instalación y ejecución de BLAST](https://smelgar.github.io/presentaciones/blast_linux.html)
+
+-[Presentación de artículo](https://smelgar.github.io/presentaciones/clase_genomica_vectores_chagas-v3.html)
